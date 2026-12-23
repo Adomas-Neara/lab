@@ -1,0 +1,101 @@
+// @dim=0.1
+
+class_extension("ground_clearance~ConductorSpanEnvironment:C:c_bay_sections",
+
+  u_ground_clearance_lidar: public_formula(
+    if(bay_sections_item.u_ground_points.~num_points >= 0, //model().~u_minimum_lidar_points,
+    measure_distance(
+      span_environment.Cables,
+      bay_sections_item.u_ground_points
+    ))
+  ),
+
+  u_ground_clearance_pass: public_formula(
+    if(u_ground_clearance_lidar.distance  ,
+    if(
+      span_environment.~span.customer_data~u_required_ground_clearance,
+       span_environment.~span.customer_data~u_required_ground_clearance <= u_ground_clearance_lidar.distance
+    ),true)
+  ),
+
+  u_ground_clearance_vertical: public_formula(
+    if(bay_sections_item.u_ground_points.~num_points >= 0, //model().~u_minimum_lidar_points,
+    measure_distance(
+      span_environment.Cables,
+      bay_sections_item.u_ground_vertical_points
+    ))
+  ),
+
+  u_ground_points_fail: public_formula(
+    if(
+      not(u_ground_clearance_pass),
+      combine_points(list(bay_sections_item.u_ground_points),"ground_fail")
+    )
+  ),
+
+  u_indicator_symbol: public_formula(
+    if(
+      u_ground_clearance_pass,
+        "▢", "▩"
+    )
+  ),
+
+  u_measure_ground_plane: formula(
+    measure_distance(u_ground_clearance_lidar.start, vec3(
+    vec2(u_ground_clearance_lidar.end),
+      query_plane_z(
+        u_viz_section_plane,
+        vec2(
+          u_ground_clearance_lidar.end,
+        ),
+      ),
+    ))
+  ),
+
+  u_points_around_smallest_ground_plane: formula(
+    categorize_volume(
+      u_smallest_ground_plane_volume, 
+      "ground_terrain",
+      "ground",
+    )
+  ),
+
+  u_road_clearance_lidar: public_formula(
+    if(bay_sections_item.u_ground_points.~num_points >= model().~u_minimum_lidar_points,
+    measure_distance(
+      span_environment.Cables,
+      bay_sections_item.u_ground_points
+    ))
+  ),
+
+  u_smallest_ground_plane_volume: formula(
+    point_to_volume(geo_point(vec2(u_ground_clearance_lidar.end)), 3m, 3m, 200m, -100m)
+  ),
+
+  u_smallest_vertical_ground_plane_volume: formula(
+    point_to_volume(geo_point(vec2(u_ground_clearance_vertical.end)), 3m, 3m, 200m, -100m)
+  ),
+
+  u_viz_ground_clearance: public_formula(
+    viz(list(
+      viz("style", "solid width:0.1 red", 
+        list( 
+          viz("line", u_ground_clearance_lidar.start, u_ground_clearance_lidar.end)
+        )),
+    
+      viz("style", "solid font_size:15 blue bg_color:salmon",
+        list(
+          viz("text", (u_ground_clearance_lidar.end - u_ground_clearance_lidar.start)*0.4 + u_ground_clearance_lidar.start,"clearance: " & text_unit(u_ground_clearance_lidar.distance,"m")),
+        )),
+    
+    ))
+  ),
+
+  u_viz_section_plane: public_formula(
+    fit_plane(
+      u_points_around_smallest_ground_plane,
+      z_percentile_filter: 0.1,
+      location: vec2(bay_sections_item.u_distance_to_ground.end)
+    )
+  ),
+)

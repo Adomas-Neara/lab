@@ -1,0 +1,63 @@
+// @dim=0.1
+
+class_extension(~CustomPanel,
+
+  u_ground_comparison_panel: public_formula(
+    ui_tabs(
+      ui_tab("Ground Comparison",
+        u_span_info
+      ),
+      panels~u_source_data_tab,
+    )
+  ),
+
+  u_span_info: public_formula(
+    let(selectedSpan: index(filter(model().Spans, model().Spans[].selected), 0),
+    
+    ui_mixed(
+    
+    if(selectedSpan,
+      ui_panel(
+        "Span Info", ui_mixed(
+        ui_properties_panel(
+          ui_properties_row("Span ID", selectedSpan.global_schema~u_assetnum),
+          ui_properties_row("Voltage", selectedSpan.global_schema~u_voltage),
+          ui_properties_row("Lidar Quality", selectedSpan.global_schema~u_lidar_quality),
+          ui_properties_row("Ground Clearance 3D Distance", selectedSpan.u_environment_survey.u_ground_clearance_lidar.distance),
+          ui_properties_row("Ground Clearance Vertical Distance", selectedSpan.u_environment_survey.u_ground_clearance_vertical.distance),
+          ui_properties_row("Ground Plane Clearance Distance", selectedSpan.u_environment_survey.u_ground_plane_clearance_distance.distance),
+          ui_properties_row("Road Plane Clearance Distance", selectedSpan.u_environment_survey.u_road_plane_clearance_distance.distance),
+          ui_properties_row("Ground Clearance Vertical Violation", selectedSpan.u_environment_survey.u_ground_clearance_vertical_violation),
+          //ui_properties_row("Trust the Ground Plane", selectedSpan.ground_comparison~u_trust_the_ground_plane),
+          ui_properties_row("Trust the Ground Plane", selectedSpan.u_environment_survey.u_trust_the_ground_plane),
+          ui_properties_row("Vegetation Obstructing Ground Measurement", selectedSpan.u_environment_survey.u_vegetation_obstructing_ground_measurement),
+           ui_properties_row("Nearest Pole Number For Vertical Measurement", selectedSpan.u_environment_survey.span.u_nearest_pole_number),
+          ui_properties_row("Nearest Pole Distance For Vertical Measurement", selectedSpan.u_environment_survey.span.u_measure_to_nearest_pole),
+          ui_properties_row("Nearest Pole Number For 3D Measurement", selectedSpan.u_environment_survey.span.u_nearest_pole_number_3d),
+          ui_properties_row("Nearest Pole Distance For 3D Measurement", selectedSpan.u_environment_survey.span.u_measure_to_nearest_pole_3d),
+          ui_properties_row("Ground Plane Lowest Point (X, Y)", selectedSpan.u_environment_survey.u_ground_plane_lowest_coordinate),
+          ui_properties_row("Road Plane Lowest Point (X, Y)", selectedSpan.u_environment_survey.u_road_plane_lowest_coordinate),
+          ))),
+    
+     ui_mixed(
+      ui_panel(
+        "Select Span to View Information", ""))),
+    
+    ui_panel("",""),
+    
+    ui_panel("Visualization",
+      ui_properties_panel(
+        ui_properties_row("Show 3D Clearance", ui_input_switch(model(), "panels~u_show_ground_clearance", label: "")),
+        ui_properties_row("Show Vertical Clearance", ui_input_switch(model(), "panels~u_show_vertical_clearance", label: "")),
+        ui_properties_row("Show Ground Plane Clearance", ui_input_switch(model(), "panels~u_show_ground_plane_clearance", label: "")),
+        ui_properties_row("Show Road Plane Clearance", ui_input_switch(model(), "panels~u_show_road_plane_clearance", label: "")),
+        ui_properties_row("Show Ground Plane", ui_input_switch(model(), "u_show_ground_plane", label: "")),
+        ui_properties_row("Show Bay 10% Vertical Clearances", ui_input_switch(model(), "panels~u_show_bay_sections", label: "")),
+        ui_properties_row("Show Nearest Pole", ui_input_switch(model(),"panels~u_show_nearest_pole",label: "")),
+        ui_properties_row("Show Road Cross", ui_input_switch(model(),"panels~u_show_road_cross",label: "")),
+        ui_properties_row("Show Lowest Road Point", ui_input_switch(model(),"panels~u_show_road_distance",label: "")),
+        ui_properties_row("Change Ground Point Colouring", ui_input_switch(model().view~u_pointcloudvisibilityconfig_ground,"enabled",label: "")),
+      )),
+        ))
+  ),
+)

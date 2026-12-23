@@ -1,0 +1,143 @@
+// @dim=0.1
+
+class_extension("ground_clearance~ConductorSpan:C:c_ground_clearance_environments",
+
+  u_bay: public_formula(
+    viz(ground_clearance_environments_item.c_bay_sections[].u_viz_ground_clearance)
+    
+    //ground_clearance~SpanEnvironment_c_bay_sections
+  ),
+
+  u_circuit_id: public_formula(
+    // SYNTAX ERROR
+    // 
+    syntax_error: true,
+  ),
+
+  u_clearance_category: public_formula(
+    // SYNTAX ERROR
+    // 
+    syntax_error: true,
+  ),
+
+  u_clearance_delta: public_formula(
+    ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.distance - ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.distance
+  ),
+
+  u_color_ground_points: public_formula(
+    get_points("ground_points_to_reclassify", self.ground_clearance_environments_item.Cables, 3m, "ground")
+  ),
+
+  u_display_text_height_comparison_summary: formula(
+    if(ground_clearance_environments_item.u_ground_clearance_plane_violation, "   GP Violation⚠️", "") & "\n" &
+     "Lidar confident" & if(ground_clearance_environments_item.u_lidar_is_confident, "✅", "❌ " & ground_clearance_environments_item.u_invalid_cell_count & " invalid cells") & "\n" &
+     "Trust ground plane" & if(ground_clearance_environments_item.u_trust_the_ground_plane, "✅", "❌")
+  ),
+
+  u_global_id: public_formula(
+    text_join("&",false,span.id, span.~Environments[].~label)
+  ),
+
+  u_ground_clearance_2: public_formula(
+    ground_clearance_environments_item
+  ),
+
+  u_ground_clearance_lidar: public_formula(
+    text_unit(ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.distance, "m")
+  ),
+
+  u_ground_clearance_viz: public_formula(
+    viz("style", "solid Cyan width:0.2", 
+      list(
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start - vec3(1.5m, 0, 0), ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start + vec3(1.5m, 0, 0)),
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start  - vec3(0, 1.5m, 0), ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start  + vec3(0, 1.5m, 0)),  
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start,vec3(ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start.x,ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start.y,ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.end.z)
+    )))
+    
+    
+    
+    
+    /*
+    measure_distance(u_cables,u_ground_points).viz_closest*/
+  ),
+
+  u_ground_plane_distance_lidar: public_formula(
+    text_unit(ground_clearance_environments_item.u_ground_plane_clearance_distance.distance, "m")
+  ),
+
+  u_ground_to_be_checked: public_formula(
+    if(
+      self.u_color_ground_points.num_points > model().u_minimum_lidar_points, 
+      TRUE,
+      FALSE)
+  ),
+
+  u_in_scope: public_formula(
+    span.global_schema~u_in_scope
+  ),
+
+  u_in_scope_2: public_formula(
+    span.global_schema~u_include_in_network_model_length
+  ),
+
+  u_lidar_quality: public_formula(
+    span.global_schema~u_lidar_quality
+  ),
+
+  u_plane_conductor_point: public_formula(
+    ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.start
+  ),
+
+  u_plane_conductor_xy: public_formula(
+    if(not(u_plane_conductor_point = null),
+        text_unit(u_plane_conductor_point.x, "m", 2, "none")
+        & ", " &
+        text_unit(u_plane_conductor_point.y, "m", 2, "none")
+      )
+  ),
+
+  u_road_cross_label: public_formula(
+    if(span.global_schema~u_cr_roads = True, "⚠️ Crosses Road","")
+  ),
+
+  u_road_plane_distance_lidar: public_formula(
+      ground_clearance_environments_item.u_road_plane_clearance_distance.distance
+  ),
+
+  u_show_bay_viz: public_formula(
+    if(
+    model().panels~u_show_bay_sections,
+    u_bay)
+  ),
+
+  u_vertical_clearance_lidar: public_formula(
+    text_unit(ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.distance, "m")
+  ),
+
+  u_viz_ground_clearance: public_formula(
+    if(
+      ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.distance <> null, ""
+      , null
+        )
+  ),
+
+  u_viz_road_clearance: public_formula(
+    viz("style", "black font_size:20 bg_color:orange", 
+    
+    list(
+    viz("text", ground_clearance_environments_item.ground_clearance~u_road_clearance_lidar.start + vec3(0,0,1.5m), 
+    text_unit(ground_clearance_environments_item.ground_clearance~u_road_clearance_lidar.distance, "m")),
+    
+    viz("style", "solid orange width:0.2", 
+      list(
+      viz("line", ground_clearance_environments_item.u_road_clearance_lidar.start - vec3(1.5m, 0, 0), ground_clearance_environments_item.u_road_clearance_lidar.start + vec3(1.5m, 0, 0)),
+      viz("line", ground_clearance_environments_item.u_road_clearance_lidar.start  - vec3(0, 1.5m, 0), ground_clearance_environments_item.u_road_clearance_lidar.start  + vec3(0, 1.5m, 0)),  
+      viz("line", ground_clearance_environments_item.u_road_clearance_lidar.start,vec3(ground_clearance_environments_item.u_road_clearance_lidar.end.x,ground_clearance_environments_item.u_road_clearance_lidar.end.y,ground_clearance_environments_item.u_road_clearance_lidar.end.z)
+    )))))
+  ),
+
+  u_viz_show_road_clearance: public_formula(
+    if(model().panels~u_show_road_distance,
+    u_viz_road_clearance)
+  ),
+)

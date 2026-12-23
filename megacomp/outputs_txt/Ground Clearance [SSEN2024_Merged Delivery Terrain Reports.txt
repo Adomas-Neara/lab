@@ -1,0 +1,182 @@
+A: Ground Clearance [SSEN2024_Merged Delivery Terrain Reports gp10% test].csv (459,315 rows)
+B: Ground Clearance [SSEN2024_Merged Delivery Terrain Reports].csv (459,278 rows)
+Rows matched by: Global ID
+
+FIELD MISMATCH - rejected from output:
+  only in A: Ground Clearance Environments Item Points Around Closest Ground Point
+  only in A: Ground Clearance Environments Item Veg Points Above Closest Ground Point
+  only in A: In Scope
+  only in A: Ground Clearance Environments Item Viz Ground Plane
+  only in A: Ground Clearance Environments Item Viz Road Plane
+  only in A: Viz Show Road Plane Clearance
+  only in A: Viz Nearest Pole 3d
+  only in A: Viz Nearest Pole
+  only in A: Viz Show Ground Plane Clearance
+  only in A: Viz Show Vertical Ground Clearance
+  only in A: Viz Show Ground Clearance
+  only in A: Viz Show Ground Clearance Distance
+  only in A: Viz Show Road Cross
+  only in A: Viz Show Road Clearance
+  only in A: Viz Bay 10% Clearances
+
+Rows only in A: 225, only in B: 188 (excluded)
+
+Compared fields:
+  Location [string]: '=': 458,549, '!=': 541
+  Asset Number [string]: '=': 409,274, 'both null': 49,816
+  Span Lidar Quality [string]: '=': 459,063, '!=': 27
+  Poles LiDAR Quality [string]: '=': 458,609, '!=': 481
+  SSEN NRN [string]: '=': 408,947, 'both null': 50,081, '!=': 54, 'null_mismatch': 8
+  Circuit Reference [string]: '=': 414,026, 'both null': 44,970, '!=': 94
+  Span Voltage [string]: '=': 459,090
+  Reporting Voltage [string]: '=': 409,273, 'both null': 49,817
+  Ground Clearance Violation [boolean]: 'unchanged': 413,524, 'true -> false': 45,210, 'false -> true': 356
+  Road Clearance Violation [boolean]: 'unchanged': 450,322, 'true -> false': 8,621, 'false -> true': 147
+  Ground Clearance [real]: '<': 455,047, '>': 2,166, '=': 1,798, 'null_mismatch': 40, 'both null': 39
+  Road Clearance [real]: 'both null': 339,936, '<': 97,568, '>': 12,628, '=': 8,958
+  Required Ground Clearance [real]: '=': 459,090
+  Required Road Clearance (TBC) [real]: '=': 459,090
+  Crosses Road? [boolean]: 'unchanged': 459,090
+  Crosses High Load Road? [boolean]: 'unchanged': 459,090
+  Crosses Railway? [boolean]: 'unchanged': 459,090
+  Crosses Nav Waterway? [boolean]: 'unchanged': 459,090
+  Crosses Canal? [boolean]: 'unchanged': 459,090
+  Lowest Conductor Point X [real]: '=': 458,467, '>': 294, '<': 290, 'both null': 39
+  Lowest Conductor Point Y [real]: '=': 458,485, '>': 301, '<': 265, 'both null': 39
+  Span Lowest Coordinate (X,Y) [string]: '=': 458,431, '!=': 620, 'both null': 39
+  Esqcrlandusage [string]: '=': 359,545, 'both null': 99,545
+  Esqcrlive [string]: '=': 361,059, 'both null': 98,031
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+---------------------------------------------------------------------------+
+  | Metric                             | Value                                                                     |
+  +------------------------------------+---------------------------------------------------------------------------+
+  | Rows compared                      | 459,090                                                                   |
+  | Rows with any change               | 457,577 (99.67%)                                                          |
+  | Rows fully unchanged               | 1,513 (0.33%)                                                             |
+  | Fields compared                    | 24                                                                        |
+  | Fields with changes                | 12                                                                        |
+  | Fields never changed               | 12                                                                        |
+  | Total changed cells                | 624,758                                                                   |
+  | Avg changed fields per changed row | 1.37                                                                      |
+  | Most changed field                 | Ground Clearance (457,253)                                                |
+  | Most changed row                   | 102424643:102424644-100529265&102424643:102424644 11kV, survey (9 fields) |
+  +------------------------------------+---------------------------------------------------------------------------+
+
+Changes per field:
+  +------------------------------+---------+---------+--------+---------------+---------------+
+  | Field                        | Type    | Changed | % rows | Null mismatch | Value changes |
+  +------------------------------+---------+---------+--------+---------------+---------------+
+  | Ground Clearance             | real    | 457,253 | 99.60% |            40 |       457,213 |
+  | Road Clearance               | real    | 110,196 | 24.00% |             0 |       110,196 |
+  | Ground Clearance Violation   | boolean |  45,566 |  9.93% |             0 |        45,566 |
+  | Road Clearance Violation     | boolean |   8,768 |  1.91% |             0 |         8,768 |
+  | Span Lowest Coordinate (X,Y) | string  |     620 |  0.14% |             0 |           620 |
+  | Lowest Conductor Point X     | real    |     584 |  0.13% |             0 |           584 |
+  | Lowest Conductor Point Y     | real    |     566 |  0.12% |             0 |           566 |
+  | Location                     | string  |     541 |  0.12% |             0 |           541 |
+  | Poles LiDAR Quality          | string  |     481 |  0.10% |             0 |           481 |
+  | Circuit Reference            | string  |      94 |  0.02% |             0 |            94 |
+  | SSEN NRN                     | string  |      62 |  0.01% |             8 |            54 |
+  | Span Lidar Quality           | string  |      27 |  0.01% |             0 |            27 |
+  +------------------------------+---------+---------+--------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+---------+--------+
+  | # fields changed |    Rows | % rows |
+  +------------------+---------+--------+
+  |                0 |   1,513 |  0.33% |
+  |                1 | 313,744 | 68.34% |
+  |                2 | 124,791 | 27.18% |
+  |                3 |  15,131 |  3.30% |
+  |                4 |   3,595 |  0.78% |
+  |                5 |     254 |  0.06% |
+  |                6 |      50 |  0.01% |
+  |                7 |       8 |  0.00% |
+  |                8 |       3 |  0.00% |
+  |                9 |       1 |  0.00% |
+  +------------------+---------+--------+
+
+Top 10 most changed rows:
+  +----------------------------------------------------------------+-----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | Global ID                                                      | # changed | Fields                                                                                                                                                                                        |
+  +----------------------------------------------------------------+-----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | 102424643:102424644-100529265&102424643:102424644 11kV, survey |         9 | Location, Span Lidar Quality, SSEN NRN, Circuit Reference, Ground Clearance Violation, Ground Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)     |
+  | 102447936:102447967-101107932&102447936:102447967 230V, survey |         8 | Span Lidar Quality, Ground Clearance Violation, Road Clearance Violation, Ground Clearance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)  |
+  | 102463750:102463883-100490947&102463883:102463750 11kV, survey |         8 | Location, SSEN NRN, Circuit Reference, Ground Clearance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)                                     |
+  | 102232731:102232826-101274372&102232731:102232826 400V, survey |         8 | Poles LiDAR Quality, Ground Clearance Violation, Road Clearance Violation, Ground Clearance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y) |
+  | 102424641:102424642-100525775&102424641:102424642 11kV, survey |         7 | Location, SSEN NRN, Circuit Reference, Ground Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)                                                     |
+  | 102424642:102424643-100522859&102424642:102424643 11kV, survey |         7 | Location, SSEN NRN, Circuit Reference, Ground Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)                                                     |
+  | 102463869:102463883-100490666&102463869:102463883 11kV, survey |         7 | Location, SSEN NRN, Circuit Reference, Ground Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)                                                     |
+  | 102463853:102463869-100486376&102463853:102463869 11kV, survey |         7 | Location, SSEN NRN, Circuit Reference, Ground Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)                                                     |
+  | 102518868:102518955-100461986&102518868:102518955 33kV, survey |         7 | Location, SSEN NRN, Ground Clearance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)                                                        |
+  | 102455469:102455644-100513302&102455644:102455469 11kV, survey |         7 | Location, SSEN NRN, Circuit Reference, Ground Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)                                                     |
+  +----------------------------------------------------------------+-----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Top 10 diffs: Ground Clearance (B - A):
+  +-------------------------------------------------------------------------------------------------------------------------------------------+--------+---------+----------+-----------+
+  | Global ID                                                                                                                                 |      A |       B |     Diff |  % change |
+  +-------------------------------------------------------------------------------------------------------------------------------------------+--------+---------+----------+-----------+
+  | 383314.64:151601.83:383612.88:151827.50-99a69b325a3d89ff&383314.64:151601.83 Extracted Pole:383612.88:151827.50 Extracted Pole 0V, survey | 11.580 | 304.970 | +293.390 | +2533.59% |
+  | 504845.86:186031.28:505091.05:186282.65-9fa6121e8d7893d9&504845.86:186031.28 Extracted Pole:505091.05:186282.65 Extracted Pole 0V, survey | 26.180 | 219.770 | +193.590 |  +739.46% |
+  | 504845.86:186031.28:505091.05:186282.65-6cc3ff8172498d62&504845.86:186031.28 Extracted Pole:505091.05:186282.65 Extracted Pole 0V, survey | 19.020 | 175.020 | +156.000 |  +820.19% |
+  | 504845.86:186031.28:505091.05:186282.65-40b2d305a986e301&504845.86:186031.28 Extracted Pole:505091.05:186282.65 Extracted Pole 0V, survey | 26.480 | 167.190 | +140.710 |  +531.38% |
+  | 504845.86:186031.28:505091.05:186282.65-7f02f22b93ed25e8&504845.86:186031.28 Extracted Pole:505091.05:186282.65 Extracted Pole 0V, survey | 31.180 | 161.910 | +130.730 |  +419.28% |
+  | 504845.86:186031.28:505091.05:186282.65-3b979222d40265fc&504845.86:186031.28 Extracted Pole:505091.05:186282.65 Extracted Pole 0V, survey | 19.130 | 120.340 | +101.210 |  +529.06% |
+  | 833249:833258-3c55e0c6037e8274&833249:833258 0V, survey                                                                                   | 24.470 | 124.450 |  +99.980 |  +408.58% |
+  | 504845.86:186031.28:505091.05:186282.65-e1830f6905c7cc99&504845.86:186031.28 Extracted Pole:505091.05:186282.65 Extracted Pole 0V, survey | 26.560 | 116.030 |  +89.470 |  +336.86% |
+  | 29006893:29006894-100466204&29006893:29006894 33kV, survey                                                                                |  7.120 |  92.410 |  +85.290 | +1197.89% |
+  | 1392985:1392989-408e3fa959a8a400&1392985:1392989 0V, survey                                                                               | 12.950 |  97.980 |  +85.030 |  +656.60% |
+  +-------------------------------------------------------------------------------------------------------------------------------------------+--------+---------+----------+-----------+
+
+Top 10 diffs: Road Clearance (B - A):
+  +-------------------------------------------------------------------------------------------------------------------------------------------------+--------+--------+--------+----------+
+  | Global ID                                                                                                                                       |      A |      B |   Diff | % change |
+  +-------------------------------------------------------------------------------------------------------------------------------------------------+--------+--------+--------+----------+
+  | 444191.33:119763.43:XP-L:444027.6:119482.8-3da6025e61c4d384&444191.33:119763.43 Extracted Pole:XP-L:444027.6:119482.8 Extracted Pole 0V, survey | 17.930 | 25.370 | +7.440 |  +41.49% |
+  | 444191.33:119763.43:XP-L:444027.6:119482.8-9e198bde15e4464c&444191.33:119763.43 Extracted Pole:XP-L:444027.6:119482.8 Extracted Pole 0V, survey | 37.120 | 44.550 | +7.430 |  +20.02% |
+  | 444191.33:119763.43:XP-L:444027.6:119482.8-dad287c5d7d7dd2f&XP-L:444027.6:119482.8 Extracted Pole:444191.33:119763.43 Extracted Pole 0V, survey | 48.110 | 55.430 | +7.320 |  +15.22% |
+  | 444191.33:119763.43:XP-L:444027.6:119482.8-153ac6c4690ec57c&444191.33:119763.43 Extracted Pole:XP-L:444027.6:119482.8 Extracted Pole 0V, survey | 40.830 | 47.700 | +6.870 |  +16.83% |
+  | 102075114:102075143-101326986&102075114:102075143 400V, survey                                                                                  |  7.230 | 13.700 | +6.470 |  +89.49% |
+  | 102254373:102254398-101256512&102254373:102254398 400V, survey                                                                                  |  4.930 | 10.390 | +5.460 | +110.75% |
+  | 1014222:1014226-9642395&1014222:1014226 132kV, survey                                                                                           | 13.440 | 18.720 | +5.280 |  +39.29% |
+  | 1014222:1014226-503f780304d9c5fc&1014222:1014226 0V, survey                                                                                     | 30.950 | 36.140 | +5.190 |  +16.77% |
+  | 102485111:102485112-100461108&102485112:102485111 33kV, survey                                                                                  |  8.380 | 13.540 | +5.160 |  +61.58% |
+  | 355705.08:113913.19:355825.47:113936.78-9a6f191482bba89d&355705.08:113913.19 Extracted Pole:355825.47:113936.78 Extracted Pole 0V, survey       | 11.200 | 16.330 | +5.130 |  +45.80% |
+  +-------------------------------------------------------------------------------------------------------------------------------------------------+--------+--------+--------+----------+
+
+Top 10 diffs: Lowest Conductor Point X (B - A):
+  +----------------------------------------------------------------+-------------+-------------+---------+----------+
+  | Global ID                                                      |           A |           B |    Diff | % change |
+  +----------------------------------------------------------------+-------------+-------------+---------+----------+
+  | 3640591:3640593-26441956&3640591:3640593 132kV, survey         | 455,070.630 | 455,001.160 | -69.470 |   -0.02% |
+  | 1202367:1202445-140414278&1202367:1202445 132kV, survey        | 391,702.470 | 391,641.910 | -60.560 |   -0.02% |
+  | 102513968:102514048-100464094&102514048:102513968 22kV, survey | 498,193.220 | 498,140.510 | -52.710 |   -0.01% |
+  | 3640584:3640588-26441911&3640584:3640588 132kV, survey         | 453,508.100 | 453,554.460 | +46.360 |   +0.01% |
+  | 102475316:102475317-100495914&102475316:102475317 11kV, survey | 453,603.550 | 453,649.680 | +46.130 |   +0.01% |
+  | 4964894:4964900-22006217&4964894:4964900 132kV, survey         | 480,081.460 | 480,123.310 | +41.850 |   +0.01% |
+  | 102456579:20307491-100486661&20307491:102456579 11kV, survey   | 458,752.440 | 458,792.560 | +40.120 |   +0.01% |
+  | 102412598:102413362-100563923&102413362:102412598 11kV, survey | 462,427.520 | 462,392.360 | -35.160 |   -0.01% |
+  | 102424431:102425620-100521433&102425620:102424431 11kV, survey | 381,878.060 | 381,912.430 | +34.370 |   +0.01% |
+  | 102458370:102458373-100493732&102458370:102458373 11kV, survey | 477,201.500 | 477,233.720 | +32.220 |   +0.01% |
+  +----------------------------------------------------------------+-------------+-------------+---------+----------+
+
+Top 10 diffs: Lowest Conductor Point Y (B - A):
+  +-------------------------------------------------------------------------------------------------------------------------------------------+-------------+-------------+---------+----------+
+  | Global ID                                                                                                                                 |           A |           B |    Diff | % change |
+  +-------------------------------------------------------------------------------------------------------------------------------------------+-------------+-------------+---------+----------+
+  | 102458370:102458373-100493732&102458370:102458373 11kV, survey                                                                            | 190,914.160 | 190,995.840 | +81.680 |   +0.04% |
+  | 3640591:3640593-26441956&3640591:3640593 132kV, survey                                                                                    | 165,354.810 | 165,423.960 | +69.150 |   +0.04% |
+  | 102465940:102509401-100492942&102465940:102509401 11kV, survey                                                                            | 156,050.140 | 156,115.530 | +65.390 |   +0.04% |
+  | 4128417:4128419-16324744&4128417:4128419 132kV, survey                                                                                    | 111,386.250 | 111,448.530 | +62.280 |   +0.06% |
+  | 5251861:5251869-31725095&5251861:5251869 132kV, survey                                                                                    | 105,635.230 | 105,688.460 | +53.230 |   +0.05% |
+  | 102469947:102469948-100492714&102469947:102469948 11kV, survey                                                                            | 169,721.110 | 169,762.210 | +41.100 |   +0.02% |
+  | 102485033:20390172-100470080&20390172:102485033 33kV, survey                                                                              | 172,710.060 | 172,750.970 | +40.910 |   +0.02% |
+  | 488890.48:198275.59:488937.50:198375.29-c7ab63d9039b8746&488890.48:198275.59 Extracted Pole:488937.50:198375.29 Extracted Pole 0V, survey | 198,299.710 | 198,332.000 | +32.290 |   +0.02% |
+  | 102424642:102424643-100522859&102424642:102424643 11kV, survey                                                                            | 209,033.380 | 209,001.240 | -32.140 |   -0.02% |
+  | 102229972:102229973-101184550&102229973:102229972 400V, survey                                                                            | 138,583.230 | 138,551.460 | -31.770 |   -0.02% |
+  +-------------------------------------------------------------------------------------------------------------------------------------------+-------------+-------------+---------+----------+

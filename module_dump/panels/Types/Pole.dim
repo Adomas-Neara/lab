@@ -1,0 +1,39 @@
+// @dim=0.1
+
+class_extension(~Pole,
+
+  u_viz_show_gis_shift: public_formula(
+    if(model().u_show_gis_shift, 
+    if(
+      qa~u_maximo_original_geometry,
+      viz("style", "dashed #e5e500 width:1", 
+        list(
+          viz("line",
+            vec3(geometry_as_point(qa~u_maximo_original_geometry),(top_z - height)),
+            vec3(geometry_as_point(geometry),top_z - height)
+          ))
+          
+      )
+    ))
+    
+    
+    /*if(
+      AND(
+      u_get_gis_point.geometry,
+      distance_moved_from_gis > 0m),
+    viz("style", "dashed #e5e500 width:1", list(
+      viz("line",
+        vec3(geometry_as_point(u_get_gis_point.geometry),(top_z - height)),
+        vec3(geometry_as_point(geometry),top_z - height)
+      )
+    )))
+    /* USE*/
+  ),
+
+  u_viz_show_gis_shift_distance: public_formula(
+    if(model().u_show_gis_shift_distance,
+    viz("style", "black font_size:20 bg_color:salmon", 
+    list(
+     viz("text",  vec3(location, top_z), text_unit(u_distance_moved_from_gis, "m")))))
+  ),
+)

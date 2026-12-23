@@ -1,0 +1,32 @@
+// @dim=0.1
+
+class(ActionVisible,
+
+  dataset: public_formula(
+    type_only("~DatasetSelection")
+  ),
+
+  is_dataset: public_formula(
+    if(dataset, true, false)
+  ),
+
+  overwrite_name: property(text()),
+
+  properties_row: formula(
+    if(is_dataset,
+    ui_properties_row(
+     updated_name,  ui_input_segmented_control(dataset,"visible", list(true, false),labels:list("On", "Off"))),
+    ui_properties_row(
+     updated_name,  ui_input_switch (vectorlayer,"visible",label: "") ))
+  ),
+
+  updated_name: formula(
+    if(overwrite_name, overwrite_name,
+    is_dataset, dataset.label,
+    vectorlayer.name)
+  ),
+
+  vectorlayer: public_formula(
+    type_only("~VectorLayer")
+  ),
+)

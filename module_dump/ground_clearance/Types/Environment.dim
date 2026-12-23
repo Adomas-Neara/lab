@@ -1,0 +1,6 @@
+// @dim=0.1
+
+class_extension(~Environment,
+
+  u_ground_clearance_environment: public_property(boolean()),
+)

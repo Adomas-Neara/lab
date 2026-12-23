@@ -1,0 +1,156 @@
+// @dim=0.1
+
+class_extension(~Span,
+
+  u_cables_survey: public_formula(
+    index(Environments,0).Cables
+  ),
+
+  u_environment_maxop_temp: public_formula(
+    simulate(
+      self,
+      environment: make_environment(temperature: u_maximum_operating_temperature)
+    )
+  ),
+
+  u_environment_survey: public_formula(
+    index(Environments,0)
+    
+    /*
+    find(
+      Environments,
+      Environments[].environment[].label= "survey"
+    )*/
+  ),
+
+  u_find_road_lines: public_formula(
+    geo_query(
+      model().customer_data~dt_road_lines,
+      stack.geometry,
+      1m,
+      sort_by_closest: true,
+    )
+  ),
+
+  u_find_road_polygon: public_formula(
+    //index(geo_query(model().customer_data~u_road_polygon_filtered,~geometry,0.3m),0)
+    index(
+      geo_query(
+        model().u_road_polygon_filtered,
+        geometry,
+        0.3m,
+        sort_by_closest: true,
+      ),
+      0,
+    )
+  ),
+
+  u_ground_clearance_environments: public_formula(
+    filter(
+      Environments,
+      Environments[].environment[].u_ground_clearance_environment
+    )
+  ),
+
+  u_ground_clearance_maxop: public_formula(
+    // SYNTAX ERROR
+    // 
+    syntax_error: true,
+  ),
+
+  u_ground_clearance_maxop_temperature: public_formula(
+    u_environment_maxop_temp.u_ground_clearance_lidar.distance
+  ),
+
+  u_ground_clearance_survey: public_formula(
+    u_environment_survey.u_ground_clearance_lidar
+  ),
+
+  u_ground_clearance_vertical_survey: public_formula(
+    u_environment_survey.ground_clearance~u_ground_clearance_vertical
+  ),
+
+  u_ground_selection: public_formula(
+    categorize_volume(make_canopy_volume(Environments[].Cables,0.5m,0,0,1,20m),"ground","ground")
+  ),
+
+  u_maximum_operating_temperature: public_formula(
+    try(
+      customer_data~u_maximum_operating_temperature,
+      section.max_operating_temperature
+    )
+  ),
+
+  u_measure_to_nearest_pole: public_formula(
+    let(pole1_dist: (pole1.top - ground_clearance~u_ground_clearance_vertical_survey.start).norm,
+        pole2_dist: (pole2.top - ground_clearance~u_ground_clearance_vertical_survey.start).norm,
+    
+    if(pole1_dist < pole2_dist,
+      pole1_dist, pole2_dist)
+    
+    )
+  ),
+
+  u_measure_to_nearest_pole_3d: public_formula(
+    let(pole1_dist: (pole1.top - ground_clearance~u_environment_survey.ground_clearance~u_ground_clearance_lidar.start).norm,
+        pole2_dist: (pole2.top - ground_clearance~u_environment_survey.ground_clearance~u_ground_clearance_lidar.start).norm,
+    
+    if(pole1_dist < pole2_dist,
+      pole1_dist, pole2_dist)
+    
+    )
+  ),
+
+  u_nearest_pole_number: public_formula(
+    let(pole1_dist: (pole1.top - ground_clearance~u_ground_clearance_vertical_survey.start).norm,
+        pole2_dist: (pole2.top - ground_clearance~u_ground_clearance_vertical_survey.start).norm,
+    
+    if(pole1_dist < pole2_dist,
+      get_prop(pole1.gis_properties, "pole_number", "text"),
+      get_prop(pole2.gis_properties, "pole_number", "text"))
+    
+    )
+  ),
+
+  u_nearest_pole_number_3d: public_formula(
+    let(pole1_dist: (pole1.top - ground_clearance~u_environment_survey.ground_clearance~u_ground_clearance_lidar.start).norm,
+        pole2_dist: (pole2.top - ground_clearance~u_environment_survey.ground_clearance~u_ground_clearance_lidar.start).norm,
+    
+    if(pole1_dist < pole2_dist,
+      get_prop(pole1.gis_properties, "pole_number", "text"),
+      get_prop(pole2.gis_properties, "pole_number", "text"))
+    
+    )
+  ),
+
+  u_road_clearance_survey: public_formula(
+    if(stack.u_intersects_road_polygon,
+    measure_distance(model().u_road_polygon_filtered[].customer_data~u_point_selection,
+    u_environment_survey.~Cables)
+    )
+  ),
+
+  u_viz_ground_clearance_maxop: public_formula(
+    u_environment_maxop_temp.u_viz_ground_clearance
+  ),
+
+  u_viz_ground_clearance_maxop_failed_ground: public_formula(
+    u_environment_maxop_temp.u_ground_points_fail
+  ),
+
+  u_viz_ground_clearance_maxop_failed_sections: public_formula(
+    u_environment_maxop_temp.u_viz_failed_sections
+  ),
+
+  u_viz_ground_clearance_survey: public_formula(
+    u_environment_survey.u_viz_ground_clearance
+  ),
+
+  u_viz_ground_clearance_survey_failed_ground: public_formula(
+    u_environment_survey.u_ground_points_fail
+  ),
+
+  u_viz_ground_clearance_survey_failed_sections: public_formula(
+    u_environment_survey.u_viz_failed_sections
+  ),
+)

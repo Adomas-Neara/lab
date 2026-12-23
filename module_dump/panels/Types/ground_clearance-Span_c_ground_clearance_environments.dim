@@ -1,0 +1,102 @@
+// @dim=0.1
+
+class_extension("ground_clearance~ConductorSpan:C:c_ground_clearance_environments",
+
+  u_viz_nearest_pole: public_formula(
+    if(model().u_show_nearest_pole,
+    
+    viz("style", "white font_size:20 bg_color:black", 
+    
+    list(
+    viz("text", ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.start + vec3(0,0,3m), 
+    ground_clearance_environments_item.span.ground_clearance~u_nearest_pole_number))))
+  ),
+
+  u_viz_nearest_pole_3d: public_formula(
+    if(model().u_show_nearest_pole,
+    
+    viz("style", "white font_size:20 bg_color:black", 
+    
+    list(
+    viz("text", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start + vec3(0,0,3m), 
+    ground_clearance_environments_item.span.ground_clearance~u_nearest_pole_number_3d))))
+  ),
+
+  u_viz_show_ground_clearance: public_formula(
+    if(model().u_show_ground_clearance,
+    
+    viz("style", "black font_size:20 bg_color:cyan", 
+    
+    list(
+    viz("text", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start + vec3(0,0,1.5m), 
+    u_ground_clearance_lidar),
+    
+    viz("style", "solid Cyan width:0.2", 
+      list(
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start - vec3(1.5m, 0, 0), ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start + vec3(1.5m, 0, 0)),
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start  - vec3(0, 1.5m, 0), ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start  + vec3(0, 1.5m, 0)),  
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.start,vec3(ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.end.x,ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.end.y,ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.end.z)
+    ))))))
+  ),
+
+  u_viz_show_ground_clearance_distance: public_formula(
+    if(model().u_show_ground_distance,
+    u_ground_clearance_lidar)
+  ),
+
+  u_viz_show_ground_plane_clearance: public_formula(
+    if(model().u_show_ground_plane_clearance,
+    
+    viz("style", "black font_size:20 bg_color:red", 
+    
+    list(
+    viz("text", ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.start + vec3(0,0,1.5m), 
+    u_ground_plane_distance_lidar),
+    
+    viz("style", "solid red width:0.2", 
+      list(
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.start - vec3(1.5m, 0, 0), ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.start + vec3(1.5m, 0, 0)),
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.start  - vec3(0, 1.5m, 0), ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.start  + vec3(0, 1.5m, 0)),  
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.start,vec3(ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.end.x,ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.end.y,ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.end.z)
+    ))))))
+  ),
+
+  u_viz_show_road_cross: public_formula(
+    if(model().u_show_road_cross,
+    u_road_cross_label)
+  ),
+
+  u_viz_show_road_plane_clearance: public_formula(
+    if(model().u_show_road_plane_clearance,
+    
+    viz("style", "black font_size:20 bg_color:magenta",
+    
+    list(
+    viz("text", ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.start + vec3(0,0,1.5m),
+    u_road_plane_distance_lidar),
+    
+    viz("style", "solid magenta width:0.2",
+      list(
+      viz("line", ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.start - vec3(1.5m, 0, 0), ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.start + vec3(1.5m, 0, 0)),
+      viz("line", ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.start  - vec3(0, 1.5m, 0), ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.start  + vec3(0, 1.5m, 0)),
+      viz("line", ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.start,vec3(ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.end.x,ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.end.y,ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.end.z)
+    ))))))
+  ),
+
+  u_viz_show_vertical_ground_clearance: public_formula(
+    if(model().u_show_vertical_clearance,
+    
+    viz("style", "black font_size:20 bg_color:yellow", 
+    
+    list(
+    viz("text", ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.start + vec3(0,0,1.5m), 
+    u_vertical_clearance_lidar),
+    
+    viz("style", "solid yellow width:0.2", 
+      list(
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.start - vec3(1.5m, 0, 0), ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.start + vec3(1.5m, 0, 0)),
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.start  - vec3(0, 1.5m, 0), ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.start  + vec3(0, 1.5m, 0)),  
+      viz("line", ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.start,vec3(ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.end.x,ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.end.y,ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.end.z)
+    ))))))
+  ),
+)

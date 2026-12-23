@@ -1,0 +1,110 @@
+A: Grown-in Risk RAG [SSEN2025_SHEPD_Merged Delivery Veg Reports].csv (221,111 rows)
+B: Grown-in Risk RAG [SSEN2025_SHEPD_EXPT GITHUB QCQC Merged Delivery Veg Reports].csv (261,039 rows)
+Rows matched by: Global ID
+
+Rows only in A: 273, only in B: 40,201 (excluded)
+
+Compared fields:
+  Location [string] [ignored]: '=': 154,294, '!=': 66,544
+  In Scope [boolean]: 'unchanged': 220,838
+  Asset Number [string]: '=': 220,838
+  Span Lidar Quality [string]: '=': 219,099, '!=': 1,739
+  Pole Lidar Quality [string]: '=': 207,538, '!=': 13,300
+  SSEN NRN [real]: '=': 217,905, 'both null': 2,933
+  Circuit Reference [string]: '=': 182,425, 'both null': 38,413
+  Span Voltage [string]: '=': 220,838
+  Reporting Voltage [string]: '=': 220,838
+  Conductor Type [string]: '=': 130,891, 'both null': 89,947
+  LV Bare Conductor [boolean]: 'unchanged': 220,838
+  Span Length [real]: '=': 220,033, '<': 404, '>': 401
+  Veg Infringement Distance [real]: 'both null': 134,188, '=': 80,397, '<': 3,088, '>': 2,700, 'null_mismatch': 465
+  Veg Clearance Threshold [real]: '=': 220,838
+  Worst Encroachment [string]: 'both null': 134,188, '=': 86,012, 'null_mismatch': 465, '!=': 173
+  Red Encroachment Volume [real]: '=': 219,241, '>': 1,046, '<': 551
+  Amber Encroachment Volume [real]: '=': 215,776, '>': 2,754, '<': 2,308
+  Meterage Of Span With Encroachment [real]: '=': 220,372, '>': 289, '<': 177
+  Failed Sections Symbol [string]: '=': 216,238, '!=': 4,600
+  Check Ends [string]: 'both null': 220,838
+  Scan Date [string]: '=': 216,779, '!=': 3,486, 'both null': 543, 'null_mismatch': 30
+  Leaf-Off Deviation [real]: '=': 217,837, '>': 1,276, '<': 1,152, 'both null': 543, 'null_mismatch': 30
+  Worst Encroachment - Leaf-Off [string]: 'both null': 127,984, '=': 92,029, 'null_mismatch': 556, '!=': 269
+  Viz Show Red Zone [string]: '=': 220,838
+  Viz Show Amber Zone [string]: '=': 220,838
+  Green Zone [string]: '=': 220,838
+  Viz Show Nearest Tree Distance [string]: 'both null': 220,838
+  Small Clusters Veg Noise [string]: 'both null': 152,458, '=': 67,133, 'null_mismatch': 1,247
+  Block Name [string]: '=': 220,618, 'null_mismatch': 206, '!=': 14
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+--------------------------------------------------+
+  | Metric                             | Value                                            |
+  +------------------------------------+--------------------------------------------------+
+  | Rows compared                      | 220,838                                          |
+  | Rows with any change               | 31,037 (14.05%)                                  |
+  | Rows fully unchanged               | 189,801 (85.95%)                                 |
+  | Fields compared                    | 28                                               |
+  | Fields with changes                | 14                                               |
+  | Fields never changed               | 14                                               |
+  | Total changed cells                | 42,726                                           |
+  | Avg changed fields per changed row | 1.38                                             |
+  | Most changed field                 | Pole Lidar Quality (13,300)                      |
+  | Most changed row                   | 102021585:102503907-101347036&survey (11 fields) |
+  +------------------------------------+--------------------------------------------------+
+
+Changes per field:
+  +------------------------------------+--------+---------+--------+---------------+---------------+
+  | Field                              | Type   | Changed | % rows | Null mismatch | Value changes |
+  +------------------------------------+--------+---------+--------+---------------+---------------+
+  | Pole Lidar Quality                 | string |  13,300 |  6.02% |             0 |        13,300 |
+  | Veg Infringement Distance          | real   |   6,253 |  2.83% |           465 |         5,788 |
+  | Amber Encroachment Volume          | real   |   5,062 |  2.29% |             0 |         5,062 |
+  | Failed Sections Symbol             | string |   4,600 |  2.08% |             0 |         4,600 |
+  | Scan Date                          | string |   3,516 |  1.59% |            30 |         3,486 |
+  | Leaf-Off Deviation                 | real   |   2,458 |  1.11% |            30 |         2,428 |
+  | Span Lidar Quality                 | string |   1,739 |  0.79% |             0 |         1,739 |
+  | Red Encroachment Volume            | real   |   1,597 |  0.72% |             0 |         1,597 |
+  | Small Clusters Veg Noise           | string |   1,247 |  0.56% |         1,247 |             0 |
+  | Worst Encroachment - Leaf-Off      | string |     825 |  0.37% |           556 |           269 |
+  | Span Length                        | real   |     805 |  0.36% |             0 |           805 |
+  | Worst Encroachment                 | string |     638 |  0.29% |           465 |           173 |
+  | Meterage Of Span With Encroachment | real   |     466 |  0.21% |             0 |           466 |
+  | Block Name                         | string |     220 |  0.10% |           206 |            14 |
+  +------------------------------------+--------+---------+--------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+---------+--------+
+  | # fields changed |    Rows | % rows |
+  +------------------+---------+--------+
+  |                0 | 189,801 | 85.95% |
+  |                1 |  22,993 | 10.41% |
+  |                2 |   5,842 |  2.65% |
+  |                3 |   1,385 |  0.63% |
+  |                4 |     495 |  0.22% |
+  |                5 |     165 |  0.07% |
+  |                6 |      77 |  0.03% |
+  |                7 |      39 |  0.02% |
+  |                8 |      26 |  0.01% |
+  |                9 |       8 |  0.00% |
+  |               10 |       3 |  0.00% |
+  |               11 |       4 |  0.00% |
+  +------------------+---------+--------+
+
+Top 10 most changed rows:
+  +--------------------------------------------+-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | Global ID                                  | # changed | Fields                                                                                                                                                                                                                                                      |
+  +--------------------------------------------+-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | 102021585:102503907-101347036&survey       |        11 | Span Length, Veg Infringement Distance, Worst Encroachment, Red Encroachment Volume, Amber Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Scan Date, Leaf-Off Deviation, Worst Encroachment - Leaf-Off, Block Name        |
+  | 102164390:102164441-100629199&survey       |        11 | Span Length, Veg Infringement Distance, Worst Encroachment, Amber Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Scan Date, Leaf-Off Deviation, Worst Encroachment - Leaf-Off, Small Clusters Veg Noise, Block Name       |
+  | 102165751:20404945-119539162-EOspan&survey |        11 | Span Lidar Quality, Veg Infringement Distance, Worst Encroachment, Red Encroachment Volume, Amber Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Scan Date, Leaf-Off Deviation, Worst Encroachment - Leaf-Off, Block Name |
+  | 102503883:102504000-101347131&survey       |        11 | Span Length, Veg Infringement Distance, Worst Encroachment, Red Encroachment Volume, Amber Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Scan Date, Leaf-Off Deviation, Worst Encroachment - Leaf-Off, Block Name        |
+  | 101480958:101884132-100761717&survey       |        10 | Span Length, Veg Infringement Distance, Worst Encroachment, Amber Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Scan Date, Leaf-Off Deviation, Small Clusters Veg Noise, Block Name                                      |
+  | 101482984:101594786-100902788&survey       |        10 | Span Length, Veg Infringement Distance, Worst Encroachment, Amber Encroachment Volume, Meterage Of Span With Encroachment, Scan Date, Leaf-Off Deviation, Worst Encroachment - Leaf-Off, Small Clusters Veg Noise, Block Name                               |
+  | 102164597:102494988-100629488&survey       |        10 | Span Length, Veg Infringement Distance, Worst Encroachment, Amber Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Scan Date, Leaf-Off Deviation, Worst Encroachment - Leaf-Off, Block Name                                 |
+  | 101493751:102132510-100965983&survey       |         9 | Span Length, Veg Infringement Distance, Worst Encroachment, Red Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Worst Encroachment - Leaf-Off, Small Clusters Veg Noise, Block Name                                        |
+  | 101589682:102164484-100898816&survey       |         9 | Span Length, Veg Infringement Distance, Worst Encroachment, Amber Encroachment Volume, Meterage Of Span With Encroachment, Scan Date, Leaf-Off Deviation, Worst Encroachment - Leaf-Off, Block Name                                                         |
+  | 101594740:101595659-100901715&survey       |         9 | Span Length, Veg Infringement Distance, Amber Encroachment Volume, Meterage Of Span With Encroachment, Failed Sections Symbol, Scan Date, Leaf-Off Deviation, Small Clusters Veg Noise, Block Name                                                          |
+  +--------------------------------------------+-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+

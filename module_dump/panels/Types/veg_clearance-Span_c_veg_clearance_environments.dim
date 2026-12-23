@@ -1,0 +1,21 @@
+// @dim=0.1
+
+class_extension("veg_clearance~ConductorSpan:C:c_veg_clearance_environments",
+
+  u_viz_show_amber_zone: public_formula(
+    if(model().u_show_amber_zone, u_amber_zone)
+  ),
+
+  u_viz_show_nearest_tree_distance: public_formula(
+    if(and(model().u_show_nearest_tree, u_veg_infringement_distance), 
+      viz(list(viz("style", "black font_size:20 bg_color:salmon", 
+        list(viz("text", u_veg_infringement_distance.start + vec3(0,0,1m), 
+        text_unit(u_veg_infringement_distance.distance, "m")))), 
+    viz("style", "solid salmon width:0.2", 
+      list(viz("line", u_veg_infringement_distance.start, u_veg_infringement_distance.end))))))
+  ),
+
+  u_viz_show_red_zone: public_formula(
+    if(model().u_show_red_zone, u_red_zone)
+  ),
+)

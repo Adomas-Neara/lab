@@ -1,0 +1,96 @@
+// @dim=0.1
+
+class_extension("ground_clearance~CableEnvironment:C:c_bay_sections",
+
+  u_cat_sections: public_formula(
+    slice_catenaries(cable_environment, 
+    //start_ratio:  bay_sections_item.bay_sections_item/10, 
+    //end_ratio: bay_sections_item.bay_sections_item/10 +0.01
+    num_slices: 10
+    )
+  ),
+
+  u_clearance_delta: public_formula(
+    if(u_measure_distance <> null,
+    u_required_ground_clearance - u_measure_distance.~vertical_distance
+    )
+  ),
+
+  u_clearance_violation: public_formula(
+    u_clearance_delta > 0
+  ),
+
+  u_ground_points: public_formula(
+    //intersect_points(
+    //categorize_volume(bay_sections_item.u_section_volume,"section_points","ground"),
+    categorize_volume(make_canopy_volume(u_slice_cat,.4m,0.5m,0,1,200m),
+    "ground_points","ground"
+    )
+    //)
+  ),
+
+  u_intersects_road_polygon: public_formula(
+    any(
+      geo_intersect(
+        model().u_road_polygon_filtered[].customer_data~geometry,
+        make_catenary_geometry(
+          index(u_cat_sections, bay_sections_item.bay_sections_item)
+        )
+      )
+    )
+  ),
+
+  u_measure_distance: public_formula(
+    measure_distance(//span_cables_item.~catenary,
+    u_slice_cat,
+    u_ground_points)
+  ),
+
+  u_measure_road_distance: public_formula(
+    if(and(bay_sections_item.span_stack.u_intersects_road_polygon,
+    measure_distance(u_slice_cat,u_road_points).~horizontal_distance <1m
+    ),
+    
+    measure_distance(u_slice_cat,
+    u_road_points
+    )
+    )
+  ),
+
+  u_remove_this: public_formula(
+    make_canopy_volume(u_slice_cat,.5m,0.5m,0,1,200m)
+  ),
+
+  u_required_ground_clearance: public_formula(
+    if(
+      u_intersects_road_polygon, 
+      //Checks what road type it is and sets the min clearance.
+      cable_environment.~span.customer_data~u_required_ground_clearance_details_road.min_clearance,
+      cable_environment.~span.customer_data~u_required_ground_clearance_details.min_clearance,
+    )
+  ),
+
+  u_road_points: public_formula(
+    if(u_intersects_road_polygon,
+      index(geo_query(model().u_road_polygon_filtered,
+        make_catenary_geometry(cable_environment.~catenary),
+        1m
+        )[].u_point_selection,
+        0
+      )
+    )
+  ),
+
+  u_short_dist_coord: public_formula(
+    if(u_clearance_violation,
+    u_measure_distance.~start
+    )
+  ),
+
+  u_slice_cat: public_formula(
+    slice_catenaries(cable_environment, 
+    start_ratio:  bay_sections_item.bay_sections_item/10, 
+    end_ratio: bay_sections_item.bay_sections_item/10 + 0.01
+    )
+  ),
+)

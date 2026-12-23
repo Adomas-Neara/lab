@@ -1,0 +1,88 @@
+// @dim=0.1
+
+class_extension("ground_clearance~SpanStack:C:c_bay_sections",
+
+  u_distance_to_ground: public_formula(
+    measure_distance(span_stack.~Spans[].u_cables_survey ,u_ground_points)
+  ),
+
+  u_end: public_formula(
+    /*vec2(
+        (span_stack.pole1.location.x + (span_stack.pole2.location.x - span_stack.pole1.location.x)*(1 - (bay_sections_item + 0.05) / max(span_stack.u_bay_sections))),
+        (span_stack.pole1.location.y + (span_stack.pole2.location.y - span_stack.pole1.location.y)*(1 - (bay_sections_item + 0.05) / max(span_stack.u_bay_sections)))
+    )*/
+    
+    vec2(
+        (span_stack.global_pole1.location.x + (span_stack.global_pole2.location.x - span_stack.global_pole1.location.x)*(bay_sections_item - .02) / span_stack.u_bay_section_number),
+        (span_stack.global_pole1.location.y + (span_stack.global_pole2.location.y - span_stack.global_pole1.location.y)*(bay_sections_item - .02) / span_stack.u_bay_section_number)
+    )
+    
+    
+    /*
+    */
+  ),
+
+  u_ground_points: public_formula(
+    intersect_points(
+      categorize_volume(u_section_volume,"section_points","ground"),
+      span_stack.u_bay_ground_points,
+      "ground_points"
+    )
+    /*
+    intersect points used to ensure any aerial ground noise picked up by tall section volume is excluded.*/
+  ),
+
+  u_ground_vertical_points: public_formula(
+    intersect_points(
+      categorize_volume(u_section_volume,"section_points","ground"),
+      span_stack.u_bay_ground_vertical_points,
+      "ground_points"
+    )
+  ),
+
+  u_mid: public_formula(
+    vec2(
+      (u_start.x + u_end.x)/2,
+      (u_start.y + u_end.y)/2,
+    )
+  ),
+
+  u_road_points: public_formula(
+    if(
+      span_stack.u_intersects_road_polygon,
+      combine_points(
+        geo_query(
+          model().u_road_polygon_filtered,
+          model().u_road_polygon_filtered[].customer_data~geometry,
+          1m,
+        )[].u_point_selection,
+      ),
+    )/*
+    intersect points used to ensure any aerial ground noise picked up by tall section volume is excluded.*/
+  ),
+
+  u_section_linestring: public_formula(
+    geo_linestring(
+      list(u_start,u_end)
+    )
+  ),
+
+  u_section_volume: public_formula(
+    linestring_to_volume(u_section_linestring,0m,3m,50m)
+  ),
+
+  u_span_cables: public_formula(
+    span_stack.~Spans[].~Environments[].~Cables
+  ),
+
+  u_start: public_formula(
+    /*vec2(
+        (span_stack.pole1.location.x + (span_stack.pole2.location.x - span_stack.pole1.location.x)*(1 - (bay_sections_item - 1.00) / max(span_stack.u_bay_sections))),
+        (span_stack.pole1.location.y + (span_stack.pole2.location.y - span_stack.pole1.location.y)*(1 - (bay_sections_item - 1.00) / max(span_stack.u_bay_sections)))
+    )*/
+    vec2(
+        (span_stack.global_pole1.location.x + (span_stack.global_pole2.location.x - span_stack.global_pole1.location.x)*(bay_sections_item + 1.02) / span_stack.u_bay_section_number),
+        (span_stack.global_pole1.location.y + (span_stack.global_pole2.location.y - span_stack.global_pole1.location.y)*(bay_sections_item + 1.02) / span_stack.u_bay_section_number)
+    )
+  ),
+)

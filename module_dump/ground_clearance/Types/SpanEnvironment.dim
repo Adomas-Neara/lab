@@ -1,0 +1,550 @@
+// @dim=0.1
+
+class_extension(~SpanEnvironment,
+
+  u_3d_ground_plane_distance: public_formula(
+    measure_distance(u_ground_clearance_lidar.start, vec3(
+        vec2(u_ground_clearance_lidar.end),
+        query_plane_z(u_viz_3d_plane, vec2(u_ground_clearance_lidar.end))
+      ))
+  ),
+
+  u_avg_10_sections: public_formula(
+    if(
+    average(c_bay_sections[].u_ground_clearance_lidar[].distance) > ground_clearance~u_ground_clearance_lidar.distance, 
+    "Above Average",
+    "Below Average")
+  ),
+
+  u_bay_sections: public_formula(
+    span.stack.c_bay_sections
+  ),
+
+  u_diff_plane_vs_vertical_distance: public_formula(
+    ground_clearance~u_ground_plane_clearance_distance.distance-ground_clearance~u_ground_clearance_vertical.distance
+  ),
+
+  u_environment_name: public_formula(
+    environment.label
+  ),
+
+  u_expose_bay_sections_ground: formula(
+    filter_nulls(ground_clearance~c_bay_sections[].u_ground_clearance_lidar[].distance)
+  ),
+
+  u_exposed_bay_sections_ground_distances: public_formula(
+    filter_nulls(ground_clearance~c_bay_sections[].u_ground_clearance_lidar[].distance)
+  ),
+
+  u_failed_sections_count: public_formula(
+    len(
+      filter(
+        c_bay_sections,
+        not(c_bay_sections[].u_ground_clearance_pass)
+        )
+    )
+  ),
+
+  u_failed_sections_percent: public_formula(
+    if(
+      and(span.customer_data~u_required_ground_clearance, u_ground_clearance_lidar),
+      u_failed_sections_count / len(u_bay_sections)
+    )
+  ),
+
+  u_failed_sections_symbol: public_formula(
+    if(
+      and(span.customer_data~u_required_ground_clearance, u_ground_clearance_lidar),
+      c_bay_sections[].u_indicator_symbol
+    )
+  ),
+
+  u_ground_clearance_delta: public_formula(
+    if(
+      and(~span.customer_data~u_required_ground_clearance,ground_clearance~u_ground_clearance_lidar),
+      ~span.customer_data~u_required_ground_clearance - ground_clearance~u_ground_clearance_lidar.distance
+    )
+  ),
+
+  u_ground_clearance_lidar: public_formula(
+    measure_distance(Cables,u_ground_points)
+    /*if(
+      any(c_bay_sections[].u_ground_clearance_lidar <> null),
+      measure_distance(Cables,u_ground_points)
+    )*/
+  ),
+
+  u_ground_clearance_pass: public_formula(
+    if(u_ground_clearance_lidar.~distance, 
+    if(
+      span.customer_data~u_required_ground_clearance,
+      span.customer_data~u_required_ground_clearance <= u_ground_clearance_lidar.distance
+    ), true)
+  ),
+
+  u_ground_clearance_plane_violation: public_formula(
+    (u_ground_plane_clearance_delta> 0)
+  ),
+
+  u_ground_clearance_vertical: public_formula(
+    measure_distance(Cables, u_ground_vertical_points)
+  ),
+
+  u_ground_clearance_vertical_violation: public_formula(
+    (u_ground_vertical_clearance_delta > 0)
+  ),
+
+  u_ground_clearance_violation: public_formula(
+    (u_ground_clearance_delta > 0)
+  ),
+
+  u_ground_plane_and_vertical_delta: formula(
+    ground_clearance~u_ground_plane_clearance_distance.distance - ground_clearance~u_ground_clearance_vertical.distance
+  ),
+
+  u_ground_plane_clearance_delta: formula(
+    if(
+      and(~span.customer_data~u_required_ground_clearance,u_ground_plane_clearance_distance),
+      ~span.customer_data~u_required_ground_clearance - u_ground_plane_clearance_distance.distance
+    )
+  ),
+
+  u_ground_plane_clearance_distance: public_formula(
+    if(u_lidar_is_confident,
+      u_smallest_ground_plane_10,
+      u_shortest_3d_v_ground_plane_distance,
+    )
+  ),
+
+  u_ground_plane_lowest_coordinate: public_formula(
+    if(
+      not(ground_clearance~u_ground_plane_clearance_distance.end = null),
+      text_unit(ground_clearance~u_ground_plane_clearance_distance.end.x, "m", 2, "none")
+      & ", " &
+      text_unit(ground_clearance~u_ground_plane_clearance_distance.end.y, "m", 2, "none")
+    )
+  ),
+
+  u_ground_points: public_formula(
+    span.stack.u_bay_ground_points
+  ),
+
+  u_ground_points_fail: public_formula(
+    combine_points(
+    filter(
+    c_bay_sections[].u_ground_points_fail,
+    c_bay_sections[].u_ground_points_fail[].~num_points >= model().u_minimum_lidar_points)
+    ,"ground_fail")
+  ),
+
+  u_ground_vertical_clearance_delta: public_formula(
+    if(
+      and(~span.customer_data~u_required_ground_clearance,ground_clearance~u_ground_clearance_vertical),
+      ~span.customer_data~u_required_ground_clearance - ground_clearance~u_ground_clearance_vertical.distance
+    )
+  ),
+
+  u_ground_vertical_points: public_formula(
+    span.stack.u_bay_ground_vertical_points
+  ),
+
+  u_intermediate_ground_plane_distance: public_formula(
+    if(u_ground_clearance_vertical.end <> null,
+      call(u_measure_distance_lidar, ground_measurement: u_ground_clearance_vertical, plane: u_viz_vertical_plane),
+      call(u_measure_distance_lidar, ground_measurement: u_ground_clearance_lidar, plane: u_viz_vertical_plane)
+    )
+  ),
+
+  u_invalid_cell_count: formula(
+    let(
+      top: get_highest_point(u_smallest_bay_by_dist.u_points_around_smallest_ground_plane),
+      if(top <> null,
+        let(
+          n: 5,                  // n x n grid
+          side: 6m,              // full square width from u_points_around_smallest_ground_plane
+          min_points: 4,         // min ground points per cell
+          search_depth: 10m,     // how far below the overall top to look
+          cell: side / n,
+          origin: vec2(u_smallest_bay_by_dist.u_ground_clearance_lidar.end) - vec2(side / 2, side / 2),
+          z_top: top.z + 0.1m,
+          z_floor: top.z - search_depth,
+          unconfident_cell_count: sum(broadcast(k: range(n * n),
+            let(
+              p0: origin + vec2(floor(k / n) * cell, mod(k, n) * cell),
+              footprint: geo_polygon([[
+                p0,
+                p0 + vec2(cell, 0m),
+                p0 + vec2(cell, cell),
+                p0 + vec2(0m, cell),
+                p0
+              ]]),
+              pts: categorize_volume(extrude_polygon(footprint, z_floor, z_top), "ground_cell", "ground"),
+              if(pts.num_points < min_points, 1, 0)
+            )
+          )),
+          unconfident_cell_count
+        )
+      )
+    )
+  ),
+
+  u_lidar_is_confident: formula(
+    let(
+      max_invalid: 6,
+      and(
+        u_invalid_cell_count <> null,
+        u_invalid_cell_count <= max_invalid
+      )
+    )
+  ),
+
+  u_local_ground_plane_z_diff: public_formula(
+    let(
+      bounding_z: lambda(
+        plane: type_only(u_smallest_bay_by_dist.u_points_around_smallest_ground_plane),
+        let(
+          bounds: get_bounds(plane),
+          (bounds.max - bounds.min).z
+        )
+      ),
+      call(bounding_z, plane: if(u_lidar_is_confident,
+        u_smallest_bay_by_dist.u_points_around_smallest_ground_plane, 
+        u_points_around_closest_ground_point
+      ))
+    )
+  ),
+
+  u_local_road_plane_z_diff: public_formula(
+    (get_bounds(ground_clearance~u_points_around_closest_road_point).max -
+     get_bounds(ground_clearance~u_points_around_closest_road_point).min).z
+  ),
+
+  u_measure_distance_lidar: formula(
+    lambda(
+      ground_measurement: type_only(measure_distance(Cables, u_ground_vertical_points)),
+      plane: type_only(u_viz_vertical_plane),
+      measure_distance(ground_measurement.start, vec3(
+        vec2(ground_measurement.end),
+        query_plane_z(
+          plane,
+          vec2(ground_measurement.end)
+        ),
+      ))
+    )
+  ),
+
+  u_motorway_clearance_lidar: public_formula(
+    if(
+      span.~stack.u_intersects_motorway_line,
+      measure_distance(Cables,
+      intersect_points(u_ground_points,
+      model().u_road_polygon_filtered[].customer_data~u_point_selection))
+    )
+    
+    /*if(
+      all(c_bay_sections[].u_road_clearance_lidar <> null),
+      measure_distance(Cables,u_ground_points)
+    )*/
+  ),
+
+  u_points_around_closest_ground_point: public_formula(
+    if(
+      not(u_smallest_bay_by_dist.u_ground_clearance_vertical.distance = null),
+      categorize_volume(
+        u_smallest_bay_by_dist.u_smallest_vertical_ground_plane_volume,
+        "ground_terrain",
+        "ground",
+      ),
+      categorize_volume(
+        u_smallest_bay_by_dist.u_smallest_ground_plane_volume,
+        "ground_terrain",
+        "ground",
+      ),
+    )
+  ),
+
+  u_points_around_closest_road_point: public_formula(
+    if(
+      not(ground_clearance~u_road_clearance_lidar.end = null),
+      categorize_volume(
+        point_to_volume(geo_point(vec2(ground_clearance~u_road_clearance_lidar.end)), 3m, 3m, 200m, -100m),
+        "ground_terrain",
+        "ground",
+      ),
+    )
+  ),
+
+  u_road_clearance_delta: public_formula(
+    if(u_road_clearance_lidar <> null,
+    span.customer_data~u_required_ground_clearance_details_road.min_clearance - u_road_clearance_lidar.distance
+    )
+    //span.customer_data~u_required_ground_clearance
+  ),
+
+  u_road_clearance_lidar: public_formula(
+    if(
+      or(
+        span.stack.u_intersects_road_polygon,
+        span.stack.u_intersects_high_load_road_line,
+        span.stack.u_intersects_motorway_line,
+        span.stack.u_intersects_other_road_line,
+      ),
+      try(
+        measure_distance(
+          Cables,
+          combine_points(
+            intersect_points(
+              model().u_road_polygon_filtered[].customer_data~u_point_selection,
+              ground_clearance~u_ground_points,
+              "road",
+            ),
+          ),
+        ),
+        measure_distance(
+          Cables,
+          combine_points(
+            span.c_find_road_lines[].u_intersecting_road_selection,
+            "road",
+          ),
+        ),
+      ),
+    )
+  ),
+
+  u_road_clearance_plane_violation: public_formula(
+    (ground_clearance~u_road_plane_clearance_delta > 0)
+  ),
+
+  u_road_clearance_violation: public_formula(
+    u_road_clearance_delta > 0
+  ),
+
+  u_road_plane_and_direct_delta: formula(
+    ground_clearance~u_road_plane_clearance_distance.distance - ground_clearance~u_road_clearance_lidar.distance
+  ),
+
+  u_road_plane_clearance_delta: formula(
+    if(
+      and(
+        span.customer_data~u_required_ground_clearance_details_road.min_clearance,
+        ground_clearance~u_road_plane_clearance_distance,
+      ),
+      span.customer_data~u_required_ground_clearance_details_road.min_clearance - ground_clearance~u_road_plane_clearance_distance.distance
+    )
+  ),
+
+  u_road_plane_clearance_distance: public_formula(
+    if(
+      not(ground_clearance~u_road_clearance_lidar.end = null),
+      call(u_measure_distance_lidar, ground_measurement: u_road_clearance_lidar, plane: u_viz_road_plane),
+    )
+  ),
+
+  u_road_plane_lowest_coordinate: public_formula(
+    if(
+      not(ground_clearance~u_road_plane_clearance_distance.end = null),
+      text_unit(ground_clearance~u_road_plane_clearance_distance.end.x, "m", 2, "none")
+      & ", " &
+      text_unit(ground_clearance~u_road_plane_clearance_distance.end.y, "m", 2, "none")
+    )
+  ),
+
+  u_shortest_3d_v_ground_plane_distance: public_formula(
+    if(u_intermediate_ground_plane_distance.distance <= u_3d_ground_plane_distance.distance,
+        u_intermediate_ground_plane_distance,
+        u_3d_ground_plane_distance
+      )
+  ),
+
+  u_shortest_dist_coord_ground: public_formula(
+    if(u_ground_clearance_violation,
+    u_ground_clearance_lidar.~start
+    )
+  ),
+
+  u_shortest_dist_coord_road: public_formula(
+    if(u_road_clearance_violation,
+    u_road_clearance_lidar.~start
+    )
+  ),
+
+  u_smallest_bay_by_dist: formula(
+    min_by(ground_clearance~c_bay_sections, 
+      ground_clearance~c_bay_sections[].u_measure_ground_plane[].distance
+    )
+  ),
+
+  u_smallest_ground_plane_10: formula(
+    u_smallest_bay_by_dist.u_measure_ground_plane
+  ),
+
+  u_std_dev_bay_sections_ground_distances: public_formula(
+    sqrt(sum((u_expose_bay_sections_ground -
+    average(ground_clearance~c_bay_sections[].u_ground_clearance_lidar[].distance,))^2,)/len(u_expose_bay_sections_ground,),)
+  ),
+
+  u_terrain_plane: public_formula(
+    if(u_lidar_is_confident,
+        u_smallest_bay_by_dist.u_viz_section_plane,
+        if(u_intermediate_ground_plane_distance.distance <= u_3d_ground_plane_distance.distance,
+          u_viz_vertical_plane,
+          u_viz_3d_plane,
+        ),
+      )
+  ),
+
+  u_trust_the_ground_plane: public_formula(
+    and(
+      ground_clearance~u_local_ground_plane_z_diff < 2.7m,
+      or(
+        abs(
+          if(u_lidar_is_confident,
+            ground_clearance~u_smallest_ground_plane_10.distance,
+            u_shortest_3d_v_ground_plane_distance.distance
+          ) - ground_clearance~u_ground_clearance_vertical.distance) < 150cm,
+        ground_clearance~u_vegetation_obstructing_ground_measurement = true,
+      ),
+    )
+  ),
+
+  u_trust_the_road_plane: public_formula(
+    and(
+      ground_clearance~u_local_road_plane_z_diff < 2.7m,
+      ground_clearance~u_road_plane_and_direct_delta < abs(150cm),
+    )
+  ),
+
+  u_veg_points_above_closest_ground_point: public_formula(
+    if(
+      not(u_smallest_bay_by_dist.u_ground_clearance_vertical.distance = null),
+      categorize_volume(
+        u_smallest_bay_by_dist.u_smallest_vertical_ground_plane_volume,
+        "veg_obstructing_terrain",
+        "veg",
+      ),
+      categorize_volume(
+        u_smallest_bay_by_dist.u_smallest_ground_plane_volume,
+        "veg_obstructing_terrain",
+        "veg",
+      ),
+    )
+  ),
+
+  u_vegetation_obstructing_ground_measurement: public_formula(
+    u_veg_points_above_closest_ground_point.num_points>u_points_around_closest_ground_point.num_points*0.75
+  ),
+
+  u_violation_coordinate_ground: public_formula(
+    if(u_ground_clearance_violation,
+    u_ground_clearance_lidar.~start
+    )
+  ),
+
+  u_violation_coordinate_road: public_formula(
+    if(u_road_clearance_violation,
+    u_road_clearance_lidar.~start
+    )
+  ),
+
+  u_viz_3d_plane: public_formula(
+    let(
+        /* points, focal point and query point must be the same spot (see u_viz_vertical_plane) */
+        anchor: vec2(u_ground_clearance_lidar.end),
+        pts: categorize_volume(
+          point_to_volume(geo_point(anchor), 3m, 3m, 200m, -100m),
+          "ground_terrain",
+          "ground",
+        ),
+        bounds: get_bounds(pts),
+        plane: fit_plane(pts, z_percentile_filter: 0.1, location: anchor),
+        plane_z: query_plane_z(plane, anchor),
+        if(and(plane_z >= bounds.min.z - 1m, plane_z <= bounds.max.z + 1m),
+          plane,
+          fit_plane(pts, location: anchor)
+        )
+      )
+  ),
+
+  u_viz_cables: public_formula(
+    viz("style", "solid width:0.2 cyan",Cables[].catenary)
+  ),
+
+  u_viz_failed_sections: public_formula(
+    viz(
+      filter(
+        c_bay_sections[].u_viz_ground_clearance,
+        not(c_bay_sections[].u_ground_clearance_pass)
+      )
+    )
+  ),
+
+  u_viz_ground_clearance: public_formula(
+    if( u_ground_clearance_delta > 0,
+    viz(list(
+      u_viz_cables,
+      
+      viz("style", "solid width:0.1 red", 
+        list( 
+          viz("line", u_ground_clearance_lidar.start, u_ground_clearance_lidar.end)
+        )),
+    
+      viz("style", "solid font_size:15 blue bg_color:salmon",
+        list(
+          viz("text", (u_ground_clearance_lidar.end - u_ground_clearance_lidar.start)*0.4 + u_ground_clearance_lidar.start,"clearance: " & text_unit(u_ground_clearance_lidar.distance,"m") & 
+              if(~span.customer_data~u_required_ground_clearance, "\n" &  "required: " & text_unit(~span.customer_data~u_required_ground_clearance,"m") & "\n" & "detla: " & text_unit(u_ground_clearance_delta,"m"))),
+    
+        )),
+    
+    )))
+  ),
+
+  u_viz_ground_plane: public_formula(
+    if(model().ground_clearance~u_show_ground_plane, u_smallest_bay_by_dist.u_viz_section_plane)
+  ),
+
+  u_viz_ground_plane_clearance_distance: public_formula(
+    if(model().ground_clearance~u_show_ground_plane_clearance_distance, u_ground_plane_clearance_distance)
+  ),
+
+  u_viz_road_plane: public_formula(
+    if(
+      not(ground_clearance~u_road_clearance_lidar.end = null),
+      fit_plane(
+        ground_clearance~u_points_around_closest_road_point,
+        z_percentile_filter: 0.1,
+        location: vec2(ground_clearance~u_road_clearance_lidar.end),
+      ),
+    )
+  ),
+
+  u_viz_vertical_plane: public_formula(
+    /* Points, focal point and the query point (u_intermediate_ground_plane_distance / u_shortest_3d_v_ground_plane_distance)
+    must all be the same spot, otherwise the plane is extrapolated along the span*/
+    let(
+      anchor: if(ground_clearance~u_ground_clearance_vertical.end <> null,
+        vec2(ground_clearance~u_ground_clearance_vertical.end),
+        vec2(ground_clearance~u_ground_clearance_lidar.end)
+      ),
+      pts: categorize_volume(
+        point_to_volume(geo_point(anchor), 3m, 3m, 200m, -100m),
+        "ground_terrain",
+        "ground",
+      ),
+      bounds: get_bounds(pts),
+      plane: fit_plane(pts, z_percentile_filter: 0.1, location: anchor),
+      plane_z: query_plane_z(plane, anchor),
+      /* failsafe: the plane at the anchor must lie within the z-range of the points it was fitted to.
+      On slopes the z-filtered points can be near-collinear, giving a wildly tilted plane. */
+      if(and(plane_z >= bounds.min.z - 1m, plane_z <= bounds.max.z + 1m),
+        plane,
+        fit_plane(pts, location: anchor)
+      )
+    )
+    
+    
+    /*fit_plane(
+        u_points_around_closest_ground_point,
+        z_percentile_filter: 0.1,
+        location: vec2(ground_clearance~u_ground_clearance_vertical.end))*/
+  ),
+)

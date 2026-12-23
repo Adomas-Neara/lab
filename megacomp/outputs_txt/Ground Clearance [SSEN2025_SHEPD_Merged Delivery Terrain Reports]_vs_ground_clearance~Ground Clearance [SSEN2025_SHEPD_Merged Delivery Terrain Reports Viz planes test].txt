@@ -1,0 +1,95 @@
+A: Ground Clearance [SSEN2025_SHEPD_Merged Delivery Terrain Reports].csv (258,595 rows)
+B: ground_clearance~Ground Clearance [SSEN2025_SHEPD_Merged Delivery Terrain Reports Viz planes test].csv (258,558 rows)
+Rows matched by: Global ID
+
+FIELD MISMATCH - rejected from output:
+  only in A: Pole Lidar Quality
+  only in A: Ground Clearance Violation
+  only in A: Ground Clearance Vertical Violation
+  only in A: Road Clearance Violation
+  only in A: Ground Clearance
+  only in A: Ground Vertical Clearance
+  only in A: Road Clearance
+  only in A: Required Road Clearance
+  only in A: Nearest Pole Distance
+  only in A: Nearest Pole Number
+  only in B: Points Around Closest Ground Point
+  only in B: Veg Points Above Closest Ground Point
+  only in B: In Scope
+  only in B: Global Id
+  only in B: Poles LiDAR Quality
+  only in B: Ground Clearance Plane Violation
+  only in B: Road Clearance Plane Violation
+  only in B: Ground Plane Clearance
+  only in B: Road Plane Clearance
+  only in B: Required Road Clearance (TBC)
+  only in B: Esqcrlandusage
+  only in B: Esqcrlive
+  only in B: Ground Clearance Environments Item Viz Ground Plane
+  only in B: Ground Clearance Environments Item Viz Road Plane
+  only in B: Viz Show Road Plane Clearance
+  only in B: Viz Nearest Pole 3d
+  only in B: Viz Nearest Pole
+  only in B: Viz Show Ground Plane Clearance
+  only in B: Viz Show Ground Clearance Distance
+  only in B: Viz Show Road Cross
+  only in B: Viz Show Road Clearance
+  only in B: Viz Bay 10% Clearances
+  only in B: Viz Show Ground Clearance
+  only in B: Viz Show Vertical Ground Clearance
+  only in B: Ground Clearance 3D Distance
+  only in B: Ground Clearance Vertical Distance
+  only in B: Road Clearance Distance
+
+Rows only in A: 37, only in B: 0 (excluded)
+
+Compared fields:
+  Location [string] [ignored]: '=': 258,545, '!=': 13
+  Asset Number [string]: '=': 258,558
+  Span Lidar Quality [string]: '=': 258,558
+  SSEN NRN [real]: '=': 255,047, 'both null': 3,511
+  Circuit Reference [string]: '=': 212,324, 'both null': 46,234
+  Span Voltage [string]: '=': 258,558
+  Reporting Voltage [string]: '=': 258,558
+  Required Ground Clearance [real]: '=': 258,558
+  Crosses Road? [boolean]: 'unchanged': 258,558
+  Crosses High Load Road? [boolean]: 'unchanged': 258,558
+  Crosses Railway? [boolean]: 'unchanged': 258,558
+  Crosses Nav Waterway? [boolean]: 'unchanged': 258,558
+  Crosses Canal? [boolean]: 'unchanged': 258,558
+  Lowest Conductor Point X [real]: '=': 258,558
+  Lowest Conductor Point Y [real]: '=': 258,558
+  Span Lowest Coordinate (X,Y) [string]: '=': 258,558
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+-------------------+
+  | Metric                             | Value             |
+  +------------------------------------+-------------------+
+  | Rows compared                      | 258,558           |
+  | Rows with any change               | 0 (0.00%)         |
+  | Rows fully unchanged               | 258,558 (100.00%) |
+  | Fields compared                    | 15                |
+  | Fields with changes                | 0                 |
+  | Fields never changed               | 15                |
+  | Total changed cells                | 0                 |
+  | Avg changed fields per changed row | -                 |
+  | Most changed field                 | -                 |
+  | Most changed row                   | -                 |
+  +------------------------------------+-------------------+
+
+Changes per field:
+  +-------+------+---------+--------+---------------+---------------+
+  | Field | Type | Changed | % rows | Null mismatch | Value changes |
+  +-------+------+---------+--------+---------------+---------------+
+  +-------+------+---------+--------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+---------+---------+
+  | # fields changed |    Rows |  % rows |
+  +------------------+---------+---------+
+  |                0 | 258,558 | 100.00% |
+  +------------------+---------+---------+

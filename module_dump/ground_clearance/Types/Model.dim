@@ -1,0 +1,23 @@
+// @dim=0.1
+
+class_extension(~Model,
+
+  u_global_reports: public_formula(
+    ""
+    /*filter(
+      model().global_reports~c_pipelines,
+      model().global_reports~c_pipelines[].global_reports~pipelines_item = "ground_clearance"
+    )*/
+  ),
+
+  u_road_polygon_filtered: public_formula(
+    filter(
+      model().customer_data~dt_road_polygons,
+      model().customer_data~dt_road_polygons[].u_contains_land = false,
+    )
+  ),
+
+  u_show_ground_plane: property(boolean()),
+
+  u_show_ground_plane_clearance_distance: property(boolean()),
+)

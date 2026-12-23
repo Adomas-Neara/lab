@@ -1,0 +1,182 @@
+// @dim=0.1
+
+class_extension(~CustomPanel,
+
+  u_building_panel: public_formula(
+    ui_tabs(
+     u_building_tab,
+      u_source_data_tab,
+      )
+  ),
+
+  u_building_tab: public_formula(
+    ui_tab("Building Clearance",
+    ui_mixed(
+      if( and(model().u_show_building_fail = false, model().u_show_building_distance= false), 
+      ui_button("Activate All" , do(make_field_mutation(model(), u_show_building_fail:true, u_show_building_distance:true))),
+      ui_button("Deactivate All" , do(make_field_mutation(model(), u_show_building_fail:false, u_show_building_distance:false)))),
+      ui_properties_panel(
+      
+        ui_properties_row("Show Building Fail", ui_input_switch(model(),"u_show_building_fail",label: "")),
+        ui_properties_row("Show Building Distance ", ui_input_switch(model(),"u_show_building_distance",label: "")),
+    )
+    ))
+  ),
+
+  u_gis_correction_panel: public_formula(
+    ui_tabs(
+     u_gis_correction_tab,
+      u_source_data_tab,
+      )
+  ),
+
+  u_gis_correction_tab: public_formula(
+    ui_tab("GIS Corrections",
+    
+    ui_mixed(
+      if( and(model().u_show_gis_shift = false, model().u_show_gis_shift_distance = false), 
+      ui_button("Activate All" , do(make_field_mutation(model(), u_show_gis_shift:true, u_show_gis_shift_distance:true))),
+      ui_button("Deactivate All" , do(make_field_mutation(model(), u_show_gis_shift:false, u_show_gis_shift_distance:false)))),
+      ui_properties_panel(
+      
+        ui_properties_row("Show GIS Shift", ui_input_switch(model(),"u_show_gis_shift",label: "")),
+        ui_properties_row("Show GIS Shift Distance ", ui_input_switch(model(),"u_show_gis_shift_distance",label: "")),
+    )),
+     //u_gis_visiable_panels
+     )
+  ),
+
+  u_source_data_panel: public_formula(
+    u_source_data_tab
+    /*ui_mixed(
+        ui_panel(
+          "GIS Data",
+    model().u_gis_datasets[].gis_layer_panel
+    ))*/
+  ),
+
+  u_source_data_tab: public_formula(
+    ui_tab(
+          "Source Data",
+          ui_tabs(
+            ui_tab(
+              "Display Settings",
+              view~u_custom_panel,
+            ),
+            model().u_gis_datasets[].gis_layer_tab_panel,
+         ui_tab(
+              "Trees",   u_tree_review) 
+          ),
+        )
+  ),
+
+  u_terrain_panel: public_formula(
+    ui_tabs(
+     u_terrain_tab,
+      u_source_data_tab,
+      )
+  ),
+
+  u_terrain_tab: public_formula(
+    ui_tab("Terrain Clearance",
+    ui_mixed(
+      if( and(model().u_show_ground_clearance= false, model().u_show_ground_distance= false, model().u_show_road_cross= false), 
+      ui_button("Activate All" , do(make_field_mutation(model(), u_show_ground_clearance:true, u_show_ground_distance:true, u_show_road_cross:true))),
+      ui_button("Deactivate All" , do(make_field_mutation(model(), u_show_ground_clearance:false, u_show_ground_distance:false, u_show_road_cross:false)))),
+      ui_properties_panel(
+      
+        ui_properties_row("Show Lowest Ground Point", ui_input_switch(model(),"u_show_ground_clearance",label: "")),
+        ui_properties_row("Show Lowest Vertical Point", ui_input_switch(model(),"u_show_vertical_clearance",label: "")),
+        ui_properties_row("Show Ground Clearance Distance ", ui_input_switch(model(),"u_show_ground_distance",label: "")),
+        ui_properties_row("Show Road Cross", ui_input_switch(model(),"u_show_road_cross",label: "")),
+        ui_properties_row("Show Lowest Road Point", ui_input_switch(model(),"u_show_road_distance",label: "")),
+        ui_properties_row("Show Bay 10% Clearances", ui_input_switch(model(),"u_show_bay_sections",label: ""))
+    )
+    ))
+  ),
+
+  u_tree_info: public_formula(
+    let(selectedTree: find(model().veg_clearance~c_combined_trees, model().veg_clearance~c_combined_trees[].is_selected), 
+    
+    ui_mixed(
+    
+    if(selectedTree,
+      ui_panel(
+        "Tree Info", ui_mixed(
+        ui_properties_panel(
+          ui_properties_row("Area (m2)", selectedTree.combined_trees_item.area),
+          ui_properties_row("Tree Height(m)", selectedTree.combined_trees_item.max_veg_height),
+          ui_properties_row("Is Climbable", selectedTree.veg_clearance~u_is_climbable),
+          ui_properties_row("Fall in Risk", selectedTree.veg_clearance~u_fall_in_risk),
+          ui_properties_row("Minimum Clearance", selectedTree.veg_clearance~u_minimum_clearance),
+          ui_properties_row("Overstrike", selectedTree.veg_clearance~u_overstrike),
+          ui_properties_row("RAGc", selectedTree.veg_clearance~u_ragc),
+          ))),
+          
+    model().veg_clearance~u_combined_trees,
+     ui_mixed(
+      ui_panel(
+        "Select Tree to view", "")))
+        ))
+  ),
+
+  u_tree_layer_row: formula(
+    let( trees:find(model().Datasets, model().Datasets[].dataset[].name= "SSEN2025/SHEPD/Trees"),
+          ui_properties_row("Tree GIS Data", //ui_input_switch(trees,"visible",label: "")),
+          
+           ui_input_segmented_control(trees,"visible", list(true, false),labels:list("On", "Off"))
+         ))
+  ),
+
+  u_tree_review: public_formula(
+    ui_mixed(
+        ui_properties_panel(u_tree_layer_row),
+    u_tree_info)
+  ),
+
+  u_veg_advance_panel: public_formula(
+    ui_tabs(
+     u_veg_advance_tab,
+      u_source_data_tab,
+      )
+  ),
+
+  u_veg_advance_tab: public_formula(
+    ui_tab("Vegetation - Advance",
+    ui_mixed(
+      //if( and(model().u_show_fall_areas= false, model().u_show_fall_arc= false, model().u_show_tree_rag= false), 
+      //ui_button("Activate All" , do(make_field_mutation(model(), u_show_fall_areas:true, u_show_fall_arc:true, u_show_tree_rag:true))),
+      //ui_button("Deactivate All" , do(make_field_mutation(model(), u_show_fall_areas:false, u_show_fall_arc:false, u_show_tree_rag:false)))),
+      ui_properties_panel(
+      
+        ui_properties_row("Show Fall-in Area", ui_input_switch(model(),"u_show_fall_areas",label: "")),
+        ui_properties_row("Show Fall-in Arcs", ui_input_switch(model(),"u_show_fall_arc",label: "")),
+        ui_properties_row("Show Tree RAG Colours ", ui_input_switch(model(),"u_show_tree_rag",label: "")),
+        u_tree_layer_row,
+    )
+    ))
+  ),
+
+  u_veg_standard_panel: public_formula(
+    ui_tabs(
+     u_veg_standard_tab,
+      foliage_deviation~u_veg_standard_foliage_tab,
+      u_source_data_tab,
+      )
+  ),
+
+  u_veg_standard_tab: public_formula(
+    ui_tab("Vegetation - Standard",
+    ui_mixed(
+      if( and(model().u_show_red_zone= false, model().u_show_amber_zone= false, model().u_show_amber_zone= false), 
+      ui_button("Activate All" , do(make_field_mutation(model(), u_show_red_zone:true, u_show_amber_zone:true, u_show_nearest_tree:true))),
+      ui_button("Deactivate All" , do(make_field_mutation(model(), u_show_red_zone:false, u_show_amber_zone:false, u_show_nearest_tree:false)))),
+      
+      ui_properties_panel(
+        ui_properties_row("Show Red Zone", ui_input_switch(model(),"u_show_red_zone",label: "")),
+        ui_properties_row("Show Amber Zone ", ui_input_switch(model(),"u_show_amber_zone",label: "")),
+        ui_properties_row("Show Nearest Tree", ui_input_switch(model(),"u_show_nearest_tree",label: "")),
+        )
+    ))
+  ),
+)

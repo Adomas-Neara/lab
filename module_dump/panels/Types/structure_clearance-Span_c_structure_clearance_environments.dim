@@ -1,0 +1,26 @@
+// @dim=0.1
+
+class_extension("structure_clearance~ConductorSpan:C:c_structure_clearance_environments",
+
+  u_viz_show_building_distance: public_formula(
+    if(model().u_show_building_distance,
+    viz(list(viz("style", "black font_size:20 bg_color:cyan", 
+        list(viz("text", structure_clearance_environments_item.structure_clearance~u_structure_clearance_lidar.start + vec3(0,0,1m),
+        text_unit(structure_clearance_environments_item.structure_clearance~u_structure_clearance_lidar.distance, "m")))),
+        
+        viz("style", "solid cyan width:0.2", 
+        list(viz("line", structure_clearance_environments_item.structure_clearance~u_structure_clearance_lidar.start, 
+        structure_clearance_environments_item.structure_clearance~u_structure_clearance_lidar.end)
+        
+        
+        )))))
+    
+    //structure_clearance_environments_item.structure_clearance~u_structure_clearance_lidar.distance)
+  ),
+
+  u_viz_show_building_fail: public_formula(
+    if(model().u_show_building_fail,
+    span.structure_clearance~u_viz_structure_clearance_survey_failed_structure)
+    //structure_clearance_environments_item.structure_clearance~u_structure_points)
+  ),
+)

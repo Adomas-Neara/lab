@@ -1,0 +1,91 @@
+A: Building Clearance [SSEN2025_SHEPD_QC Merged Delivery Non-Veg Reports].csv (266,097 rows)
+B: Building Clearance [SSEN2025_SHEPD_EXPT GITHUB QCQC Merged Delivery Non-Veg Reports].csv (266,416 rows)
+Rows matched by: Global ID
+
+FIELD MISMATCH - rejected from output:
+  only in A: Block Name
+  only in B: Span Block Name
+
+Rows only in A: 34,056, only in B: 34,375 (excluded)
+
+Compared fields:
+  Location [string] [ignored]: '=': 221,694, '!=': 10,347
+  In Scope [boolean]: 'unchanged': 232,041
+  Asset Number [string]: '=': 232,041
+  Span Lidar Quality [string]: '=': 232,020, '!=': 21
+  Pole Lidar Quality [string]: '=': 232,039, '!=': 2
+  SSEN NRN [real]: '=': 228,937, 'both null': 3,104
+  Circuit Reference [string]: '=': 191,508, 'both null': 40,533
+  Span Voltage [string]: '=': 232,041
+  Reporting Voltage [string]: '=': 232,041
+  Required Structure Clearance [real]: '=': 232,041
+  Structure Clearance Distance [real]: 'both null': 226,621, '=': 5,400, '>': 10, '<': 6, 'null_mismatch': 4
+  Structure Clearance Violation [boolean]: 'unchanged': 232,038, 'false -> true': 2, 'true -> false': 1
+  Shortest Dist Coord Structure X [real]: 'both null': 227,024, '=': 4,998, '<': 8, '>': 8, 'null_mismatch': 3
+  Shortest Dist Coord Structure Y [real]: 'both null': 227,024, '=': 4,995, '>': 12, '<': 7, 'null_mismatch': 3
+  Failed Sections Percent [int]: '=': 232,035, '<': 4, '>': 2
+  Failed Sections Symbol [string]: 'both null': 226,621, '=': 5,412, '!=': 4, 'null_mismatch': 4
+  Viz Show Building Distance [string]: 'both null': 232,041
+  Viz Show Building Fail [string]: 'both null': 232,041
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+---------------------------------------------------------------------------+
+  | Metric                             | Value                                                                     |
+  +------------------------------------+---------------------------------------------------------------------------+
+  | Rows compared                      | 232,041                                                                   |
+  | Rows with any change               | 51 (0.02%)                                                                |
+  | Rows fully unchanged               | 231,990 (99.98%)                                                          |
+  | Fields compared                    | 17                                                                        |
+  | Fields with changes                | 8                                                                         |
+  | Fields never changed               | 9                                                                         |
+  | Total changed cells                | 101                                                                       |
+  | Avg changed fields per changed row | 1.98                                                                      |
+  | Most changed field                 | Shortest Dist Coord Structure Y (22)                                      |
+  | Most changed row                   | 101556038:101613748-100906756&101556038:101613748 400V, survey (6 fields) |
+  +------------------------------------+---------------------------------------------------------------------------+
+
+Changes per field:
+  +---------------------------------+---------+---------+--------+---------------+---------------+
+  | Field                           | Type    | Changed | % rows | Null mismatch | Value changes |
+  +---------------------------------+---------+---------+--------+---------------+---------------+
+  | Shortest Dist Coord Structure Y | real    |      22 |  0.01% |             3 |            19 |
+  | Span Lidar Quality              | string  |      21 |  0.01% |             0 |            21 |
+  | Structure Clearance Distance    | real    |      20 |  0.01% |             4 |            16 |
+  | Shortest Dist Coord Structure X | real    |      19 |  0.01% |             3 |            16 |
+  | Failed Sections Symbol          | string  |       8 |  0.00% |             4 |             4 |
+  | Failed Sections Percent         | int     |       6 |  0.00% |             0 |             6 |
+  | Structure Clearance Violation   | boolean |       3 |  0.00% |             0 |             3 |
+  | Pole Lidar Quality              | string  |       2 |  0.00% |             0 |             2 |
+  +---------------------------------+---------+---------+--------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+---------+--------+
+  | # fields changed |    Rows | % rows |
+  +------------------+---------+--------+
+  |                0 | 231,990 | 99.98% |
+  |                1 |      30 |  0.01% |
+  |                2 |       5 |  0.00% |
+  |                3 |      11 |  0.00% |
+  |                5 |       2 |  0.00% |
+  |                6 |       3 |  0.00% |
+  +------------------+---------+--------+
+
+Top 10 most changed rows:
+  +-----------------------------------------------------------------------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | Global ID                                                             | # changed | Fields                                                                                                                                                                         |
+  +-----------------------------------------------------------------------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | 101556038:101613748-100906756&101556038:101613748 400V, survey        |         6 | Structure Clearance Distance, Structure Clearance Violation, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y, Failed Sections Percent, Failed Sections Symbol |
+  | 101556345:102132441-118494903-EOspan&101556345:102132441 400V, survey |         6 | Structure Clearance Distance, Structure Clearance Violation, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y, Failed Sections Percent, Failed Sections Symbol |
+  | 101578104:102159153-100912849&101578104:102159153 400V, survey        |         6 | Structure Clearance Distance, Structure Clearance Violation, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y, Failed Sections Percent, Failed Sections Symbol |
+  | 101536395:101536397-100940638&101536395:101536397 400V, survey        |         5 | Structure Clearance Distance, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y, Failed Sections Percent, Failed Sections Symbol                                |
+  | 101556797:101556798-100920004&101556797:101556798 400V, survey        |         5 | Structure Clearance Distance, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y, Failed Sections Percent, Failed Sections Symbol                                |
+  | 101522367:101522368-100933793&101522368:101522367 400V, survey        |         3 | Structure Clearance Distance, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y                                                                                 |
+  | 101534525:101534825-100941402&101534825:101534525 230V, survey        |         3 | Structure Clearance Distance, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y                                                                                 |
+  | 101534577:101534579-100932407&101534577:101534579 400V, survey        |         3 | Structure Clearance Distance, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y                                                                                 |
+  | 101534799:101534801-100929391&101534799:101534801 400V, survey        |         3 | Structure Clearance Distance, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y                                                                                 |
+  | 101535101:101535102-100925952&101535101:101535102 400V, survey        |         3 | Structure Clearance Distance, Shortest Dist Coord Structure X, Shortest Dist Coord Structure Y                                                                                 |
+  +-----------------------------------------------------------------------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+

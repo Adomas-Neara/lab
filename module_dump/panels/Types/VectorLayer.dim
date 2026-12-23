@@ -1,0 +1,12 @@
+// @dim=0.1
+
+class_extension(~VectorLayer,
+
+  u_analytics_map: formula(
+    ui_input_switch(self,"visible_on_map",label: "")
+  ),
+
+  u_perspective_map: formula(
+    ui_input_switch(self,"visible",label: "")
+  ),
+)

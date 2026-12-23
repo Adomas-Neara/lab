@@ -1,0 +1,14 @@
+{
+  id: "b3a85cd121b957c6cc01aa8"
+  key: "panels~gis_viz"
+  default_namespace: {
+    n: null
+  }
+  type_key: "panels~GISDisplay"
+  data:
+    '''
+    gis_dataset_id,gis_label
+    dyuf4Zkdr5Lr,Ordinance Survey
+    dUvZ9OfW67qD,EO/Maximo GIS
+    '''
+}

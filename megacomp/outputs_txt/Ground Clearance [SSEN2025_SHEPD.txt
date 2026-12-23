@@ -1,0 +1,120 @@
+A: Ground Clearance [SSEN2025_SHEPD_QC Merged Delivery Terrain Reports].csv (225,673 rows)
+B: Ground Clearance [SSEN2025_SHEPD_EXPT GITHUB QCQC Merged Delivery Terrain Reports].csv (266,403 rows)
+Rows matched by: Global ID
+
+FIELD MISMATCH - rejected from output:
+  only in A: Block Name
+  only in B: Span Block Name
+
+Rows only in A: 32,824, only in B: 73,554 (excluded)
+
+Compared fields:
+  Location [string] [ignored]: '=': 143,503, '!=': 49,346
+  In Scope [boolean]: 'unchanged': 192,849
+  Asset Number [string]: '=': 192,849
+  Span Lidar Quality [string]: '=': 192,820, '!=': 29
+  Pole Lidar Quality [string]: '=': 191,422, '!=': 1,427
+  SSEN NRN [real]: '=': 190,202, 'both null': 2,647
+  Circuit Reference [string]: '=': 159,054, 'both null': 33,795
+  Span Voltage [string]: '=': 192,849
+  Reporting Voltage [string]: '=': 192,849
+  Ground Clearance Violation [boolean]: 'unchanged': 190,354, 'false -> true': 2,468, 'true -> false': 27
+  Ground Clearance Vertical Violation [boolean]: 'unchanged': 190,767, 'false -> true': 2,028, 'true -> false': 54
+  Road Clearance Violation [boolean]: 'unchanged': 192,700, 'false -> true': 131, 'true -> false': 18
+  Ground Clearance [real]: '=': 160,096, '>': 32,020, '<': 733
+  Ground Clearance Vertical Distance [real]: '=': 162,566, '>': 29,407, '<': 842, 'both null': 21, 'null_mismatch': 13
+  Road Clearance [real]: 'both null': 170,493, '=': 20,225, '>': 1,856, '<': 268, 'null_mismatch': 7
+  Required Ground Clearance [real]: '=': 192,849
+  Required Road Clearance [real]: '=': 192,849
+  Crosses Road? [boolean]: 'unchanged': 192,842, 'true -> false': 4, 'false -> true': 3
+  Crosses High Load Road? [boolean]: 'unchanged': 192,849
+  Crosses Railway? [boolean]: 'unchanged': 192,849
+  Crosses Nav Waterway? [boolean]: 'unchanged': 192,849
+  Crosses Canal? [boolean]: 'unchanged': 192,849
+  Lowest Conductor Point X [real]: '=': 156,353, '<': 18,515, '>': 17,981
+  Lowest Conductor Point Y [real]: '=': 156,311, '<': 18,414, '>': 18,124
+  Span Lowest Coordinate (X,Y) [string]: '=': 153,979, '!=': 38,870
+  Nearest Pole Distance [real]: '=': 158,903, '>': 17,903, '<': 16,043
+  Nearest Pole Number [string]: '=': 182,765, '!=': 6,169, 'both null': 3,730, 'null_mismatch': 185
+  Viz Show Ground Clearance [string]: 'both null': 192,849
+  Viz Show Ground Clearance Distance [string]: '=': 156,592, '!=': 36,257
+  Viz Show Vertical Ground Clearance [string]: 'both null': 192,849
+  Viz Show Road Cross [string]: 'both null': 170,491, '=': 22,351, 'null_mismatch': 7
+  Viz Show Road Clearance [string]: 'both null': 192,849
+  Viz Bay 10% Clearances [string]: 'both null': 192,849
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+----------------------------------------------------------------------------+
+  | Metric                             | Value                                                                      |
+  +------------------------------------+----------------------------------------------------------------------------+
+  | Rows compared                      | 192,849                                                                    |
+  | Rows with any change               | 44,305 (22.97%)                                                            |
+  | Rows fully unchanged               | 148,544 (77.03%)                                                           |
+  | Fields compared                    | 32                                                                         |
+  | Fields with changes                | 16                                                                         |
+  | Fields never changed               | 16                                                                         |
+  | Total changed cells                | 259,803                                                                    |
+  | Avg changed fields per changed row | 5.86                                                                       |
+  | Most changed field                 | Span Lowest Coordinate (X,Y) (38,870)                                      |
+  | Most changed row                   | 101491770:101539809-100929071&101491770:101539809 400V, survey (11 fields) |
+  +------------------------------------+----------------------------------------------------------------------------+
+
+Changes per field:
+  +-------------------------------------+---------+---------+--------+---------------+---------------+
+  | Field                               | Type    | Changed | % rows | Null mismatch | Value changes |
+  +-------------------------------------+---------+---------+--------+---------------+---------------+
+  | Span Lowest Coordinate (X,Y)        | string  |  38,870 | 20.16% |             0 |        38,870 |
+  | Lowest Conductor Point Y            | real    |  36,538 | 18.95% |             0 |        36,538 |
+  | Lowest Conductor Point X            | real    |  36,496 | 18.92% |             0 |        36,496 |
+  | Viz Show Ground Clearance Distance  | string  |  36,257 | 18.80% |             0 |        36,257 |
+  | Nearest Pole Distance               | real    |  33,946 | 17.60% |             0 |        33,946 |
+  | Ground Clearance                    | real    |  32,753 | 16.98% |             0 |        32,753 |
+  | Ground Clearance Vertical Distance  | real    |  30,262 | 15.69% |            13 |        30,249 |
+  | Nearest Pole Number                 | string  |   6,354 |  3.29% |           185 |         6,169 |
+  | Ground Clearance Violation          | boolean |   2,495 |  1.29% |             0 |         2,495 |
+  | Road Clearance                      | real    |   2,131 |  1.11% |             7 |         2,124 |
+  | Ground Clearance Vertical Violation | boolean |   2,082 |  1.08% |             0 |         2,082 |
+  | Pole Lidar Quality                  | string  |   1,427 |  0.74% |             0 |         1,427 |
+  | Road Clearance Violation            | boolean |     149 |  0.08% |             0 |           149 |
+  | Span Lidar Quality                  | string  |      29 |  0.02% |             0 |            29 |
+  | Crosses Road?                       | boolean |       7 |  0.00% |             0 |             7 |
+  | Viz Show Road Cross                 | string  |       7 |  0.00% |             7 |             0 |
+  +-------------------------------------+---------+---------+--------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+---------+--------+
+  | # fields changed |    Rows | % rows |
+  +------------------+---------+--------+
+  |                0 | 148,544 | 77.03% |
+  |                1 |   3,727 |  1.93% |
+  |                2 |   2,999 |  1.56% |
+  |                3 |   2,324 |  1.21% |
+  |                4 |   2,055 |  1.07% |
+  |                5 |   3,707 |  1.92% |
+  |                6 |   2,112 |  1.10% |
+  |                7 |  18,350 |  9.52% |
+  |                8 |   6,638 |  3.44% |
+  |                9 |   1,841 |  0.95% |
+  |               10 |     516 |  0.27% |
+  |               11 |      36 |  0.02% |
+  +------------------+---------+--------+
+
+Top 10 most changed rows:
+  +----------------------------------------------------------------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | Global ID                                                      | # changed | Fields                                                                                                                                                                                                                                                                                                       |
+  +----------------------------------------------------------------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | 101491770:101539809-100929071&101491770:101539809 400V, survey |        11 | Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance, Viz Show Road Cross                                   |
+  | 102493515:102601343-100696037&102493515:102601343 11kV, survey |        11 | Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance      |
+  | 101987955:101987956-100671036&101987955:101987956 11kV, survey |        11 | Pole Lidar Quality, Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance  |
+  | 102587469:102587470-100724649&102587469:102587470 11kV, survey |        11 | Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance      |
+  | 102590462:102590464-100690729&102590462:102590464 11kV, survey |        11 | Ground Clearance Violation, Ground Clearance Vertical Violation, Road Clearance Violation, Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Viz Show Ground Clearance Distance |
+  | 101489372:101500794-100945772&101489372:101500794 400V, survey |        11 | Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance      |
+  | 101490337:101496076-100958672&101490337:101496076 400V, survey |        11 | Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance      |
+  | 102601319:102601329-100696703&102601319:102601329 11kV, survey |        11 | Pole Lidar Quality, Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance  |
+  | 101500851:101811936-100960447&101811936:101500851 400V, survey |        11 | Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance      |
+  | 101986617:101986618-100677504&101986617:101986618 11kV, survey |        11 | Ground Clearance Violation, Ground Clearance Vertical Violation, Ground Clearance, Ground Clearance Vertical Distance, Road Clearance, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y), Nearest Pole Distance, Nearest Pole Number, Viz Show Ground Clearance Distance      |
+  +----------------------------------------------------------------+-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+

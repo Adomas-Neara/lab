@@ -1,0 +1,90 @@
+A: Ground Clearance [SSEN2024_Merged Delivery Terrain Reports gp10% test].csv (459,315 rows)
+B: ground_clearance~Ground Clearance [SSEN2025_SHEPD_Merged Delivery Terrain Reports Viz planes test].csv (258,558 rows)
+Rows matched by: Global ID
+
+FIELD MISMATCH - rejected from output:
+  only in A: Ground Clearance Environments Item Points Around Closest Ground Point
+  only in A: Ground Clearance Environments Item Veg Points Above Closest Ground Point
+  only in A: Ground Clearance Violation
+  only in A: Road Clearance Violation
+  only in A: Ground Clearance
+  only in A: Road Clearance
+  only in B: Points Around Closest Ground Point
+  only in B: Veg Points Above Closest Ground Point
+  only in B: Global Id
+  only in B: Ground Clearance Plane Violation
+  only in B: Road Clearance Plane Violation
+  only in B: Ground Plane Clearance
+  only in B: Road Plane Clearance
+  only in B: Ground Clearance 3D Distance
+  only in B: Ground Clearance Vertical Distance
+  only in B: Road Clearance Distance
+
+Rows only in A: 459,315, only in B: 258,558 (excluded)
+
+Compared fields:
+  Location [string]: 
+  In Scope [string]: 
+  Asset Number [string]: 
+  Span Lidar Quality [string]: 
+  Poles LiDAR Quality [string]: 
+  SSEN NRN [string]: 
+  Circuit Reference [string]: 
+  Span Voltage [string]: 
+  Reporting Voltage [string]: 
+  Required Ground Clearance [string]: 
+  Required Road Clearance (TBC) [string]: 
+  Crosses Road? [string]: 
+  Crosses High Load Road? [string]: 
+  Crosses Railway? [string]: 
+  Crosses Nav Waterway? [string]: 
+  Crosses Canal? [string]: 
+  Lowest Conductor Point X [string]: 
+  Lowest Conductor Point Y [string]: 
+  Span Lowest Coordinate (X,Y) [string]: 
+  Esqcrlandusage [string]: 
+  Esqcrlive [string]: 
+  Ground Clearance Environments Item Viz Ground Plane [string]: 
+  Ground Clearance Environments Item Viz Road Plane [string]: 
+  Viz Show Road Plane Clearance [string]: 
+  Viz Nearest Pole 3d [string]: 
+  Viz Nearest Pole [string]: 
+  Viz Show Ground Plane Clearance [string]: 
+  Viz Show Vertical Ground Clearance [string]: 
+  Viz Show Ground Clearance [string]: 
+  Viz Show Ground Clearance Distance [string]: 
+  Viz Show Road Cross [string]: 
+  Viz Show Road Clearance [string]: 
+  Viz Bay 10% Clearances [string]: 
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+-------+
+  | Metric                             | Value |
+  +------------------------------------+-------+
+  | Rows compared                      | 0     |
+  | Rows with any change               | 0 (-) |
+  | Rows fully unchanged               | 0 (-) |
+  | Fields compared                    | 33    |
+  | Fields with changes                | 0     |
+  | Fields never changed               | 33    |
+  | Total changed cells                | 0     |
+  | Avg changed fields per changed row | -     |
+  | Most changed field                 | -     |
+  | Most changed row                   | -     |
+  +------------------------------------+-------+
+
+Changes per field:
+  +-------+------+---------+--------+---------------+---------------+
+  | Field | Type | Changed | % rows | Null mismatch | Value changes |
+  +-------+------+---------+--------+---------------+---------------+
+  +-------+------+---------+--------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+------+--------+
+  | # fields changed | Rows | % rows |
+  +------------------+------+--------+
+  +------------------+------+--------+

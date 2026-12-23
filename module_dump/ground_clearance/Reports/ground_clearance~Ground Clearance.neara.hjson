@@ -1,0 +1,1360 @@
+{
+  id: "b410d99e4b6079e53735e769"
+  title: "ground_clearance~Ground Clearance"
+  description: null
+  root: "Model"
+  favorite: false
+  editable_data: true
+  export_column_header_type: "field_title"
+  table: {
+    query: {
+      queries: [
+        {
+          collection: "Spans"
+          filter: {
+            conditions: []
+            bounds_filter: "none"
+            quick_search: null
+          }
+        }
+        {
+          collection: "ground_clearance~c_ground_clearance_environments"
+          filter: {
+            conditions: [
+              {
+                type: "annotated"
+                annotated: {
+                  name: "col:u_in_scope"
+                  expr: {
+                    type: "func"
+                    func: {
+                      args: [
+                        {
+                          type: "func"
+                          func: {
+                            args: [
+                              {
+                                type: "func"
+                                func: {
+                                  args: [
+                                    {
+                                      type: "field"
+                                      field: {
+                                        name: "u_in_scope"
+                                      }
+                                    }
+                                  ]
+                                  name: "is_null"
+                                }
+                              }
+                            ]
+                            name: "not"
+                          }
+                        }
+                        {
+                          type: "field"
+                          field: {
+                            name: "u_in_scope"
+                          }
+                        }
+                      ]
+                      name: "and"
+                    }
+                  }
+                }
+              }
+            ]
+            bounds_filter: "none"
+            quick_search: null
+          }
+        }
+      ]
+      sort: {
+        fields: []
+      }
+      page_size: 300
+      offset: 0
+    }
+    fields: [
+      {
+        name: "u_in_scope"
+        title: "In Scope"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "u_global_id"
+        title: "Global Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_assetnum"
+        title: "Asset Number"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.lidar_report~u_lidar_quality"
+        title: "Span Lidar Quality"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_pole_lidar_quality"
+        title: "Poles LiDAR Quality"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_circuit_id_corrected"
+        title: "SSEN NRN"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_circuit_reference_final"
+        title: "Circuit Reference"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_voltage"
+        title: "Span Voltage"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.qa~u_voltage_class"
+        title: "Reporting Voltage"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_ground_clearance_plane_violation"
+        title: "Ground Clearance Plane Violation"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_road_clearance_plane_violation"
+        title: "Road Clearance Plane Violation"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_ground_plane_clearance_distance.distance"
+        title: "Ground Plane Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_road_plane_clearance_distance.distance"
+        title: "Road Plane Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_trust_the_ground_plane"
+        title: "Trust The Ground Plane"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.customer_data~u_required_ground_clearance"
+        title: "Required Ground Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.customer_data~u_required_ground_clearance_details_road.min_clearance"
+        title: "Required Road Clearance (TBC)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_cr_roads"
+        title: "Crosses Road?"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_cr_high_ld_routs"
+        title: "Crosses High Load Road?"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_cr_rails"
+        title: "Crosses Railway?"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_cr_nav"
+        title: "Crosses Nav Waterway?"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_cr_canals"
+        title: "Crosses Canal?"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "u_plane_conductor_point.x"
+        title: "Lowest Conductor Point X"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "u_plane_conductor_point.y"
+        title: "Lowest Conductor Point Y"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "u_plane_conductor_xy"
+        title: "Span Lowest Coordinate (X,Y)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_esqcrlandusage"
+        title: "Esqcrlandusage"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.global_schema~u_esqcrlive"
+        title: "Esqcrlive"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_road_plane_clearance"
+        title: "Viz Show Road Plane Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_nearest_pole_3d"
+        title: "Viz Nearest Pole 3d"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_nearest_pole"
+        title: "Viz Nearest Pole"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_ground_plane_clearance"
+        title: "Viz Show Ground Plane Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_ground_clearance_distance"
+        title: "Viz Show Ground Clearance Distance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_road_cross"
+        title: "Viz Show Road Cross"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "u_viz_show_road_clearance"
+        title: "Viz Show Road Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "u_show_bay_viz"
+        title: "Viz Bay 10% Clearances"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_ground_clearance"
+        title: "Viz Show Ground Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_vertical_ground_clearance"
+        title: "Viz Show Vertical Ground Clearance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_terrain_plane"
+        title: "Viz Show Terrain Plane"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "panels~u_viz_show_road_plane"
+        title: "Viz Show Road Plane"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical.distance"
+        title: "Ground Clearance Vertical Distance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_ground_clearance_vertical_violation"
+        title: "Ground Clearance Vertical Violation"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_ground_clearance_lidar.distance"
+        title: "Ground Clearance 3D Distance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ground_clearance_environments_item.ground_clearance~u_road_clearance_lidar.distance"
+        title: "Road Clearance Distance"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+    ]
+    drilldown: null
+  }
+  views: []
+  visibility: {
+    visibility: "external"
+    org_id: null
+  }
+  viz_config: {
+    visualizing: false
+    visualizing_quick_toggle: true
+    visualizing_pinned: false
+    color3d_objects: false
+    visualize_on_world_terrain: false
+    world_geom_source: false
+    elevation_geom_source: null
+    default_color: {
+      r: 1
+      g: 0
+      b: 0
+      a: 1
+    }
+    threshold: 5
+    overlay_min_zoom: 0
+    overlay_max_zoom: 23
+    interactive_terrain_visualization_mode: "none"
+    fill_polygons: false
+    tooltip_field: null
+    interactive_terrain_visualization_icon: {
+      fa_icon: null
+      legend_entry_name: null
+      icon_size: 30
+      icon_background_color: {
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+      }
+    }
+    hide_default_color_in_legend: false
+    opacity: 1
+    size_unit: "world_units"
+    line_thickness: 1
+    point_thickness: 1
+    border_color: null
+    border_thickness: 0
+    fill_pattern: "solid"
+    fill_pattern_density: "normal"
+    border_pattern: -1
+    enable_experimental_light_weight_model: false
+    light_weight_model_zoom_level_threshold: 16
+    light_weight_model_max_zoom_level_threshold: 23
+    light_weight_model_label_zoom_level_threshold: 18
+    light_weight_model_label_max_zoom_level_threshold: 23
+    tile_aggregation: null
+  }
+  local_mode: true
+  global_enabled: false
+  global_search_enabled: false
+  request_total_count: true
+  properties: {
+    customer_data~u_global_report: true
+  }
+}

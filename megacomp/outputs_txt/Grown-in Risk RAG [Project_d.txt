@@ -1,0 +1,80 @@
+A: Grown-in Risk RAG [Project_dkyQ54X2CWEf].csv (15,893 rows)
+B: Grown-in Risk RAG [Project_dKIFpz8PoyHJ].csv (11,637 rows)
+Rows matched by: Global Id
+
+Rows only in A: 4,256, only in B: 0 (excluded)
+
+Compared fields:
+  In Scope [boolean]: 'unchanged': 11,637
+  Asset Number [string]: '=': 11,016, 'both null': 621
+  Span Lidar Quality [string]: '=': 11,637
+  Pole Lidar Quality [string]: '=': 11,637
+  SSEN NRN [int]: '=': 10,797, 'both null': 840
+  Circuit Reference [string]: '=': 9,338, 'both null': 2,299
+  Span Voltage [string]: '=': 11,637
+  Reporting Voltage [string]: '=': 11,013, 'both null': 624
+  Conductor Type [string]: '=': 6,869, 'both null': 4,768
+  LV Bare Conductor [boolean]: 'unchanged': 11,637
+  Span Length [real]: '=': 11,637
+  Veg Infringement Distance [real]: 'both null': 6,984, '=': 4,653
+  Veg Clearance Threshold [real]: '=': 11,637
+  Worst Encroachment [string]: 'both null': 6,984, '=': 4,653
+  Red Encroachment Volume [real]: '=': 11,637
+  Amber Encroachment Volume [real]: '=': 11,637
+  Meterage Of Span With Encroachment [real]: '=': 11,637
+  Failed Sections Symbol [string]: '=': 11,635, '!=': 2
+  Check Ends [string]: 'both null': 11,637
+  Scan Date [string]: '=': 11,582, 'both null': 55
+  Leaf-Off Deviation [real]: '=': 11,582, 'both null': 55
+  Worst Encroachment - Leaf-Off [string]: 'both null': 6,594, '=': 5,043
+  Viz Show Red Zone [string]: '=': 11,637
+  Viz Show Amber Zone [string]: '=': 11,637
+  Green Zone [string]: '=': 11,637
+  Viz Show Nearest Tree Distance [string]: 'both null': 11,637
+  Small Clusters Veg Noise [string]: 'both null': 7,963, '=': 3,674
+  Block Name [string]: '=': 10,529, 'both null': 1,108
+  Global Id.1 [string]: '=': 11,637
+  location [string] [ignored]: '=': 11,628, '!=': 9
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+-------------------------------------------------+
+  | Metric                             | Value                                           |
+  +------------------------------------+-------------------------------------------------+
+  | Rows compared                      | 11,637                                          |
+  | Rows with any change               | 2 (0.02%)                                       |
+  | Rows fully unchanged               | 11,635 (99.98%)                                 |
+  | Fields compared                    | 29                                              |
+  | Fields with changes                | 1                                               |
+  | Fields never changed               | 28                                              |
+  | Total changed cells                | 2                                               |
+  | Avg changed fields per changed row | 1.00                                            |
+  | Most changed field                 | Failed Sections Symbol (2)                      |
+  | Most changed row                   | 101631454:102164974-100863656&survey (1 fields) |
+  +------------------------------------+-------------------------------------------------+
+
+Changes per field:
+  +------------------------+--------+---------+--------+---------------+---------------+
+  | Field                  | Type   | Changed | % rows | Null mismatch | Value changes |
+  +------------------------+--------+---------+--------+---------------+---------------+
+  | Failed Sections Symbol | string |       2 |  0.02% |             0 |             2 |
+  +------------------------+--------+---------+--------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+--------+--------+
+  | # fields changed |   Rows | % rows |
+  +------------------+--------+--------+
+  |                0 | 11,635 | 99.98% |
+  |                1 |      2 |  0.02% |
+  +------------------+--------+--------+
+
+Top 2 most changed rows:
+  +--------------------------------------+-----------+------------------------+
+  | Global Id                            | # changed | Fields                 |
+  +--------------------------------------+-----------+------------------------+
+  | 101631454:102164974-100863656&survey |         1 | Failed Sections Symbol |
+  | 101899568:101899600-100723102&survey |         1 | Failed Sections Symbol |
+  +--------------------------------------+-----------+------------------------+

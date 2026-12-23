@@ -1,0 +1,48 @@
+// @dim=0.1
+
+class_extension(~Model,
+
+  u_gis_datasets: formula(
+    panels~gis_viz
+  ),
+
+  u_show_amber_zone: public_property(boolean()),
+
+  u_show_bay_sections: public_property(boolean()),
+
+  u_show_building_distance: public_property(boolean()),
+
+  u_show_building_fail: public_property(boolean()),
+
+  u_show_fall_arc: public_property(boolean()),
+
+  u_show_fall_areas: public_property(boolean()),
+
+  u_show_gis_shift: public_property(boolean()),
+
+  u_show_gis_shift_distance: public_property(boolean()),
+
+  u_show_ground_clearance: public_property(boolean()),
+
+  u_show_ground_distance: public_property(boolean()),
+
+  u_show_ground_plane_clearance: public_property(boolean()),
+
+  u_show_nearest_pole: public_property(boolean()),
+
+  u_show_nearest_pole_for_vertical: public_property(boolean()),
+
+  u_show_nearest_tree: public_property(boolean()),
+
+  u_show_red_zone: public_property(boolean()),
+
+  u_show_road_cross: public_property(boolean()),
+
+  u_show_road_distance: public_property(boolean()),
+
+  u_show_road_plane_clearance: public_property(boolean()),
+
+  u_show_tree_rag: public_property(boolean()),
+
+  u_show_vertical_clearance: public_property(boolean()),
+)

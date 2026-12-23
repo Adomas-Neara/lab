@@ -1,0 +1,290 @@
+A: Ground Clearance Confidence [SSEN2025_SHEPD_Merged Delivery Terrain Reports_ConfidenceCheck 20261208 plane v2].csv (251,530 rows)
+B: ground_clearance~Ground Clearance [SSEN2025_SHEPD_Merged Delivery Terrain Reports Viz planes test].csv (251,494 rows)
+Rows matched by: Asset Number
+
+FIELD MISMATCH - rejected from output:
+  only in A: Display Text Height Comparison Summary
+  only in A: Plane and Vertical Diff
+  only in A: Ground Clearance Environments Item Local Ground Plane Z Diff
+  only in A: Points Around Closest Ground Point.1
+  only in A: Road Plane Clearance Distance
+  only in A: Ground Clearance Environments Item Ground Clearance Vertical Distance
+  only in A: Trust The Ground Plane
+  only in A: Ground Plane Lowest Coordinate (X,Y)
+  only in A: Road Plane Lowest Coordinate (X,Y)
+  only in A: Span Scan Time
+  only in A: Span Section Break
+  only in A: Pole Lidar Quality
+  only in A: Ground Clearance Violation
+  only in A: Ground Clearance Vertical Violation
+  only in A: Road Plane Violation
+  only in A: Road Clearance Violation
+  only in A: Ground Clearance
+  only in A: Road Clearance
+  only in A: Required Road Clearance
+  only in A: Nearest Pole Distance Vertical
+  only in A: Nearest Pole Distance 3D
+  only in A: Nearest Pole Number 3D
+  only in A: Viz Nearest Pole 3D
+  only in A: Nearest Pole Number Vertical
+  only in A: Viz Ground Plane
+  only in A: Viz Ground Plane Clearance Distance Distance
+  only in A: Block Name
+  only in B: Global Id
+  only in B: Poles LiDAR Quality
+  only in B: Road Clearance Plane Violation
+  only in B: Road Plane Clearance
+  only in B: Required Road Clearance (TBC)
+  only in B: Esqcrlandusage
+  only in B: Esqcrlive
+  only in B: Ground Clearance Environments Item Viz Ground Plane
+  only in B: Ground Clearance Environments Item Viz Road Plane
+  only in B: Viz Nearest Pole 3d
+  only in B: Ground Clearance 3D Distance
+  only in B: Ground Clearance Vertical Distance
+  only in B: Road Clearance Distance
+
+Rows only in A: 36, only in B: 0 (excluded)
+
+Compared fields:
+  Location [string] [ignored]: '=': 248,789, '!=': 2,705
+  Global ID [string]: '!=': 251,494
+  Points Around Closest Ground Point [string]: '=': 251,494
+  Veg Points Above Closest Ground Point [string]: '=': 251,494
+  Ground Plane Clearance [real]: '=': 243,350, '<': 5,600, '>': 2,542, 'null_mismatch': 2
+  In Scope [boolean]: 'unchanged': 251,494
+  Span Lidar Quality [string]: '=': 251,427, '!=': 67
+  SSEN NRN [real]: '=': 248,097, 'both null': 3,393, '<': 3, '>': 1
+  Circuit Reference [string]: '=': 207,019, 'both null': 44,475
+  Span Voltage [string]: '=': 251,494
+  Reporting Voltage [string]: '=': 251,494
+  Ground Clearance Plane Violation [boolean]: 'unchanged': 251,088, 'true -> false': 326, 'false -> true': 80
+  Required Ground Clearance [real]: '=': 251,494
+  Crosses Road? [boolean]: 'unchanged': 251,296, 'false -> true': 109, 'true -> false': 89
+  Crosses High Load Road? [boolean]: 'unchanged': 251,491, 'true -> false': 3
+  Crosses Railway? [boolean]: 'unchanged': 251,488, 'false -> true': 4, 'true -> false': 2
+  Crosses Nav Waterway? [boolean]: 'unchanged': 251,494
+  Crosses Canal? [boolean]: 'unchanged': 251,493, 'false -> true': 1
+  Lowest Conductor Point X [real]: '=': 248,968, '>': 1,273, '<': 1,253
+  Lowest Conductor Point Y [real]: '=': 248,947, '>': 1,309, '<': 1,238
+  Span Lowest Coordinate (X,Y) [string]: '=': 248,716, '!=': 2,778
+  Viz Nearest Pole [string] [ignored]: 'both null': 251,494
+  Viz Show Ground Plane Clearance [string] [ignored]: 'both null': 251,494
+  Viz Show Road Plane Clearance [string] [ignored]: 'both null': 251,494
+  Viz Show Ground Clearance [string] [ignored]: 'both null': 251,494
+  Viz Show Ground Clearance Distance [string] [ignored]: 'both null': 251,494
+  Viz Show Vertical Ground Clearance [string] [ignored]: 'both null': 251,494
+  Viz Show Road Cross [string] [ignored]: 'both null': 251,494
+  Viz Show Road Clearance [string] [ignored]: 'both null': 251,494
+  Viz Bay 10% Clearances [string] [ignored]: 'both null': 251,494
+
+============================================================
+OVERVIEW
+============================================================
+
+Overview:
+  +------------------------------------+----------------------+
+  | Metric                             | Value                |
+  +------------------------------------+----------------------+
+  | Rows compared                      | 251,494              |
+  | Rows with any change               | 251,494 (100.00%)    |
+  | Rows fully unchanged               | 0 (0.00%)            |
+  | Fields compared                    | 20                   |
+  | Fields with changes                | 12                   |
+  | Fields never changed               | 8                    |
+  | Total changed cells                | 268,174              |
+  | Avg changed fields per changed row | 1.07                 |
+  | Most changed field                 | Global ID (251,494)  |
+  | Most changed row                   | 100872191 (7 fields) |
+  +------------------------------------+----------------------+
+
+Changes per field:
+  +----------------------------------+---------+---------+---------+---------------+---------------+
+  | Field                            | Type    | Changed |  % rows | Null mismatch | Value changes |
+  +----------------------------------+---------+---------+---------+---------------+---------------+
+  | Global ID                        | string  | 251,494 | 100.00% |             0 |       251,494 |
+  | Ground Plane Clearance           | real    |   8,144 |   3.24% |             2 |         8,142 |
+  | Span Lowest Coordinate (X,Y)     | string  |   2,778 |   1.10% |             0 |         2,778 |
+  | Lowest Conductor Point Y         | real    |   2,547 |   1.01% |             0 |         2,547 |
+  | Lowest Conductor Point X         | real    |   2,526 |   1.00% |             0 |         2,526 |
+  | Ground Clearance Plane Violation | boolean |     406 |   0.16% |             0 |           406 |
+  | Crosses Road?                    | boolean |     198 |   0.08% |             0 |           198 |
+  | Span Lidar Quality               | string  |      67 |   0.03% |             0 |            67 |
+  | Crosses Railway?                 | boolean |       6 |   0.00% |             0 |             6 |
+  | SSEN NRN                         | real    |       4 |   0.00% |             0 |             4 |
+  | Crosses High Load Road?          | boolean |       3 |   0.00% |             0 |             3 |
+  | Crosses Canal?                   | boolean |       1 |   0.00% |             0 |             1 |
+  +----------------------------------+---------+---------+---------+---------------+---------------+
+
+Changed fields per row:
+  +------------------+---------+--------+
+  | # fields changed |    Rows | % rows |
+  +------------------+---------+--------+
+  |                1 | 242,350 | 96.36% |
+  |                2 |   6,033 |  2.40% |
+  |                3 |     626 |  0.25% |
+  |                4 |     858 |  0.34% |
+  |                5 |   1,342 |  0.53% |
+  |                6 |     257 |  0.10% |
+  |                7 |      28 |  0.01% |
+  +------------------+---------+--------+
+
+Top 10 most changed rows:
+  +------------------+-----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | Asset Number     | # changed | Fields                                                                                                                                                               |
+  +------------------+-----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | 100872191        |         7 | Global ID, Ground Plane Clearance, Span Lidar Quality, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)               |
+  | 100944710        |         7 | Global ID, Ground Plane Clearance, Span Lidar Quality, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)               |
+  | 194107843-EOspan |         7 | Global ID, Ground Plane Clearance, Span Lidar Quality, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)               |
+  | 100730568        |         7 | Global ID, Ground Plane Clearance, Crosses Road?, Crosses High Load Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)          |
+  | 100645413        |         7 | Global ID, Ground Plane Clearance, Span Lidar Quality, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)               |
+  | 100693196        |         7 | Global ID, Ground Plane Clearance, Span Lidar Quality, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)               |
+  | 100728513        |         7 | Global ID, Ground Plane Clearance, Span Lidar Quality, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)               |
+  | 100987836        |         7 | Global ID, Ground Plane Clearance, Span Lidar Quality, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)               |
+  | 100881921        |         7 | Global ID, Ground Plane Clearance, Crosses Road?, Crosses High Load Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y)          |
+  | 100909852        |         7 | Global ID, Ground Plane Clearance, Ground Clearance Plane Violation, Crosses Road?, Lowest Conductor Point X, Lowest Conductor Point Y, Span Lowest Coordinate (X,Y) |
+  +------------------+-----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Top 10 lower / 10 higher diffs: Ground Plane Clearance (B - A):
+  +--------------+--------+--------+---------+-----------+
+  | Asset Number |      A |      B |    Diff |  % change |
+  +--------------+--------+--------+---------+-----------+
+  |    101407141 | 58.610 | 12.540 | -46.070 |   -78.60% |
+  |    100921652 | 43.310 |  7.260 | -36.050 |   -83.24% |
+  |    100987534 | 38.680 |  6.680 | -32.000 |   -82.73% |
+  |    100706898 | 35.110 |  7.440 | -27.670 |   -78.81% |
+  |    100655887 | 33.000 |  8.120 | -24.880 |   -75.39% |
+  |    100871025 | 31.470 |  7.290 | -24.180 |   -76.84% |
+  |    100900362 | 31.030 |  8.640 | -22.390 |   -72.16% |
+  |    100932567 | 29.740 |  7.580 | -22.160 |   -74.51% |
+  |    100863249 | 28.540 |  8.190 | -20.350 |   -71.30% |
+  |    100691534 | 27.830 |  8.270 | -19.560 |   -70.28% |
+  |    101453141 |  3.300 | 11.140 |  +7.840 |  +237.58% |
+  |    100641916 |  0.690 |  7.300 |  +6.610 |  +957.97% |
+  |    100935094 |  0.320 |  6.880 |  +6.560 | +2050.00% |
+  |    100865807 |  0.220 |  6.660 |  +6.440 | +2927.27% |
+  |    100657256 |  0.970 |  7.250 |  +6.280 |  +647.42% |
+  |    100716944 |  0.450 |  6.390 |  +5.940 | +1320.00% |
+  |    100747017 |  0.440 |  6.290 |  +5.850 | +1329.55% |
+  |    101401891 |  1.190 |  6.890 |  +5.700 |  +478.99% |
+  |    100616998 |  1.100 |  6.730 |  +5.630 |  +511.82% |
+  |    100730952 |  2.190 |  7.600 |  +5.410 |  +247.03% |
+  +--------------+--------+--------+---------+-----------+
+  Diff distribution:
+                     < -20 |         9 #
+                 -20 to -5 |        57 #
+                  -5 to -1 |       250 ####
+                -1 to -0.2 |       862 #############
+             -0.2 to -0.05 |       834 #############
+                -0.05 to 0 |       530 ########
+                0 to +0.05 |     1,592 #########################
+             +0.05 to +0.2 |     1,582 #########################
+                +0.2 to +1 |     1,931 ##############################
+                  +1 to +5 |       483 ########
+                 +5 to +20 |        12 #
+                     > +20 |         0 
+
+Top 1 lower / 3 higher diffs: SSEN NRN (B - A):
+  +--------------+---------------------+---------------------+----------------+----------+
+  | Asset Number |                   A |                   B |           Diff | % change |
+  +--------------+---------------------+---------------------+----------------+----------+
+  |     29036912 | 888,889,000,000.000 | 888,888,888,888.000 |   -111,112.000 |   -0.00% |
+  |    101430216 | 935,000,000,000.000 | 935,006,000,000.000 | +6,000,000.000 |   +0.00% |
+  |    101430215 | 935,000,000,000.000 | 935,006,000,000.000 | +6,000,000.000 |   +0.00% |
+  |    101456980 | 909,000,000,000.000 | 909,002,000,000.000 | +2,000,000.000 |   +0.00% |
+  +--------------+---------------------+---------------------+----------------+----------+
+  Diff distribution:
+                  < -5e+06 |         0 
+          -5e+06 to -2e+06 |         0 
+          -2e+06 to -1e+06 |         0 
+        -1e+06 to -500,000 |         0 
+      -500,000 to -200,000 |         0 
+             -200,000 to 0 |         1 ###############
+             0 to +200,000 |         0 
+      +200,000 to +500,000 |         0 
+        +500,000 to +1e+06 |         0 
+          +1e+06 to +2e+06 |         1 ###############
+          +2e+06 to +5e+06 |         0 
+                  > +5e+06 |         2 ##############################
+
+Top 10 lower / 10 higher diffs: Lowest Conductor Point X (B - A):
+  +--------------+-------------+-------------+----------+----------+
+  | Asset Number |           A |           B |     Diff | % change |
+  +--------------+-------------+-------------+----------+----------+
+  |    100687964 | 375,895.930 | 375,438.710 | -457.220 |   -0.12% |
+  |    100871364 | 346,419.480 | 346,255.380 | -164.100 |   -0.05% |
+  |    100771107 | 360,149.710 | 360,013.350 | -136.360 |   -0.04% |
+  |    100785232 | 346,998.670 | 346,877.400 | -121.270 |   -0.03% |
+  |    100871773 |  71,264.260 |  71,153.490 | -110.770 |   -0.16% |
+  |    101394520 | 374,324.020 | 374,213.860 | -110.160 |   -0.03% |
+  |     29043091 | 356,277.410 | 356,167.980 | -109.430 |   -0.03% |
+  |    101349107 | 361,436.990 | 361,328.830 | -108.160 |   -0.03% |
+  |    100720556 | 331,822.650 | 331,722.020 | -100.630 |   -0.03% |
+  |    101003776 | 125,863.010 | 125,762.670 | -100.340 |   -0.08% |
+  |    100855087 | 104,979.120 | 105,185.800 | +206.680 |   +0.20% |
+  |     29028730 | 128,475.960 | 128,607.890 | +131.930 |   +0.10% |
+  |    100914805 | 373,617.520 | 373,745.870 | +128.350 |   +0.03% |
+  |    101349569 | 340,033.810 | 340,151.950 | +118.140 |   +0.03% |
+  |    101347294 | 313,004.560 | 313,120.930 | +116.370 |   +0.04% |
+  |     29026640 | 149,971.630 | 150,085.720 | +114.090 |   +0.08% |
+  |    101347458 | 307,397.670 | 307,509.210 | +111.540 |   +0.04% |
+  |    100675657 | 371,991.600 | 372,102.520 | +110.920 |   +0.03% |
+  |    100744153 | 339,038.860 | 339,145.590 | +106.730 |   +0.03% |
+  |    101391487 | 394,670.090 | 394,776.310 | +106.220 |   +0.03% |
+  +--------------+-------------+-------------+----------+----------+
+  Diff distribution:
+                    < -100 |        12 #
+               -100 to -20 |       316 ######################
+                 -20 to -5 |       171 ############
+                  -5 to -1 |       179 #############
+                -1 to -0.2 |        60 ####
+             -0.2 to -0.05 |       113 ########
+                -0.05 to 0 |       422 ##############################
+                0 to +0.05 |       428 ##############################
+             +0.05 to +0.2 |       154 ###########
+                +0.2 to +1 |        62 ####
+                  +1 to +5 |       159 ###########
+                 +5 to +20 |       166 ############
+               +20 to +100 |       274 ###################
+                    > +100 |        10 #
+
+Top 10 lower / 10 higher diffs: Lowest Conductor Point Y (B - A):
+  +------------------+-------------+-------------+----------+----------+
+  | Asset Number     |           A |           B |     Diff | % change |
+  +------------------+-------------+-------------+----------+----------+
+  | 101357466        | 855,267.750 | 855,113.000 | -154.750 |   -0.02% |
+  | 101349565        | 856,402.520 | 856,257.590 | -144.930 |   -0.02% |
+  | 101456097        | 854,812.480 | 854,672.930 | -139.550 |   -0.02% |
+  | 29031827         | 871,660.430 | 871,525.000 | -135.430 |   -0.02% |
+  | 100687964        | 780,612.160 | 780,480.440 | -131.720 |   -0.02% |
+  | 101347083        | 701,951.330 | 701,821.060 | -130.270 |   -0.02% |
+  | 101427784        | 816,151.840 | 816,027.100 | -124.740 |   -0.02% |
+  | 101442587        | 860,496.910 | 860,373.700 | -123.210 |   -0.01% |
+  | 100776313        | 649,421.290 | 649,300.120 | -121.170 |   -0.02% |
+  | 263025361-EOspan | 835,287.530 | 835,166.410 | -121.120 |   -0.01% |
+  | 101382554        | 755,011.280 | 755,159.080 | +147.800 |   +0.02% |
+  | 101357521        | 854,373.450 | 854,513.180 | +139.730 |   +0.02% |
+  | 100982713        | 649,531.190 | 649,669.990 | +138.800 |   +0.02% |
+  | 101349552        | 858,345.560 | 858,471.280 | +125.720 |   +0.01% |
+  | 101453359        | 857,870.320 | 857,994.030 | +123.710 |   +0.01% |
+  | 100645663        | 829,906.340 | 830,029.740 | +123.400 |   +0.01% |
+  | 101398083        | 704,687.600 | 704,807.260 | +119.660 |   +0.02% |
+  | 100633731        | 844,499.110 | 844,609.500 | +110.390 |   +0.01% |
+  | 100774218        | 843,423.680 | 843,532.210 | +108.530 |   +0.01% |
+  | 101363578        | 848,791.920 | 848,897.160 | +105.240 |   +0.01% |
+  +------------------+-------------+-------------+----------+----------+
+  Diff distribution:
+                    < -100 |        30 ##
+               -100 to -20 |       305 ####################
+                 -20 to -5 |       192 #############
+                  -5 to -1 |       146 ##########
+                -1 to -0.2 |        78 #####
+             -0.2 to -0.05 |       130 #########
+                -0.05 to 0 |       428 ############################
+                0 to +0.05 |       453 ##############################
+             +0.05 to +0.2 |       135 #########
+                +0.2 to +1 |        73 #####
+                  +1 to +5 |       173 ###########
+                 +5 to +20 |       150 ##########
+               +20 to +100 |       242 ################
+                    > +100 |        12 #

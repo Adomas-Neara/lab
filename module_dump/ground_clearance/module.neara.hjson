@@ -1,0 +1,23 @@
+{
+  organization_module_ref: {
+    organization_module_id: "MVYQFfLw1pbV"
+    organization_module_version_id: "M46JLemhOiUr"
+  }
+  title: "Clearance-Ground"
+  key: "ground_clearance"
+  description:
+    '''
+    * Ground clearance from span environment to ground lidar points
+    * Standard span report returns ground clearance as per as surveyed conditioned and maxop temperature condition
+    * Multi Environment report returns ground clearance results for user specified environments
+    [version1.0]
+    
+    Module Dependencies
+    customer_data~
+    '''
+  lock: "unlocked"
+  language_enhancement_config: {
+    language_enhancements: []
+  }
+  translation_data_table: null
+}

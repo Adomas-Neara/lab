@@ -1,0 +1,14 @@
+// @dim=0.1
+
+class_extension("ground_clearance~ConductorSpan:C:c_find_road_lines",
+
+  u_intersecting_road_selection: public_formula(
+    intersect_points(
+      find_road_lines_item.u_point_selection,
+      combine_points(
+        span.Environments[].ground_clearance~u_ground_points,
+      ),
+      "road",
+    )
+  ),
+)

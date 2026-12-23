@@ -1,0 +1,14 @@
+{
+  organization_module_ref: {
+    organization_module_id: "MioLfXxjd5NJ"
+    organization_module_version_id: "MhZOfFr0l7Sl"
+  }
+  title: "Panels"
+  key: "panels"
+  description: ""
+  lock: "unlocked"
+  language_enhancement_config: {
+    language_enhancements: []
+  }
+  translation_data_table: null
+}

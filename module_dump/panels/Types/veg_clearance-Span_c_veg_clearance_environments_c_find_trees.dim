@@ -1,0 +1,19 @@
+// @dim=0.1
+
+class_extension("veg_clearance~ConductorSpan:C:c_veg_clearance_environments:C:c_find_trees",
+
+  u_viz_show_fall_arc: public_formula(
+    if(model().u_show_fall_arc,
+    u_viz_arc_to_span)
+  ),
+
+  u_viz_show_fall_area: public_formula(
+    if(model().u_show_fall_areas,
+    u_point_selection_fall_in_risk)
+  ),
+
+  u_viz_show_tree_rag: public_formula(
+    if(model().u_show_tree_rag,
+    find_trees_item.u_viz_ragc)
+  ),
+)

@@ -1,0 +1,46 @@
+// @dim=0.1
+
+class(GISDisplay,
+
+  dateset_action_visible: formula(
+    make_immutable_record("ActionVisible", dataset:not_null(geodatasets), overwrite_name:gis_label)
+  ),
+
+  geodatasets: formula(
+    find( model().Datasets , 
+    model().Datasets[].dataset[].id = gis_dataset_id )
+  ),
+
+  gis_dataset_id: public_property(text()),
+
+  gis_label: public_property(text()),
+
+  gis_layer_panel: formula(
+    ui_panel(
+          ui_properties_panel(dateset_action_visible.properties_row),
+          
+        switch_table)
+              //ui_properties_panel(layer_action_visible[].properties_row))
+  ),
+
+  gis_layer_tab_panel: formula(
+    ui_tab( gis_label,gis_layer_panel)
+  ),
+
+  layer_action_visible: formula(
+    broadcast( layer:layers,
+    make_immutable_record("ActionVisible", vectorlayer:not_null(layer)))
+  ),
+
+  layers: public_formula(
+    geodatasets.VectorLayers
+  ),
+
+  switch_table: formula(
+    ui_collection_report(
+        items: filter_nulls(layers),
+        field_names: list("name", "u_perspective_map", "u_analytics_map"),
+        
+          )
+  ),
+)

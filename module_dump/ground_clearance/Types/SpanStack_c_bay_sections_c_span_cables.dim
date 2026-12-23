@@ -1,0 +1,42 @@
+// @dim=0.1
+
+class_extension("ground_clearance~SpanStack:C:c_bay_sections:C:c_span_cables",
+
+  u_ground_points: public_formula(
+    intersect_points(
+    categorize_volume(span_stack_c_bay_sections.u_section_volume,"section_points","ground"),
+    categorize_volume(make_canopy_volume(u_slice_cat,.3m,0.5m,0,1,200m),
+    "ground_points","ground"
+    )
+    )
+  ),
+
+  u_measure_distance: public_formula(
+    measure_distance(//span_cables_item.~catenary,
+    
+    u_slice_cat,
+    u_ground_points)
+  ),
+
+  u_road_points: public_formula(
+    intersect_points(
+      categorize_volume(span_stack_c_bay_sections.u_section_volume, "section_points", "ground"),
+      categorize_volume(
+        make_canopy_volume(u_slice_cat, .3m, 0.5m, 0, 1, 200m),
+        "ground_points",
+        "ground",
+      ),
+    )
+  ),
+
+  u_slice_cat: public_formula(
+    slice_catenaries(span_cables_item, 
+    start_ratio: span_stack_c_bay_sections.bay_sections_item/10 - 0.1 , 
+    end_ratio: span_stack_c_bay_sections.bay_sections_item/10 -0.09
+    )
+  ),
+
+  u_viz_dash: public_formula(
+    viz("line",u_measure_distance.~start,u_measure_distance.end)
+  ),
+)

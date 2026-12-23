@@ -1,0 +1,78 @@
+// @dim=0.1
+
+class_extension(~SpanStack,
+
+  u_bay_ground_points: public_formula(
+    categorize_volume(  
+      make_canopy_volume(Spans[].u_cables_survey,2m,1m,0,1,200m),
+      "ground_points", "ground"
+    )
+  ),
+
+  u_bay_ground_vertical_points: public_formula(
+    categorize_volume(  
+      make_canopy_volume(Spans[].u_cables_survey,0.2m,0m, 
+      -0.01,1.01, 
+      200m),
+      "ground_vertical_points", "ground"
+    )
+  ),
+
+  u_bay_section_number: public_formula(
+    10
+  ),
+
+  u_bay_sections: public_formula(
+    range(u_bay_section_number)
+    //range(1,round(int(length)/10))
+  ),
+
+  u_intersects_high_load_road_line: public_formula(
+    any(
+      geo_intersect(
+        filter(
+          model().customer_data~dt_road_lines,
+          model().customer_data~dt_road_lines[].trunkroad = "true",
+        )[].geometry,
+        geometry,
+      ),
+    )
+  ),
+
+  u_intersects_motorway_line: public_formula(
+    any(
+      geo_intersect(
+        filter(
+          model().customer_data~dt_road_lines,
+          model().customer_data~dt_road_lines[].class = "Motorway",
+        )[].geometry,
+        geometry,
+      ),
+    )
+  ),
+
+  u_intersects_other_road_line: public_formula(
+    any(
+      geo_intersect(
+        filter(
+          model().customer_data~dt_road_lines,
+          model().customer_data~dt_road_lines[].trunkroad = "false",
+        )[].geometry,
+        geometry,
+      ),
+    )
+  ),
+
+  u_intersects_road_polygon: public_formula(
+    any(
+      geo_intersect(
+        model().u_road_polygon_filtered[].geometry,
+        geometry
+      )
+    )
+  ),
+
+  u_lowest_span: public_formula(
+    min_by(Spans,Spans[].approximate_midpoint[].z)
+  ),
+)

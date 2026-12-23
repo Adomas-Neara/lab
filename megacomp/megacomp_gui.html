@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megacomp</title>
+<style>
+:root {
+	color-scheme: light dark; --scroll: #c3c8d0; --scroll-hover: #a3a9b3;
+	--bg: #f6f7f9; --surface: #ffffff; --border: #e2e5ea; --text: #1b1f24; --muted: #5f6873;
+	--accent: #2f6fde; --accent-soft: #e6eefc; --warn: #b4540a; --warn-soft: #fdf0e3;
+	--ok-soft: #eaf4ec; --ok: #2c7a3f; --bad: #b42318; --bar: #2f6fde;
+	--mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+	--s-same: #c9c7c0; --s-null: #ecebe7; --s-up: #2a78d6; --s-down: #eb6834; --s-diff: #6250d6; --s-nullmm: #1baf7a;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--scroll: #363c46; --scroll-hover: #4a515d;
+		--bg: #121418; --surface: #1b1e24; --border: #2c313a; --text: #e6e8eb; --muted: #9aa3ad;
+		--accent: #6b9bf0; --accent-soft: #1f2b40; --warn: #f0a35e; --warn-soft: #3a2a1a;
+		--ok-soft: #1c2c21; --ok: #79c58c; --bad: #f07a6e; --bar: #6b9bf0;
+		--s-same: #6e6d68; --s-null: #3d3d39; --s-up: #3987e5; --s-down: #d95926; --s-diff: #9085e9; --s-nullmm: #199e70;
+	}
+}
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+*:hover { scrollbar-color: var(--scroll-hover) transparent; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1800px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 20px; font-size: 13px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .03em; }
+select, input[type=search], input[type=text] { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; }
+.ignore-head { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-top: 14px; }
+.ignore-head input { max-width: 260px; }
+.ignore { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px 12px; max-height: 210px; overflow: auto; border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; margin-top: 6px; }
+.ignore label { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text); font-size: 13px; margin: 0; padding: 3px 0; display: flex; gap: 7px; align-items: center; cursor: pointer; }
+.ignore .empty { color: var(--muted); font-size: 13px; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 9px 22px; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.hint { color: var(--muted); font-size: 13px; }
+label.check { display: inline-flex; align-items: center; gap: 6px; margin: 0; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; cursor: pointer; }
+.cached { background: var(--accent-soft); border-radius: 7px; padding: 8px 12px; font-size: 13px; margin-bottom: 16px; }
+.progress { display: none; }
+.track { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+.progress-meta { display: flex; justify-content: space-between; margin-top: 7px; font-size: 13px; color: var(--muted); }
+.error { white-space: pre-wrap; color: var(--bad); font-family: var(--mono); font-size: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.tile { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.tile .k { font-size: 12px; color: var(--muted); }
+.tile .v { font-size: 18px; font-weight: 650; word-break: break-all; }
+.tile .v small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.notes { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; color: var(--muted); margin: 0; }
+.out { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.mono { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.barcell { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.bar { width: 90px; height: 6px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; flex: none; }
+.bar i { display: block; height: 100%; background: var(--bar); }
+.chip { display: inline-block; padding: 1px 7px; margin: 1px 3px 1px 0; border-radius: 99px; font-size: 12px; background: var(--accent-soft); white-space: nowrap; }
+.chip.same { background: var(--ok-soft); color: var(--ok); }
+.chip.null { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.chip.diff { background: var(--warn-soft); color: var(--warn); }
+tr.ignored td { opacity: .5; }
+tr.split td { border-top: 2px solid var(--border); }
+.tag { font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+#results { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+.legend span, .tip div { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.pie { display: flex; align-items: center; gap: 12px; cursor: default; }
+.pie svg { flex: none; display: block; }
+.pies td { vertical-align: middle; padding-top: 4px; padding-bottom: 4px; }
+.pie .pct { font-variant-numeric: tabular-nums; }
+.pie .none { color: var(--muted); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 10px; }
+.card-head h2 { margin: 0; }
+.hist { display: flex; align-items: flex-end; gap: 10px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hist svg { display: block; flex: none; overflow: visible; }
+.hist rect.hit { fill: transparent; }
+.hist rect.hit:hover + rect { opacity: .7; }
+.hist .totals { text-align: right; line-height: 1.3; }
+.tip { position: fixed; pointer-events: none; z-index: 10; display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.tip b { display: block; margin-bottom: 4px; font-size: 13px; }
+.tip div { display: flex; gap: 6px; }
+.tip .n { margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.columns .right { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+@media (max-width: 1100px) { .columns { grid-template-columns: minmax(0, 1fr); } .columns .right { position: static; max-height: none; overflow: visible; } }
+.card-head h2 { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+.fold { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform .15s; }
+.card.collapsed .fold { transform: rotate(180deg); }
+.card.collapsed .card-head { margin-bottom: 0; }
+.card.collapsed .card-head > :not(h2), .card.collapsed .card-body { display: none; }
+.card.flash { outline: 2px solid var(--accent); outline-offset: 2px; transition: outline-color 1s; }
+button.copy { background: none; color: var(--muted); padding: 0 2px; margin-right: 6px; border-radius: 4px; font-weight: 400; vertical-align: -2px; line-height: 0; }
+button.copy:hover { color: var(--accent); background: var(--accent-soft); }
+td.mono .id { display: inline-block; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+td.mono .id.copied { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--accent); }
+a.jump { color: var(--accent); text-decoration: none; }
+a.jump:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+	<h1>Megacomp</h1>
+	<p class="sub" id="folder">Field-by-field diff of two report CSVs</p>
+
+	<section class="card">
+		<div class="grid">
+			<div><label for="a">Report A (before)</label><select id="a"></select></div>
+			<div><label for="b">Report B (after)</label><select id="b"></select></div>
+			<div><label for="key">ID field</label><select id="key"></select></div>
+			<div><label for="name">Output name</label><input type="text" id="name" placeholder="A_vs_B"></div>
+		</div>
+		<div class="ignore-head">
+			<label style="margin:0">Ignore fields <span class="hint" id="ignore-count"></span></label>
+			<input type="search" id="filter" placeholder="Filter fields">
+		</div>
+		<div class="ignore" id="ignore"><span class="empty">Select both reports to load fields</span></div>
+		<div class="actions">
+			<button id="go" disabled>Compare</button>
+			<label class="check"><input type="checkbox" id="force">Re-run even if cached</label>
+			<span class="hint" id="hint"></span>
+		</div>
+	</section>
+
+	<section class="card progress" id="progress">
+		<div class="track"><div class="fill" id="fill"></div></div>
+		<div class="progress-meta"><span id="stage">Starting</span><span id="pct">0%</span></div>
+		<div class="error" id="error"></div>
+	</section>
+
+	<div id="results"></div>
+	<div class="tip" id="tip"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const fmt = v => typeof v === "number" ? v.toLocaleString("en-US") : esc(v);
+const store = {
+	get() { try { return JSON.parse(localStorage.getItem("megacomp") || "{}"); } catch { return {}; } },
+	set(v) { try { localStorage.setItem("megacomp", JSON.stringify(v)); } catch {} },
+};
+const saved = store.get();
+let fields = [];
+let ignored = new Set(saved.ignore || []);
+
+async function api(path, options) {
+	const response = await fetch(path, options);
+	const body = await response.json();
+	if (!response.ok) throw new Error(body.error || response.statusText);
+	return body;
+}
+
+function options(select, values, selected, extra = []) {
+	select.innerHTML = extra.concat(values.map(v => [v, v])).map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+	if ([...select.options].some(o => o.value === selected)) select.value = selected;
+}
+
+function remember() {
+	store.set({ a: $("a").value, b: $("b").value, key: $("key").value, ignore: [...ignored] });
+}
+
+function renderIgnore() {
+	const filter = $("filter").value.toLowerCase();
+	const shown = fields.filter(f => f !== $("key").value && f.toLowerCase().includes(filter));
+	$("ignore").innerHTML = shown.length
+		? shown.map(f => `<label><input type="checkbox" value="${esc(f)}" ${ignored.has(f) ? "checked" : ""}>${esc(f)}</label>`).join("")
+		: `<span class="empty">${fields.length ? "No matching fields" : "Select both reports to load fields"}</span>`;
+	const count = fields.filter(f => ignored.has(f)).length;
+	$("ignore-count").textContent = count ? `· ${count} selected` : "";
+}
+
+function defaultName(a, b) {
+	[a, b] = [a, b].map(f => f.replace(/\.csv$/i, ""));
+	let i = 0;
+	while (i < a.length && a[i] === b[i]) i++;
+	const prefix = a.slice(0, i).replace(/[\s\[\(_-]+$/, "");
+	return a === b ? a : prefix.length >= 3 ? prefix : `${a}_vs_${b}`;
+}
+
+async function loadFields() {
+	const a = $("a").value, b = $("b").value;
+	$("go").disabled = true;
+	fields = [];
+	renderIgnore();
+	if (!a || !b) return;
+	$("name").value = defaultName(a, b);
+	$("hint").textContent = "Reading headers…";
+	try {
+		const result = await api(`/api/fields?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`);
+		fields = result.fields;
+		const fallback = fields.includes(result.default) ? result.default : fields.find(f => /\bid\b/i.test(f)) || "";
+		options($("key"), [...fields].sort((x, y) => x.localeCompare(y, undefined, { sensitivity: "base", numeric: true })), saved.key && fields.includes(saved.key) ? saved.key : fallback, [["", "(row order)"]]);
+		$("hint").textContent = a === b ? "A and B are the same file" : `${fields.length} shared fields`;
+		$("go").disabled = false;
+	} catch (error) {
+		$("hint").textContent = error.message;
+	}
+	renderIgnore();
+	remember();
+}
+
+const CLASSES = [
+	["same", "Unchanged"], ["null", "Both null"], ["up", "A < B · false → true"],
+	["down", "A > B · true → false"], ["diff", "Different (≠)"], ["nullmm", "Null mismatch"],
+];
+const STATUS = {
+	"=": "same", "unchanged": "same", "both null": "null", "<": "up", "false -> true": "up",
+	">": "down", "true -> false": "down", "!=": "diff", "null_mismatch": "nullmm",
+};
+const statusClass = s => STATUS[s] || "diff";
+const share = (n, total) => n && n / total < 0.0001 ? "<0.01%" : `${(Math.trunc(+(n / total * 10000).toFixed(6)) / 100).toFixed(2)}%`;
+let pieFields = [], histograms = [];
+const FOLD = `<svg class="fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const COPY = `<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3V2.5A1.5 1.5 0 0 0 9.5 1h-7A1.5 1.5 0 0 0 1 2.5v7A1.5 1.5 0 0 0 2.5 11H3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+const card = (title, body, { id = "", head = "" } = {}) =>
+	`<section class="card"${id ? ` id="${id}"` : ""}><div class="card-head"><h2>${FOLD}${esc(title)}</h2>${head}</div><div class="card-body">${body}</div></section>`;
+
+function histogramChart(bins, i) {
+	const peak = Math.max(...bins.map(([, n]) => n)) || 1;
+	const w = 12, gap = 2, h = 34, mid = bins.findIndex(([, , sign]) => sign > 0), split = 6;
+	const x = j => j * (w + gap) + (j >= mid ? split : 0);
+	const bars = bins.map(([, n, sign], j) => {
+		const bh = n ? Math.max(2, n / peak * h) : 0;
+		return `<g data-h="${i}" data-b="${j}"><rect class="hit" x="${x(j)}" y="0" width="${w + gap}" height="${h + 3}"/><rect x="${x(j)}" y="${h - bh}" width="${w}" height="${bh}" rx="1.5" fill="var(--s-${sign < 0 ? "down" : "up"})"/></g>`;
+	}).join("");
+	const width = x(bins.length - 1) + w, zero = x(mid) - split / 2 - gap / 2;
+	const tick = (x, anchor, text) => `<text x="${x}" y="${h + 14}" text-anchor="${anchor}" fill="var(--muted)" font-size="10">${esc(text)}</text>`;
+	const axis = tick(0, "start", bins[0][0]) + tick(zero, "middle", "0") + tick(width, "end", bins[bins.length - 1][0]);
+	const sum = sign => bins.filter(b => b[2] === sign).reduce((s, [, n]) => s + n, 0);
+	return `<div class="hist"><svg width="${width}" height="${h + 17}" viewBox="0 0 ${width} ${h + 17}" aria-label="Diff distribution">${bars}<line x1="${zero}" x2="${zero}" y1="0" y2="${h + 3}" stroke="var(--border)"/><line x1="0" x2="${width}" y1="${h + 0.5}" y2="${h + 0.5}" stroke="var(--border)"/>${axis}</svg><div class="totals"><span style="color:var(--s-down)">▼ ${fmt(sum(-1))} lower</span><br><span style="color:var(--s-up)">▲ ${fmt(sum(1))} higher</span></div></div>`;
+}
+
+function pie(counts) {
+	const total = Object.values(counts).reduce((s, n) => s + n, 0) || 1;
+	const order = ["up", "down", "diff", "nullmm", "same", "null"];
+	const parts = Object.entries(counts).map(([s, n]) => [statusClass(s), n]).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
+	const r = 15, circumference = 2 * Math.PI * r, gap = parts.length > 1 ? 2 : 0;
+	const isChange = cls => cls !== "same" && cls !== "null";
+	const changeLengths = parts.filter(([c]) => isChange(c)).map(([, n]) => Math.max(n / total * circumference, 3 + gap));
+	const restTotal = parts.filter(([c]) => !isChange(c)).reduce((s, [, n]) => s + n, 0);
+	const restScale = restTotal ? (circumference - changeLengths.reduce((s, l) => s + l, 0)) / restTotal : 0;
+	let offset = 0;
+	const arcs = parts.map(([cls, n], i) => {
+		const length = isChange(cls) ? changeLengths[i] : n * restScale;
+		const arc = `<circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--s-${cls})" stroke-width="9" stroke-dasharray="${Math.max(length - gap, 0)} ${circumference}" stroke-dashoffset="${-offset}"/>`;
+		offset += length;
+		return arc;
+	}).join("");
+	return `<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-90 22 22)">${arcs}</g></svg>`;
+}
+
+function pieCell(f, i) {
+	const total = Object.values(f.counts).reduce((s, n) => s + n, 0);
+	const changed = Object.entries(f.counts).filter(([s]) => !["same", "null"].includes(statusClass(s))).reduce((s, [, n]) => s + n, 0);
+	return `<div class="pie" data-i="${i}">${pie(f.counts)}<span class="pct ${changed ? "" : "none"}">${changed ? `${share(changed, total)} changed` : "no changes"}</span></div>`;
+}
+
+function showTip(event) {
+	const bar = event.target.closest("[data-h]");
+	if (bar) {
+		const bins = histograms[bar.dataset.h], [label, n, sign] = bins[bar.dataset.b];
+		const total = bins.reduce((s, [, k]) => s + k, 0);
+		return placeTip(event, `<b>B − A: ${esc(label)}</b><div><span class="sw" style="background:var(--s-${sign < 0 ? "down" : "up"})"></span>${sign < 0 ? "B lower" : "B higher"}<span class="n">${fmt(n)} · ${share(n, total)}</span></div>`);
+	}
+	const cell = event.target.closest(".pie");
+	if (!cell) return $("tip").style.display = "none";
+	const f = pieFields[cell.dataset.i];
+	const total = Object.values(f.counts).reduce((s, n) => s + n, 0);
+	placeTip(event, `<b>${esc(f.field)}</b>` + Object.entries(f.counts).map(([s, n]) =>
+		`<div><span class="sw" style="background:var(--s-${statusClass(s)})"></span>${esc(s)}<span class="n">${fmt(n)} · ${share(n, total)}</span></div>`).join(""));
+}
+
+function placeTip(event, html) {
+	const tip = $("tip");
+	tip.innerHTML = html;
+	tip.style.display = "block";
+	const x = Math.min(event.clientX + 14, innerWidth - tip.offsetWidth - 8);
+	const y = event.clientY + 14 + tip.offsetHeight > innerHeight ? event.clientY - tip.offsetHeight - 10 : event.clientY + 14;
+	tip.style.left = x + "px";
+	tip.style.top = y + "px";
+}
+
+function renderTable(t, id) {
+	const numeric = t.headers.map((_, i) => t.rows.every(r => typeof r[i] === "number" || /^[+-]?[\d,.]+%?$/.test(r[i]) || r[i] === "-"));
+	const pctCol = t.headers.indexOf("% rows");
+	const fieldsCol = t.headers.indexOf("Fields");
+	const diffCol = t.headers.indexOf("Diff");
+	const head = t.headers.map((h, i) => `<th class="${numeric[i] ? "num" : ""}">${esc(h)}</th>`).join("");
+	const body = t.rows.map((r, j) => `<tr class="${diffCol >= 0 && j && String(r[diffCol])[0] !== String(t.rows[j - 1][diffCol])[0] ? "split" : ""}">` + r.map((c, i) => {
+		if (i === pctCol) return `<td class="num"><div class="barcell">${esc(c)}<span class="bar"><i style="width:${parseFloat(c) || 0}%"></i></span></div></td>`;
+		if (i === fieldsCol) return `<td>${String(c).split(", ").map(f => `<span class="chip">${esc(f)}</span>`).join("")}</td>`;
+		if (i === diffCol) return `<td class="num" style="color:var(--s-${String(c).startsWith("-") ? "down" : "up"})">${esc(c)}</td>`;
+		if (i === 0 && t.title.startsWith("Top")) return `<td class="mono"><button class="copy" data-copy="${esc(c)}" title="Copy ID">${COPY}</button><span class="id" title="${esc(c)}">${esc(c)}</span></td>`;
+		return `<td class="${numeric[i] ? "num" : ""}">${fmt(c)}</td>`;
+	}).join("") + "</tr>").join("");
+	const chart = t.histogram ? histogramChart(t.histogram, histograms.push(t.histogram) - 1) : "";
+	return card(t.title, `<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`, { id, head: chart });
+}
+
+function renderReport(report) {
+	const [summary, ...tables] = report.tables;
+	const tiles = summary.rows.map(([k, v]) => {
+		const m = typeof v === "string" && v.match(/^(.*?) \((.*)\)$/);
+		return `<div class="tile"><div class="k">${esc(k)}</div><div class="v">${m ? `${esc(m[1])} <small>${esc(m[2])}</small>` : fmt(v)}</div></div>`;
+	}).join("");
+	pieFields = report.fields;
+	histograms = [];
+	const tops = tables.filter(t => t.histogram), mostChanged = tables.filter(t => !t.histogram && t.title.startsWith("Top")), rest = tables.filter(t => !t.histogram && !mostChanged.includes(t));
+	const topIds = Object.fromEntries(tops.map((t, i) => [(t.title.match(/ diffs: (.*) \(B - A\)$/) || [])[1], `top-${i}`]));
+	const fieldName = f => topIds[f.field] ? `<a class="jump" href="#${topIds[f.field]}">${esc(f.field)}</a>` : esc(f.field);
+	const fieldRows = report.fields.map((f, i) => `<tr class="${f.ignored ? "ignored" : ""}"><td>${fieldName(f)}${f.ignored ? '<span class="tag">ignored</span>' : ""}</td><td>${esc(f.kind)}</td><td>${pieCell(f, i)}</td></tr>`).join("");
+	const legend = CLASSES.map(([c, label]) => `<span><i class="sw" style="background:var(--s-${c})"></i>${esc(label)}</span>`).join("");
+	$("results").innerHTML = `
+		${report.cached_at ? `<div class="cached">Cached report from <b>${esc(report.cached_at.replace("T", " "))}</b>: both CSVs and the outputs are unchanged since that run. Tick “Re-run even if cached” to recompute.</div>` : ""}
+		<div class="${tops.length ? "columns" : ""}"><div>
+		${card("Overview", `<div class="tiles">${tiles}</div>`)}
+		${rest.concat(tops.length ? [] : mostChanged).map(t => renderTable(t)).join("")}
+		${card("All compared fields", `<div class="legend">${legend}</div><div class="scroll"><table class="pies"><thead><tr><th>Field</th><th>Type</th><th>Statuses</th></tr></thead><tbody>${fieldRows}</tbody></table></div>`)}
+		${card("Run details", `<pre class="notes">${esc(report.notes.join("\n").trim())}</pre><p class="hint" style="margin:10px 0 0">Diff CSV: <span class="out">${esc(report.out)}</span><br>Text report: <span class="out">${esc(report.txt_out)}</span></p>`)}
+		</div>${tops.length ? `<div class="right">${mostChanged.map(t => renderTable(t)).join("")}${tops.map((t, i) => renderTable(t, `top-${i}`)).join("")}</div>` : ""}</div>`;
+	$("results").style.display = "block";
+}
+
+async function compare() {
+	remember();
+	$("go").disabled = true;
+	$("results").style.display = "none";
+	$("error").textContent = "";
+	$("progress").style.display = "block";
+	const started = Date.now();
+	try {
+		const { id } = await api("/api/compare", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ a: $("a").value, b: $("b").value, key: $("key").value, name: $("name").value, force: $("force").checked, ignore: fields.filter(f => ignored.has(f)) }),
+		});
+		while (true) {
+			const job = await api(`/api/status?id=${id}`);
+			const pct = Math.round(job.progress * 100);
+			$("fill").style.width = pct + "%";
+			$("pct").textContent = `${pct}% · ${Math.round((Date.now() - started) / 1000)}s`;
+			$("stage").textContent = job.stage;
+			document.title = `${pct}% · Megacomp`;
+			if (job.done) {
+				if (job.error) throw new Error(job.error);
+				renderReport(job.report);
+				document.title = "✓ Done · Megacomp";
+				break;
+			}
+			await new Promise(r => setTimeout(r, 400));
+		}
+	} catch (error) {
+		$("stage").textContent = "Failed";
+		document.title = "✗ Failed · Megacomp";
+		$("error").textContent = error.message;
+	}
+	$("go").disabled = false;
+}
+
+$("a").onchange = $("b").onchange = loadFields;
+$("key").onchange = () => { renderIgnore(); remember(); };
+$("filter").oninput = renderIgnore;
+$("ignore").onchange = e => { e.target.checked ? ignored.add(e.target.value) : ignored.delete(e.target.value); renderIgnore(); remember(); };
+$("go").onclick = compare;
+$("results").onmousemove = showTip;
+$("results").onclick = event => {
+	const copy = event.target.closest("button.copy");
+	if (copy) {
+		navigator.clipboard.writeText(copy.dataset.copy);
+		document.querySelectorAll(".id.copied").forEach(el => el.classList.remove("copied"));
+		copy.nextElementSibling.classList.add("copied");
+		return;
+	}
+	const jump = event.target.closest("a.jump");
+	if (jump) {
+		event.preventDefault();
+		const target = document.querySelector(jump.getAttribute("href"));
+		target.classList.remove("collapsed");
+		target.scrollIntoView({ behavior: "smooth", block: "start" });
+		target.classList.add("flash");
+		setTimeout(() => target.classList.remove("flash"), 1200);
+		return;
+	}
+	const heading = event.target.closest(".card-head h2");
+	if (heading) heading.closest(".card").classList.toggle("collapsed");
+};
+$("results").onmouseleave = () => $("tip").style.display = "none";
+
+api("/api/files").then(({ folder, files }) => {
+	$("folder").textContent = `Reports in ${folder}`;
+	const blank = [["", "Select a report…"]];
+	options($("a"), files, saved.a, blank);
+	options($("b"), files, saved.b, blank);
+	loadFields();
+}).catch(error => { $("hint").textContent = error.message; });
+</script>
+</body>
+</html>
