@@ -1,0 +1,19 @@
+{
+  id: "82eaa99c9c15a0c633ee8a6"
+  key: "epm_rvo~asset_parameters"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_rvo~AssetParameters"
+  data:
+    '''
+    asset_type,base_failure_rate,replacement_cost_cop,source,useful_life_years
+    wood_pole,0.6,2500000,REFERENCE,20
+    concrete_pole,0.5,4500000,REFERENCE,25
+    metal_pole,0.4,7000000,REFERENCE,30
+    conductor,0.45,3000000,REFERENCE,25
+    transformer,0.55,18000000,REFERENCE,20
+    recloser,0.35,45000000,REFERENCE,15
+    switch,0.3,5000000,REFERENCE,20
+    '''
+}

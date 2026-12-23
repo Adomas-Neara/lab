@@ -1,0 +1,60 @@
+// @dim=0.1
+
+class(VegRecord,
+
+  actual_survey_1st_critico_months: formula(
+    nullable(type_only(0.01))
+  ),
+
+  actual_survey_alto: formula(
+    nullable(type_only(0.01))
+  ),
+
+  actual_survey_critico: formula(
+    nullable(type_only(0.01))
+  ),
+
+  actual_survey_medio: formula(
+    nullable(type_only(0.01))
+  ),
+
+  bay_label: formula(
+    nullable(type_only(""))
+  ),
+
+  circuit: formula(
+    nullable(type_only(""))
+  ),
+
+  global_id: formula(
+    nullable(type_only(""))
+  ),
+
+  proj_12m_survey_critico: formula(
+    nullable(type_only(0.01))
+  ),
+
+  proj_3m_survey_critico: formula(
+    nullable(type_only(0.01))
+  ),
+
+  proj_3y_survey_critico: formula(
+    nullable(type_only(0.01))
+  ),
+
+  proj_5y_survey_critico: formula(
+    nullable(type_only(0.01))
+  ),
+
+  proj_6m_survey_critico: formula(
+    nullable(type_only(0.01))
+  ),
+
+  protection_zone: formula(
+    nullable(type_only(""))
+  ),
+
+  span_id: formula(
+    nullable(type_only(""))
+  ),
+)

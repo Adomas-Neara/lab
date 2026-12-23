@@ -1,0 +1,14 @@
+{
+  id: "9a4a322f5e7f866aa5b29c"
+  name: "epm_veg~Info Árbol"
+  mode: {
+    type: "floating_panel"
+    floating_panel: {
+      workspaces: [
+        "VEG"
+      ]
+    }
+  }
+  formula: "epm_veg~u_tree_info_panel"
+  properties: {}
+}

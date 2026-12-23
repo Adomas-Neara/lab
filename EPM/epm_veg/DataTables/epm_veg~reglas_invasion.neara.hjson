@@ -1,0 +1,91 @@
+{
+  name: "epm_veg~reglas_invasion"
+  fields: [
+    {
+      field_name: "zona"
+      field_alias: "zona"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "nivel"
+      field_alias: "nivel"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "prioridad"
+      field_alias: "prioridad"
+      data_type: {
+        type: "integer"
+        integer: {}
+      }
+      description: null
+    }
+    {
+      field_name: "r_min_m"
+      field_alias: "r_min_m"
+      data_type: {
+        type: "real"
+        real: {
+          unit: "m"
+          decimal_places: 2
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "r_max_m"
+      field_alias: "r_max_m"
+      data_type: {
+        type: "real"
+        real: {
+          unit: "m"
+          decimal_places: 2
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "color"
+      field_alias: "color"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "clase_puntos"
+      field_alias: "clase_puntos"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+  ]
+  source: {
+    type: "tsv_data"
+    tsv_data: {
+      value:
+        '''
+        zona	nivel	prioridad	r_min_m	r_max_m	color	clase_puntos
+        URBANO	Crítico	1	0	0.6	#FF0000	epm-critico
+        URBANO	Alto	2	0.6	1.2	#FF8C00	epm-alto
+        URBANO	Medio	3	1.2	2	#FFD700	epm-medio
+        URBANO	Bajo	4	2	7	#2E9E44	epm-bajo
+        RURAL	Crítico	1	0	1	#FF0000	epm-critico
+        RURAL	Alto	2	1	1.5	#FF8C00	epm-alto
+        RURAL	Medio	3	1.5	2.5	#FFD700	epm-medio
+        RURAL	Bajo	4	2.5	7	#2E9E44	epm-bajo
+        '''
+    }
+  }
+}

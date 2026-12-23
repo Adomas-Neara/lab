@@ -1,0 +1,214 @@
+// @dim=0.1
+
+class_extension(~dt_trees,
+
+  /// The field-inventory point (EPM layer "R04-41 trees", the red points)
+  /// associated with this crown: among the points within
+  /// `Model.u_radio_inventario`, the nearest one whose own nearest crown is
+  /// this tree (`dt_r04_41_trees.u_arbol_segmentado`). Null = none.
+  u_arbol_campo: formula(
+    let(cands: geo_query(model().dt_r04_41_trees, geometry, model().u_radio_inventario,
+          sort_by_closest: true),
+      index(filter(cands,
+        broadcast(c: cands, c.u_arbol_segmentado.u_tree_id = u_tree_id)), 0))
+  ),
+
+  /// Growth rate typed in "Info Árbol". Null = none typed (0 counts as none).
+  u_crec_manual: public_formula(
+    let(g: u_override.growth_m_year,
+      if(g = null, null, not_null(g) > 0m, g, null))
+  ),
+
+  /// LiDAR veg points of the crown (segmentation polygon extruded). Built
+  /// once per tree and shared by every span that follows it
+  /// (`Span.u_tree_points`). Neutral "veg" label: the coloured copies come
+  /// from the ring layers.
+  u_crown_points: formula(
+    categorize_volume(polygon_to_volume(geometry, true, 0m, 100m), "veg", "veg")
+  ),
+
+  /// Growth rate used for this tree (m/year), first that applies:
+  /// 1. a rate typed in "Info Árbol" (`u_crec_manual`);
+  /// 2. the tree's species rate (`u_tasa_directa`): the typed species, else
+  /// its field-inventory point's;
+  /// 3. every other tree: the neighbourhood rate of its span
+  /// (`Span.u_tasa_vecindario`, the highest species rate among the span's
+  /// trees with a species, unless that one is a palm or guadua);
+  /// 4. the project value (`Model.u_growth_per_year`, 77.9 cm/año).
+  u_effective_growth: public_formula(
+    first_non_null(u_crec_manual, u_tasa_directa, u_span.u_tasa_vecindario,
+      model().u_growth_per_year)
+  ),
+
+  /// Species of the tree: the one typed in "Info Árbol"
+  /// (`u_especie_manual`), else the scientific name of its field-inventory
+  /// point (`u_especie_campo`), else empty.
+  u_effective_species: public_formula(
+    first_non_null(u_especie_manual, u_especie_campo, "")
+  ),
+
+  /// Whether the tree's species is a palm or guadua (`Model.u_es_palma_guadua`).
+  u_es_palma_guadua: public_formula(
+    let(e: u_effective_species,
+      if(e = "", false, call(model().u_es_palma_guadua, especie: e)))
+  ),
+
+  /// Scientific name of the field-inventory tree inside the crown. Null =
+  /// none, or no name recorded.
+  u_especie_campo: public_formula(
+    let(n: u_arbol_campo.nombre_cientifico,
+      if(trim_whitespace(first_non_null(n, "")) = "", null, n))
+  ),
+
+  /// Species typed in "Info Árbol". Null = none typed.
+  u_especie_manual: public_formula(
+    let(n: u_override.species,
+      if(trim_whitespace(first_non_null(n, "")) = "", null, n))
+  ),
+
+  /// Trunk base in model coordinates: the point a falling tree pivots on.
+  /// Ground level = crown apex minus the maximum vegetation height.
+  u_fall_base: public_formula(
+    vec3(trunk_x, trunk_y, highest_point_z - max_veg_height) * 1m + origin()
+  ),
+
+  /// How far the tree reaches if it falls today: maximum height plus the
+  /// fall margin (`Model.u_fall_margin`).
+  u_fall_reach: public_formula(
+    max_veg_height * 1m + model().u_fall_margin
+  ),
+
+  /// G3E_FID of the spans near this tree, joined with ", ". Null when no
+  /// span with a G3E_FID is near.
+  u_g3e_fid: public_formula(
+    let(joined: text_join(", ", true, unique(u_near_spans[].u_g3e_fid)),
+      if(joined = "", null, joined))
+  ),
+
+  /// ID of the associated field-inventory point (`u_arbol_campo.id_arbol`).
+  u_id_arbol_campo: public_formula(
+    u_arbol_campo.id_arbol
+  ),
+
+  /// Phase spans inside the FIR of the tree, nearest first: the FIR
+  /// half-width + search margin, the same distance `Span.u_trees` uses, so a
+  /// tree a span follows finds that span. Ground wires
+  /// (`Span.u_is_ground_wire`) are left out: they have no GIS data to report.
+  u_near_spans: formula(
+    let(sps: geo_query(model().Spans, geometry,
+          model().u_fir_half_width + model().u_search_margin, sort_by_closest: true),
+      filter(sps, broadcast(s: sps, not(s.u_is_ground_wire))))
+  ),
+
+  /// Where `u_effective_growth` comes from: "Manual", "Especie (manual)",
+  /// "Especie (inventario)", "Vecindario (máx. del vano)" or "General".
+  u_origen_crecimiento: public_formula(
+    if(u_crec_manual <> null, "Manual",
+      and(u_tasa_directa <> null, u_especie_manual <> null), "Especie (manual)",
+      u_tasa_directa <> null, "Especie (inventario)",
+      u_span.u_tasa_vecindario <> null, "Vecindario (máx. del vano)",
+      "General")
+  ),
+
+  /// This tree's manual correction row in `tree_overrides` ("Info Árbol").
+  /// Null = none.
+  u_override: formula(
+    find(model().tree_overrides, model().tree_overrides[].tree_id = u_tree_id)
+  ),
+
+  /// Region whose growth rates apply: the field-inventory point's region,
+  /// else the GIS REGION of the associated span.
+  u_region_tasa: public_formula(
+    first_non_null(u_arbol_campo.region, u_span.u_region, "")
+  ),
+
+  /// The span the tree is associated with: the nearest phase span in plan
+  /// (`u_near_spans`, sorted by distance). Null = none within the FIR.
+  u_span: public_formula(
+    index(u_near_spans, 0)
+  ),
+
+  /// Circuit of the associated span (GIS CIRCUITO).
+  u_span_circuit: public_formula(
+    u_span.u_gis_circuit
+  ),
+
+  /// Customers of the associated span (GIS Clientes_2026_06).
+  u_span_customers: public_formula(
+    u_span.u_tests
+  ),
+
+  /// G3E_FID of the associated span.
+  u_span_g3e_fid: public_formula(
+    u_span.u_g3e_fid
+  ),
+
+  /// Region of the associated span (GIS REGION).
+  u_span_region: public_formula(
+    u_span.u_region
+  ),
+
+  /// Compensation of one outage of the section (COP), see
+  /// `Span.u_sec_compensation`.
+  u_span_sec_compensation: public_formula(
+    u_span.u_sec_compensation
+  ),
+
+  /// Average customers affected per outage of the associated span's
+  /// switching section.
+  u_span_sec_customers: public_formula(
+    u_span.u_sec_customers
+  ),
+
+  /// Average outage duration of the section (hours).
+  u_span_sec_duration_h: public_formula(
+    u_span.u_sec_duration_h
+  ),
+
+  /// SAIDI impact of one outage of the section (customer·hours).
+  u_span_sec_saidi: public_formula(
+    u_span.u_sec_saidi
+  ),
+
+  /// SAIFI impact of one outage of the section (customers).
+  u_span_sec_saifi: public_formula(
+    u_span.u_sec_saifi
+  ),
+
+  /// UITI of one outage of the section.
+  u_span_sec_uiti: public_formula(
+    u_span.u_sec_uiti
+  ),
+
+  /// Switching section of the associated span (epm_rvo).
+  u_span_section: public_formula(
+    u_span.u_switching_section
+  ),
+
+  /// Voltage of the associated span (GIS TENSION).
+  u_span_voltage: public_formula(
+    u_span.u_gis_voltage
+  ),
+
+  /// Growth rate of the tree's species (`u_effective_species`: typed, else
+  /// the field-inventory point's; `Model.u_tasa_especie`), in the point's
+  /// region, falling back to the span's region. Null = no species, or not in
+  /// `tasas_crecimiento`.
+  u_tasa_directa: public_formula(
+    let(e: u_effective_species,
+      if(e = "", null,
+        first_non_null(
+          call(model().u_tasa_especie, especie: e, region: u_region_tasa),
+          call(model().u_tasa_especie, especie: e, region: first_non_null(u_span.u_region, "")))))
+  ),
+
+  u_tree_id: public_formula(
+    centroid_lat&","&centroid_lon&","&area
+  ),
+
+  /// Crown apex from the segmentation attributes (model coordinates): what a
+  /// tree is measured from when its crown points are not loaded.
+  u_tree_top: public_formula(
+    vec3(highest_point_x, highest_point_y, highest_point_z) * 1m + origin()
+  ),
+)

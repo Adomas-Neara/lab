@@ -1,0 +1,17 @@
+// @dim=0.1
+
+/// One manual correction typed in "Info Árbol" for a segmented tree
+/// (`dt_trees.u_override`). Empty species / zero growth = not set.
+class(TreeOverrides,
+
+  /// Typed growth rate (m/year). > 0 overrides every rule
+  /// (`dt_trees.u_crec_manual`).
+  growth_m_year: public_property(real("m")),
+
+  /// Typed scientific name. Replaces the field-inventory species
+  /// (`dt_trees.u_especie_manual`).
+  species: public_property(text()),
+
+  /// `dt_trees.u_tree_id` of the corrected tree.
+  tree_id: public_property(text()),
+)

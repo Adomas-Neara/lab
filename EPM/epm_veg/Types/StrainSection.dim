@@ -1,0 +1,31 @@
+// @dim=0.1
+
+class_extension(~StrainSection,
+
+  u_stringing_temp_mutation: public_formula(
+    //make_field_mutation(self, "mutate temp", stringing_temperature: unit_value(25, "celsius"))
+    
+     let(
+          own: filter_nulls(Spans[].u_gis_circuit),
+          circuit: if(
+            len(own) > 0,
+            index(own, 0),
+            model().u_sector_circuit
+          ),
+          rows: model().dt_circuit_stringing_temperatures,
+          row: if(
+            circuit <> null,
+            find(rows, rows[].circuit = circuit),
+            null
+          ),
+          if(
+            row <> null,
+            make_field_mutation(self,
+              "stringing temp " & circuit,
+              stringing_temperature: unit_value(not_null(row).temperature, "celsius")
+            ),
+            do()
+          )
+        )
+  ),
+)

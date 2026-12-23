@@ -1,0 +1,1307 @@
+{
+  id: "b36deb18f8b72eba5ae511b"
+  title: "epm_veg~Vegetation Report QA"
+  description: "Vegetation report rows (span x scenario) checked against the EPM spec (Fibery Deliverable C1IN3 - VEG). Filter Needs check or Check; Setup check compares the project settings (rings, FIR, default growth, scenarios) with the spec."
+  root: "Model"
+  favorite: false
+  editable_data: true
+  export_column_header_type: "field_title"
+  table: {
+    query: {
+      queries: [
+        {
+          collection: "epm_veg~u_veg_envs"
+          filter: {
+            conditions: []
+            bounds_filter: "none"
+            quick_search: null
+          }
+        }
+      ]
+      sort: {
+        fields: []
+      }
+      page_size: 300
+      offset: 0
+    }
+    fields: [
+      {
+        name: "epm_veg~u_report_row.span_id"
+        title: "Span ID"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: true
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.escenario"
+        title: "Scenario"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: true
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_vqa_needs_check"
+        title: "Needs check"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_vqa_check"
+        title: "Check"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_vqa_setup_check"
+        title: "Setup check"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_g3e_fid"
+        title: "G3E_FID"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_protection_zone"
+        title: "Protection zone"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_region"
+        title: "Region"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_zone"
+        title: "Zone"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_gis_circuit"
+        title: "Circuit"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_gis_voltage"
+        title: "Voltage"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_rst"
+        title: "Phases"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_insulation"
+        title: "Insulation"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.tipo_conductor"
+        title: "Conductor type"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_gis_conductor_type"
+        title: "GIS conductor type"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.despeje_suelo"
+        title: "Ground clearance"
+        unit: "m"
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h0_critico"
+        title: "Current | # Critical"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h0_alto"
+        title: "Current | # High"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h0_medio"
+        title: "Current | # Medium"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h0_bajo"
+        title: "Current | # Low"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h0_primero"
+        title: "Current | 1st Critical (months)"
+        unit: null
+        decimal_places: 1
+        null_value: "Sin árboles"
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h3_critico"
+        title: "3M | # Critical"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h3_alto"
+        title: "3M | # High"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h3_medio"
+        title: "3M | # Medium"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h3_bajo"
+        title: "3M | # Low"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h3_primero"
+        title: "3M | 1st Critical (months)"
+        unit: null
+        decimal_places: 1
+        null_value: "Sin árboles"
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h6_critico"
+        title: "6M | # Critical"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h6_alto"
+        title: "6M | # High"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h6_medio"
+        title: "6M | # Medium"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h6_bajo"
+        title: "6M | # Low"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h6_primero"
+        title: "6M | 1st Critical (months)"
+        unit: null
+        decimal_places: 1
+        null_value: "Sin árboles"
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h12_critico"
+        title: "12M | # Critical"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h12_alto"
+        title: "12M | # High"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h12_medio"
+        title: "12M | # Medium"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h12_bajo"
+        title: "12M | # Low"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h12_primero"
+        title: "12M | 1st Critical (months)"
+        unit: null
+        decimal_places: 1
+        null_value: "Sin árboles"
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h36_critico"
+        title: "3Y | # Critical"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_report_row.h60_critico"
+        title: "5Y | # Critical"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_vqa_zone_source"
+        title: "Zone source"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_vqa_trees_in_fir"
+        title: "Trees in FIR"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span.epm_veg~u_vqa_trees_default_growth"
+        title: "Trees on default growth"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_vqa_trees_on_wire"
+        title: "Trees on wire"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+    ]
+    drilldown: null
+  }
+  views: []
+  visibility: {
+    visibility: "external"
+    org_id: null
+  }
+  viz_config: {
+    visualizing: false
+    visualizing_quick_toggle: true
+    visualizing_pinned: false
+    color3d_objects: false
+    visualize_on_world_terrain: false
+    world_geom_source: false
+    elevation_geom_source: null
+    default_color: {
+      r: 0.25098039215686274
+      g: 0.25098039215686274
+      b: 1
+      a: 1
+    }
+    threshold: 5
+    overlay_min_zoom: 0
+    overlay_max_zoom: 23
+    interactive_terrain_visualization_mode: "default_mode"
+    fill_polygons: false
+    tooltip_field: null
+    interactive_terrain_visualization_icon: {
+      fa_icon: null
+      legend_entry_name: null
+      icon_size: 30
+      icon_background_color: {
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+      }
+    }
+    hide_default_color_in_legend: false
+    opacity: 1
+    size_unit: "world_units"
+    line_thickness: 1
+    point_thickness: 1
+    border_color: null
+    border_thickness: 0
+    fill_pattern: "solid"
+    fill_pattern_density: "normal"
+    border_pattern: -1
+    enable_experimental_light_weight_model: false
+    light_weight_model_zoom_level_threshold: 16
+    light_weight_model_max_zoom_level_threshold: 23
+    light_weight_model_label_zoom_level_threshold: 18
+    light_weight_model_label_max_zoom_level_threshold: 23
+    tile_aggregation: null
+  }
+  local_mode: true
+  global_enabled: false
+  global_search_enabled: false
+  request_total_count: true
+  properties: {}
+}

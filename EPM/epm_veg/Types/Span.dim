@@ -1,0 +1,458 @@
+// @dim=0.1
+
+class_extension(~Span,
+
+  /// Origin of `u_area_type`, shown in the report so a span that silently
+  /// fell back to RURAL is visible.
+  u_area_source: public_formula(
+    if(or(u_zone = "URBANO", u_zone = "RURAL"), "GIS", "Sin dato GIS (RURAL)")
+  ),
+
+  /// Zone the span's rings are taken from: the GIS rule when it decides,
+  /// else RURAL.
+  u_area_type: public_formula(
+    if(or(u_zone = "URBANO", u_zone = "RURAL"), not_null(u_zone), "RURAL")
+  ),
+
+  /// Outer radius of the Bajo ring for this span's zone: beyond it plus 12
+  /// months of a tree's own growth, the tree cannot enter a ring.
+  u_bajo_radio: formula(
+    not_null(index(call(model().u_level_breaks, zona: u_area_type), 3))
+  ),
+
+  /// Crown outlines grown to the panel's horizon: a dashed circle per tree at
+  /// crown-centroid height, radius = segmentation circle radius + growth.
+  /// Shows how far each canopy will have spread at 3 / 6 / 12 months; off via
+  /// the "Copas crecidas" switch in "Nivel de Riesgo".
+  u_canopy_viz: formula(
+    let(mes: model().u_viz_months_effective,
+      if(or(mes = 0, not(model().u_show_copas_effective)), viz(list()),
+        viz("style", "dashed #FF00FF width:0.1",
+          flatten(broadcast(t: u_trees,
+            let(sh: t.u_effective_growth * mes / 12,
+                c: vec3(t.centroid_x, t.centroid_y, t.centroid_z) * 1m + origin(),
+              let(r: t.circle_radius * 1m + sh,
+                list(
+                  viz("arc", c, vec3(1, 0, 0) * r, vec3(0, 1, 0) * r),
+                  viz("arc", c, vec3(0, 1, 0) * r, vec3(-1, 0, 0) * r),
+                  viz("arc", c, vec3(-1, 0, 0) * r, vec3(0, -1, 0) * r),
+                  viz("arc", c, vec3(0, -1, 0) * r, vec3(1, 0, 0) * r)))))))))
+  ),
+
+  /// This span's "epm_veg~Colores 3D" row: crowns per ring of the
+  /// environment / horizon picked in "Nivel de Riesgo" (`u_viz_env_sel`).
+  u_color_row: public_formula(
+    let(e: u_viz_env_sel,
+    make_immutable_record("epm_veg~ColorVano",
+    span_id: u_span_id,
+    p_critico: u_lv0,
+    p_alto: u_lv1_excl,
+    p_medio: u_lv2_excl,
+    p_bajo: u_lv3_excl,
+    vano: self,
+    vista: model().u_viz_label
+      & if(and(len(u_trees) > 0,
+               len(filter_nulls(filter_nulls(list(e))[].u_dist_raw)) = 0),
+          " ⚠️ sin cables en este escenario", ""),
+    n_critico: first_non_null(e.u_ring_count_0, 0),
+    n_alto: first_non_null(e.u_ring_count_1, 0),
+    n_medio: first_non_null(e.u_ring_count_2, 0),
+    n_bajo: first_non_null(e.u_ring_count_3, 0),
+    n_caida: first_non_null(e.u_fall_count, 0),
+    my_geometry: u_mid_point,
+    my_global_id: first_non_null(_global_id, label) & "-EPM-VEG-3D"))
+  ),
+
+  /// Baseline span environment (`Model.u_escenario_base`, the survey):
+  /// reference of the wind-swing drawing and of `dist_libre` in "Caída de
+  /// Árboles". Null = the span has none.
+  u_env_base: public_formula(
+    find(Environments, Environments[].environment[].label = model().u_escenario_base)
+  ),
+
+  /// This span's trees that pass the "Ejecución" checklist (`Model.u_exec`),
+  /// as `EjecucionArbol` rows. Per tree: the clear distance
+  /// (`SpanEnvironment.u_dist_raw`) and the fall hypotenuse
+  /// (`SpanEnvironment.u_fall_meas`) to the closest ticked scenario
+  /// (`EjecucionFiltro.escenarios`), the ring of that distance at each
+  /// horizon (Actual / 3M / 6M / 12M, own growth rate), and whether the fall
+  /// reaches the line today or within 12 months. The ring condition passes
+  /// if a ticked ring is hit at any ticked horizon (`EjecucionFiltro.months`).
+  /// A span outside the ticked zonas or circuits, or no ticked condition,
+  /// gives no rows. `EjecucionFiltro.rows` keeps one row per
+  /// tree.
+  u_exec_candidates: formula(
+    let(f: model().u_exec,
+      ts: u_trees,
+      zr: filter(model().dt_reglas_invasion, model().dt_reglas_invasion[].zona = u_area_type),
+      zones: f.zones,
+      circs: f.circuits,
+      zone_ok: or(len(zones) = 0, list_contains(zones, u_area_type)),
+      circ_ok: or(len(circs) = 0,
+        any(broadcast(c: filter_nulls(list(u_gis_circuit)), list_contains(circs, c)))),
+      envs: filter(Environments,
+        broadcast(e: Environments, list_contains(f.escenarios, e.u_escenario))),
+      n: if(and(f.any_condition, zone_ok, circ_ok), len(ts), 0),
+      filter_nulls(broadcast(i: range(n),
+        let(t: not_null(index(ts, i)),
+          g: t.u_effective_growth,
+          ds: filter_nulls(broadcast(e: envs, index(e.u_dist_raw, i))),
+          d: if(len(ds) = 0, null, min(ds)),
+          rangos: broadcast(m: list(0, 3, 6, 12),
+            if(d = null, "Sin medir",
+              let(dm: not_null(d) - g * m / 12,
+                first_non_null(find(zr, zr[].r_max_m >= dm).nivel, "Fuera de anillos")))),
+          sel: filter(rangos, broadcast(m: list(0, 3, 6, 12), list_contains(f.months, m))),
+          nivel: first_non_null(
+            find(model().u_levels, broadcast(l: model().u_levels, list_contains(sel, l))),
+            index(sel, 0), "Sin medir"),
+          hs: filter_nulls(broadcast(e: envs, index(e.u_fall_meas, i).distance)),
+          h: min(hs),
+          caida: if(h = null, null,
+            t.u_fall_reach >= not_null(h), "Hoy",
+            t.u_fall_reach + g >= not_null(h), "12M",
+            null),
+          ok: or(any(broadcast(n: sel, list_contains(f.levels, n))),
+            and(f.caida_hoy, caida = "Hoy"),
+            and(f.caida_12m, caida <> null)),
+          if(ok,
+            make_immutable_record("epm_veg~EjecucionArbol",
+              arbol: t,
+              vano: self,
+              nivel: nivel,
+              rango_act: index(rangos, 0),
+              rango_3m: index(rangos, 1),
+              rango_6m: index(rangos, 2),
+              rango_12m: index(rangos, 3),
+              caida: caida,
+              dist_libre: d,
+              hipotenusa: h,
+              tree_id: t.u_tree_id,
+              my_global_id: t.u_tree_id & "-EPM-EJEC"),
+            null)))))
+  ),
+
+  /// This span's "epm_veg~Caída de Árboles" rows: one per tree whose fall
+  /// reach plus 12 months of growth covers its shortest fall hypotenuse in
+  /// any scenario (`SpanEnvironment.u_fall_meas` of every span environment).
+  /// The shortest one governs the row. Unlike the fall-in flags of Colores
+  /// 3D, trees inside a ring are kept: the row shows the ring in `nivel`.
+  u_fall_rows: formula(
+    let(ts: u_trees, envs: Environments,
+      dl: filter_nulls(list(u_env_base))[].u_dist_raw,
+      filter_nulls(broadcast(i: range(len(ts)),
+        let(t: not_null(index(ts, i)),
+          ms: broadcast(e: envs, index(e.u_fall_meas, i)),
+          ds: broadcast(m: ms, m.distance),
+          dmin: min(filter_nulls(ds)),
+          k: first_non_null(index_of(ds, dmin), 0),
+          m: index(ms, k),
+          if(dmin = null, null,
+            t.u_fall_reach + t.u_effective_growth < not_null(dmin), null,
+            make_immutable_record("epm_veg~CaidaArbol",
+              arbol: t,
+              vano: self,
+              escenario: index(envs, k).u_escenario,
+              hipotenusa: not_null(dmin),
+              dist_horizontal: m.horizontal_distance,
+              dist_vertical: m.vertical_distance,
+              dist_libre: index(dl, i),
+              punto_conductor: m.end,
+              my_global_id: t.u_tree_id & "-" & first_non_null(_global_id, label) & "-EPM-CAIDA"))))))
+  ),
+
+  u_g3e_fid: public_formula(
+    get_prop(gis_properties,"G3E_FID", "text")
+  ),
+
+  u_gis_circuit: public_formula(
+    get_prop(gis_properties,"CIRCUITO", "text")
+  ),
+
+  /// GIS conductor type: MATERIAL and CALIBRE joined with a space. Null when
+  /// the span has neither, so joined lists don't pick up a blank " " entry.
+  u_gis_conductor_type: formula(
+    let(joined: trim_whitespace(text_join(" ", true, filter_nulls(list(
+        get_prop(gis_properties,"MATERIAL", "text"),
+        get_prop(gis_properties,"CALIBRE", "text"))))),
+      if(joined = "", null, joined))
+  ),
+
+  u_gis_voltage: public_formula(
+    get_prop(gis_properties,"TENSION", "text")
+  ),
+
+  u_insulation: public_formula(
+    get_prop(gis_properties,"AISLAMIENTO", "text")
+  ),
+
+  /// Ground wire: flagged as earthwire in the design, or a 0 V section with
+  /// no GIS record (how this design's ground wires come in: one cable,
+  /// label "… 0V", no G3E_FID). The GIS check keeps phase spans whose
+  /// voltage was never set.
+  u_is_ground_wire: public_formula(
+    or(first_non_null(section.is_earthwire, false),
+      and(first_non_null(section.voltage, 0kV) <= 0kV, u_g3e_fid = null))
+  ),
+
+  /// Crown points of each ring (`SpanEnvironment.u_ring_points_0` … `_3` of
+  /// `u_viz_env_sel`), one field per ring.
+  u_lv0: formula(
+    u_viz_env_sel.u_ring_points_0
+  ),
+
+  u_lv1: formula(
+    u_viz_env_sel.u_ring_points_1
+  ),
+
+  /// Rings 1-3 minus the points already painted by a worse ring. Crowns are
+  /// vertical prisms, so neighbouring trees share points; without this the
+  /// green Bajo layer drew over red / orange (v3.7: 11 Crítico trees
+  /// counted, almost no red visible).
+  u_lv1_excl: formula(
+    if(u_lv1,
+    if(u_lv0,
+      exclude_points(not_null(u_lv1), not_null(u_lv0), "epm-alto"),
+      u_lv1))
+  ),
+
+  u_lv2: formula(
+    u_viz_env_sel.u_ring_points_2
+  ),
+
+  u_lv2_excl: formula(
+    let(worse: filter_nulls(list(u_lv0, u_lv1)),
+    if(u_lv2,
+      if(len(worse) = 0, u_lv2,
+        exclude_points(not_null(u_lv2), combine_points(worse), "epm-medio"))))
+  ),
+
+  u_lv3: formula(
+    u_viz_env_sel.u_ring_points_3
+  ),
+
+  u_lv3_excl: formula(
+    let(worse: filter_nulls(list(u_lv0, u_lv1, u_lv2)),
+    if(u_lv3,
+      if(len(worse) = 0, u_lv3,
+        exclude_points(not_null(u_lv3), combine_points(worse), "epm-bajo"))))
+  ),
+
+  /// Span midpoint from the pole locations (global-report anchor).
+  u_mid_point: public_formula(
+    geo_point(vec2((pole1.location.x + pole2.location.x) / 2,
+    (pole1.location.y + pole2.location.y) / 2))
+  ),
+
+  u_pole_shift: public_formula(
+    // SYNTAX ERROR
+    // 
+    syntax_error: true,
+  ),
+
+  u_pole_shift_viz: public_formula(
+    nmb~u_viz_gis_shift_poles
+  ),
+
+  u_protection_zone: public_formula(
+    get_prop(gis_properties,"SECCION_CORTE", "text")
+  ),
+
+  u_region: public_formula(
+    get_prop(gis_properties,"REGION", "text")
+  ),
+
+  u_rst: public_formula(
+    get_prop(gis_properties,"FASES", "text")
+  ),
+
+  /// Regulatory compensation of one outage of the section: SAIDI × CUITi +
+  /// SAIFI × CUIFi, tariffs from table `epm_rvo~regulatory_tariffs` (COP).
+  /// Null = no section row or a tariff is missing.
+  u_sec_compensation: public_formula(
+    let(t: model().epm_rvo~regulatory_tariffs,
+      cuiti: find(t[].value, t[].parameter = "CUITi"),
+      cuifi: find(t[].value, t[].parameter = "CUIFi"),
+      if(or(u_section_row = null, cuiti = null, cuifi = null), null,
+        u_sec_saidi * not_null(cuiti) + u_sec_saifi * not_null(cuifi)))
+  ),
+
+  /// Average customers affected per outage of the span's switching section
+  /// (epm_rvo outage history).
+  u_sec_customers: public_formula(
+    u_section_row.customers_affected
+  ),
+
+  /// Average outage duration of the section (hours).
+  u_sec_duration_h: public_formula(
+    u_section_row.avg_outage_duration_hours
+  ),
+
+  /// SAIDI impact of one outage of the section: customers × hours.
+  u_sec_saidi: public_formula(
+    if(u_section_row = null, null, u_sec_customers * u_sec_duration_h)
+  ),
+
+  /// SAIFI impact of one outage of the section: customers interrupted.
+  u_sec_saifi: public_formula(
+    u_sec_customers
+  ),
+
+  /// UITI of one outage of the section: hours × average demand (kW).
+  u_sec_uiti: public_formula(
+    if(u_section_row = null, null, u_sec_duration_h * u_section_row.avg_demand_kw)
+  ),
+
+  /// The epm_rvo switching-section row of `u_switching_section`. Only its
+  /// public fields are read: the per-outage indicators above are derived in
+  /// this module so epm_rvo is not changed for the vegetation reports.
+  u_section_row: formula(
+    let(ss: model().epm_rvo~switching_sections,
+      find(ss, ss[].section_id = u_switching_section))
+  ),
+
+  /// Span ID shown in the reports: GIS G3E_FID of the span, else its Neara
+  /// label (e.g. a ground wire with no GIS record). Not unique: row IDs use
+  /// `_global_id`.
+  u_span_id: public_formula(
+    first_non_null(u_g3e_fid, label)
+  ),
+
+  /// Baseline (survey) cables of this span: what `dt_trees.u_span` picks the
+  /// associated span by.
+  u_survey_cables: public_formula(
+    filter_nulls(list(u_env_base))[].Cables
+  ),
+
+  /// Switching section of the span: that of its first pole, else of its
+  /// second (`epm_rvo~u_switching_section_id` on Pole).
+  u_switching_section: public_formula(
+    first_non_null(pole1.epm_rvo~u_switching_section_id,
+      pole2.epm_rvo~u_switching_section_id)
+  ),
+
+  /// Growth rate of the span's "neighbourhood" (EPM workshop rule): the
+  /// highest species rate (`dt_trees.u_tasa_directa`) among the span's trees
+  /// with a species (field-inventory point or typed in "Info Árbol"; typed
+  /// growth rates do not count). If that highest
+  /// rate belongs to a palm or guadua, it is not spread: null, so trees
+  /// without a species of their own keep the project value. Null too when no
+  /// tree of the span has a species rate.
+  u_tasa_vecindario: public_formula(
+    let(cands: filter(u_trees, broadcast(t: u_trees, t.u_tasa_directa <> null)),
+        tasas: filter_nulls(cands[].u_tasa_directa),
+        top: if(len(tasas) = 0, null, index_of(tasas, max(tasas))),
+      if(top = null, null,
+        not_null(index(cands, not_null(top))).u_es_palma_guadua, null,
+        max(tasas)))
+  ),
+
+  /// Customers of the span (GIS Clientes_2026_06).
+  u_tests: public_formula(
+    get_prop(gis_properties,"Clientes_2026_06","text")
+  ),
+
+  /// Whether each tree's crown can reach the rings within 12 months in any
+  /// scenario: horizontal distance from the crown centroid to the closest
+  /// cable of any span environment, minus the crown circle radius, against
+  /// the Bajo radius plus that tree's own 12-month growth
+  /// (`dt_trees.u_effective_growth`; species rates go up to 2.5 m/año). Cheap,
+  /// from the segmentation attributes. Aligned with `u_trees`.
+  u_tree_near: public_formula(
+    let(bajo: u_bajo_radio, envs: Environments,
+    broadcast(t: u_trees,
+      let(c: vec3(t.centroid_x, t.centroid_y, t.centroid_z) * 1m + origin(),
+          r: t.circle_radius * 1m,
+        let(hs: filter_nulls(broadcast(e: envs,
+                  measure_distance(c, e.Cables).horizontal_distance)),
+          if(len(hs) = 0, true, not_null(min(hs)) - r <= bajo + t.u_effective_growth)))))
+  ),
+
+  /// Crown points of each tree (`dt_trees.u_crown_points`), aligned with
+  /// `u_trees`; null for trees that cannot reach the rings (`u_tree_near`),
+  /// which are measured from their apex instead. Loading every crown in the
+  /// FIR froze the report.
+  u_tree_points: public_formula(
+    let(nr: u_tree_near, ts: u_trees,
+    broadcast(i: range(len(ts)),
+      if(not_null(index(nr, i)), not_null(index(ts, i)).u_crown_points)))
+  ),
+
+  /// Segmented trees (design data table "trees", from the tree-segmentation
+  /// GIS layer) within the FIR half-width (±15 m) + margin of the span. Only
+  /// this field knows where trees come from.
+  u_trees: public_formula(
+    geo_query(model().dt_trees, geometry,
+    model().u_fir_half_width + model().u_search_margin)
+  ),
+
+  /// The span environment the "Nivel de Riesgo" panel shows
+  /// (`Model.u_viz_escenario_effective`). Null = the span has no such
+  /// environment.
+  u_viz_env_sel: formula(
+    find(Environments,
+      Environments[].environment[].label = model().u_viz_escenario_effective)
+  ),
+
+  /// Vegetation Report QA: scenarios of the design (`Model.u_escenarios`)
+  /// this span has no environment for, so no report row.
+  u_vqa_missing_scenarios: public_formula(
+    let(have: Environments[].u_escenario,
+      filter(model().u_escenarios, broadcast(l: model().u_escenarios, not(list_contains(have, l)))))
+  ),
+
+  /// Vegetation Report QA: spec problems of this span, joined with ", "
+  /// (spec: Fibery "Deliverable C1IN3 - VEG"). Each span row of the report
+  /// needs its GIS identity and columns, rings from a known zone and every
+  /// scenario.
+  u_vqa_span_issues: public_formula(
+    let(missing: u_vqa_missing_scenarios,
+      text_join(", ", true,
+        if(u_g3e_fid = null, "no G3E_FID"),
+        if(u_gis_conductor_type = null, "no conductor type"),
+        if(trim_whitespace(first_non_null(u_rst, "")) = "", "no phases"),
+        if(u_switching_section = null, "no switch device"),
+        if(trim_whitespace(first_non_null(u_protection_zone, "")) = "", "no protection zone"),
+        if(u_area_source <> "GIS", "zone not in GIS (rural rings used)"),
+        if(len(missing) > 0, "missing scenarios: " & text_join(" / ", true, missing))))
+  ),
+
+  /// Vegetation Report QA: trees of the span that use the default growth
+  /// rate (77.9 cm/year, no species rate: `dt_trees.u_origen_crecimiento`
+  /// "General").
+  u_vqa_trees_default_growth: public_formula(
+    len(filter(u_trees, u_trees[].u_origen_crecimiento = "General"))
+  ),
+
+  /// Vegetation Report QA: segmented trees the span follows (within the FIR
+  /// buffer, `u_trees`).
+  u_vqa_trees_in_fir: public_formula(
+    len(u_trees)
+  ),
+
+  /// Vegetation Report QA: where the span's ring zone (urban / rural) comes
+  /// from, in English (`u_area_source`).
+  u_vqa_zone_source: public_formula(
+    if(u_area_source = "GIS", "GIS", "No GIS data (rural rings)")
+  ),
+
+  /// Cables of the scenario picked in "Nivel de Riesgo" as dashed lines over
+  /// the baseline (survey) cables, so the swing the distances are measured
+  /// against is visible. Empty on the baseline. Same shape as FuVex
+  /// `u_viz_conductor_shift`.
+  u_wind_swing_viz: formula(
+    if(model().u_viz_escenario_effective = model().u_escenario_base, viz(list()),
+      let(c0: filter_nulls(list(u_env_base))[].Cables,
+          cw: filter_nulls(list(u_viz_env_sel))[].Cables,
+        viz(list(
+          viz("style", "solid #E2E8F0 width:0.2",
+            broadcast(c: c0, c.catenary)),
+          viz("style", "dashed #00B4FF width:0.2",
+            broadcast(c: cw, c.catenary))))))
+  ),
+
+  /// Market zone (URBANO / RURAL) of the span's first pole (GIS).
+  u_zone: public_formula(
+    pole1.u_zone
+  ),
+)

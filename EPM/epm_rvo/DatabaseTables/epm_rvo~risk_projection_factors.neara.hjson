@@ -1,0 +1,19 @@
+{
+  id: "cca21b44da5608ac02177a"
+  key: "epm_rvo~risk_projection_factors"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_rvo~RiskProjectionFactors"
+  data:
+    '''
+    factor_1y,factor_3y,factor_5y,front,source
+    1.02,1.06,1.1,atmospheric,Reference
+    1.05,1.16,1.28,infrastructure,Reference
+    1.06,1.19,1.34,equipment,Reference
+    1.01,1.03,1.05,fauna,Reference
+    1.01,1.03,1.05,operational,Reference
+    1.02,1.06,1.1,unknown,Reference
+    1,1,1,other,residual
+    '''
+}

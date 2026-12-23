@@ -1,0 +1,12 @@
+{
+  id: "0832106f0d0072fd2770674"
+  name: "epm_veg~Nivel de Riesgo"
+  mode: {
+    type: "floating_panel"
+    floating_panel: {
+      workspaces: []
+    }
+  }
+  formula: "model().epm_veg~u_level_panel_ui"
+  properties: {}
+}

@@ -1,0 +1,60 @@
+{
+  name: "epm_veg~parametros_veg"
+  fields: [
+    {
+      field_name: "crecimiento_cm_ano"
+      field_alias: "crecimiento_cm_ano"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "fir_semiancho_m"
+      field_alias: "fir_semiancho_m"
+      data_type: {
+        type: "real"
+        real: {
+          unit: "m"
+          decimal_places: 2
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "margen_busqueda_m"
+      field_alias: "margen_busqueda_m"
+      data_type: {
+        type: "real"
+        real: {
+          unit: "m"
+          decimal_places: 2
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "gis_capa_urbana"
+      field_alias: "gis_capa_urbana"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+  ]
+  source: {
+    type: "tsv_data"
+    tsv_data: {
+      value:
+        '''
+        crecimiento_cm_ano	fir_semiancho_m	margen_busqueda_m
+        77.9	15	2
+        '''
+    }
+  }
+}

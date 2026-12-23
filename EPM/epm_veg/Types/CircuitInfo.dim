@@ -1,0 +1,18 @@
+// @dim=0.1
+
+class(CircuitInfo,
+
+  circuit_name: property(text()),
+
+  east_m: property(real("")),
+
+  elev_m: property(real("")),
+
+  model_id: public_property(text()),
+
+  north_m: property(real("")),
+
+  pc_id: public_property(text()),
+
+  zoom: property(real("")),
+)

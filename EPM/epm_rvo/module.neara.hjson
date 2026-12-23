@@ -1,0 +1,15 @@
+{
+  organization_module_ref: null
+  title: "epm_rvo"
+  key: "epm_rvo"
+  description: ""
+  lock: "unlocked"
+  language_enhancement_config: {
+    language_enhancements: [
+      "eval-err"
+      "nac"
+      "field-err"
+    ]
+  }
+  translation_data_table: null
+}

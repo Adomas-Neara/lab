@@ -1,0 +1,12 @@
+{
+  id: "2e54ff8f72141e920dde85c"
+  name: "epm_rvo~RVO Infraestructura"
+  mode: {
+    type: "editor_panel"
+    editor_panel: {
+      is_favourite: false
+    }
+  }
+  formula: "epm_rvo~u_rvo_budget_panel_infra"
+  properties: {}
+}

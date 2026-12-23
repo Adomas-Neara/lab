@@ -1,0 +1,28 @@
+// @dim=0.1
+
+class(InterventionScenarios,
+
+  applies_to: public_property(text()),
+
+  benefit_years: public_property(real("")),
+
+  cost_factor: public_property(real("")),
+
+  description: public_property(text()),
+
+  execution_time_hours: public_property(real("")),
+
+  name: public_property(text()),
+
+  risk_reduction: public_property(real("")),
+
+  scenario_id: public_property(text()),
+
+  source: public_property(text()),
+
+  veg_cost_alto: public_property(real("")),
+
+  veg_cost_critico: public_property(real("")),
+
+  veg_cost_medio: public_property(real("")),
+)

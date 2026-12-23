@@ -1,0 +1,5019 @@
+{
+  id: "143c42857f786b9f7ee5d8"
+  title: "epm_veg~CTO"
+  description: null
+  root: "Model"
+  favorite: false
+  editable_data: true
+  export_column_header_type: "field_title"
+  table: {
+    query: {
+      queries: [
+        {
+          collection: "epm_veg~dt_cto"
+          filter: {
+            conditions: []
+            bounds_filter: "none"
+            quick_search: null
+          }
+        }
+      ]
+      sort: {
+        fields: []
+      }
+      page_size: 300
+      offset: 0
+    }
+    fields: [
+      {
+        name: "self"
+        title: "Self"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "agrupamiento"
+        title: "Agrupamiento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "aislamiento"
+        title: "Aislamiento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "aislamiento_neutro"
+        title: "Aislamiento Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "additionalattributedata"
+        title: "Additionalattributedata"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "barrio"
+        title: "Barrio"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "barrio_id"
+        title: "Barrio Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "boundaryisvisible"
+        title: "Boundaryisvisible"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "calibre"
+        title: "Calibre"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "calibre_neutro"
+        title: "Calibre Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "capacidad_nominal"
+        title: "Capacidad Nominal"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "centro_poblado_id"
+        title: "Centro Poblado Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "circuito"
+        title: "Circuito"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "circuito_conn"
+        title: "Circuito Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "circuito_salida"
+        title: "Circuito Salida"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "clasificacion_mercado"
+        title: "Clasificacion Mercado"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "code_conductor"
+        title: "Code Conductor"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "code_guarda"
+        title: "Code Guarda"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "code_neutral"
+        title: "Code Neutral"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo"
+        title: "Codigo"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_acopio"
+        title: "Codigo Acopio"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_conn"
+        title: "Codigo Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_entrada"
+        title: "Codigo Entrada"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_fabricante"
+        title: "Codigo Fabricante"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_linea_conn"
+        title: "Codigo Linea Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_marcacion"
+        title: "Codigo Marcacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_material"
+        title: "Codigo Material"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_material_neutro"
+        title: "Codigo Material Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "codigo_salida"
+        title: "Codigo Salida"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "comuna"
+        title: "Comuna"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "comuna_id"
+        title: "Comuna Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "configuracion_neutro"
+        title: "Configuracion Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "contrato_instalacion"
+        title: "Contrato Instalacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "contrato_suministro"
+        title: "Contrato Suministro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "coor_gps_lat"
+        title: "Coor Gps Lat"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "coor_gps_lon"
+        title: "Coor Gps Lon"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "coor_x"
+        title: "Coor X"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "coor_y"
+        title: "Coor Y"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "coor_z"
+        title: "Coor Z"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "corregimiento"
+        title: "Corregimiento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "corregimiento_id"
+        title: "Corregimiento Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "clientes_2026_06"
+        title: "Clientes 2026 06"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "colorrgb"
+        title: "Colorrgb"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "colortranslucency"
+        title: "Colortranslucency"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "departamento"
+        title: "Departamento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "direccion"
+        title: "Direccion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "description"
+        title: "Description"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "empresa_origen"
+        title: "Empresa Origen"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "estacion_tarea"
+        title: "Estacion Tarea"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "estado"
+        title: "Estado"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "estado_salud"
+        title: "Estado Salud"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "est_estable"
+        title: "Est Estable"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "est_operativo"
+        title: "Est Operativo"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fabricante"
+        title: "Fabricante"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fases"
+        title: "Fases"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fases_conn"
+        title: "Fases Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_actualizacion_eam"
+        title: "Fecha Actualizacion Eam"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_colocacion"
+        title: "Fecha Colocacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_estimada_ins"
+        title: "Fecha Estimada Ins"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_fabricacion"
+        title: "Fecha Fabricacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_fuera_operacion"
+        title: "Fecha Fuera Operacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_instalacion"
+        title: "Fecha Instalacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_modificacion"
+        title: "Fecha Modificacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_operacion"
+        title: "Fecha Operacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fecha_remplazo"
+        title: "Fecha Remplazo"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fid_anterior"
+        title: "Fid Anterior"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fid_padre_conn"
+        title: "Fid Padre Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fid_ramal"
+        title: "Fid Ramal"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "finalidad_proyecto"
+        title: "Finalidad Proyecto"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "financio_mme"
+        title: "Financio Mme"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fillcolorrgb"
+        title: "Fillcolorrgb"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fillcolortranslucency"
+        title: "Fillcolortranslucency"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fillisvisible"
+        title: "Fillisvisible"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "fontsize"
+        title: "Fontsize"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "g3e_cid"
+        title: "G3e Cid"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "g3e_cno"
+        title: "G3e Cno"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "g3e_fid"
+        title: "G3e Fid"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "g3e_fno"
+        title: "G3e Fno"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "g3e_id"
+        title: "G3e Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "g3e_styleid"
+        title: "G3e Styleid"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "gkmlprimarykey"
+        title: "Gkmlprimarykey"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "global_id"
+        title: "Global Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "grupo"
+        title: "Grupo"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "grupo_calidad"
+        title: "Grupo Calidad"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "guarda"
+        title: "Guarda"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "id_mercado"
+        title: "Id Mercado"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ipid"
+        title: "Ipid"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "iua"
+        title: "Iua"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "icon"
+        title: "Icon"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "iconsize"
+        title: "Iconsize"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "job_colocacion"
+        title: "Job Colocacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "job_modificacion"
+        title: "Job Modificacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "localizacion"
+        title: "Localizacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "localizacion_conn"
+        title: "Localizacion Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "longitud_conn"
+        title: "Longitud Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "labelcolorrgb"
+        title: "Labelcolorrgb"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "labelcolortranslucency"
+        title: "Labelcolortranslucency"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "material"
+        title: "Material"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "material_aislamiento"
+        title: "Material Aislamiento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "material_neutro"
+        title: "Material Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "mercado"
+        title: "Mercado"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "municipio"
+        title: "Municipio"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nivel_aislamiento"
+        title: "Nivel Aislamiento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nodo1_id"
+        title: "Nodo1 Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nodo2_id"
+        title: "Nodo2 Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nodo_transform_conn"
+        title: "Nodo Transform Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nodo_ubicacion_v"
+        title: "Nodo Ubicacion V"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nombre_mtto"
+        title: "Nombre Mtto"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nombre_operacion"
+        title: "Nombre Operacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nriesgo"
+        title: "Nriesgo"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nro_conduct_fase"
+        title: "Nro Conduct Fase"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nro_conduct_neutro"
+        title: "Nro Conduct Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "numero_fases"
+        title: "Numero Fases"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "name"
+        title: "Name"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "observaciones"
+        title: "Observaciones"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "orden"
+        title: "Orden"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ot_maximo"
+        title: "Ot Maximo"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "pliv"
+        title: "Pliv"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "porcentaje_prop"
+        title: "Porcentaje Prop"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "porcentaje_prop_2"
+        title: "Porcentaje Prop 2"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "porcentaje_prop_3"
+        title: "Porcentaje Prop 3"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "porcentaje_prop_4"
+        title: "Porcentaje Prop 4"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "profundidad"
+        title: "Profundidad"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "propietario"
+        title: "Propietario"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "propietario_2"
+        title: "Propietario 2"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "propietario_3"
+        title: "Propietario 3"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "propietario_4"
+        title: "Propietario 4"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "proyecto"
+        title: "Proyecto"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "proyecto_cri"
+        title: "Proyecto Cri"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "region"
+        title: "Region"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "requerimiento"
+        title: "Requerimiento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "salinidad"
+        title: "Salinidad"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "seccion_corte"
+        title: "Seccion Corte"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "sobrepuesto"
+        title: "Sobrepuesto"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "subestacion"
+        title: "Subestacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "subestacion_conn"
+        title: "Subestacion Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "subregion"
+        title: "Subregion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tension"
+        title: "Tension"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tension_conn"
+        title: "Tension Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tension_secundaria_conn"
+        title: "Tension Secundaria Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_aislamiento"
+        title: "Tipo Aislamiento"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_aislamiento_neutro"
+        title: "Tipo Aislamiento Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_cable_neutro"
+        title: "Tipo Cable Neutro"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_conductor"
+        title: "Tipo Conductor"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_linea_conn"
+        title: "Tipo Linea Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_proyecto"
+        title: "Tipo Proyecto"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_red"
+        title: "Tipo Red"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_red_conn"
+        title: "Tipo Red Conn"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_referenciacion"
+        title: "Tipo Referenciacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tipo_remuneracion"
+        title: "Tipo Remuneracion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "trabajo_programado"
+        title: "Trabajo Programado"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "ubicacion_eam"
+        title: "Ubicacion Eam"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "uc"
+        title: "Uc"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "unidad_med_capacidad"
+        title: "Unidad Med Capacidad"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "uso"
+        title: "Uso"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "usuario_colocacion"
+        title: "Usuario Colocacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "usuario_modificacion"
+        title: "Usuario Modificacion"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "vereda"
+        title: "Vereda"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "vereda_id"
+        title: "Vereda Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "width"
+        title: "Width"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "zonaid"
+        title: "Zonaid"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "kml_document_path"
+        title: "Kml Document Path"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "kml_id"
+        title: "Kml Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "kml_name"
+        title: "Kml Name"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "kml_parent"
+        title: "Kml Parent"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "kml_style_url"
+        title: "Kml Style Url"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "multi_reader_full_id"
+        title: "Multi Reader Full Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "multi_reader_id"
+        title: "Multi Reader Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "multi_reader_keyword"
+        title: "Multi Reader Keyword"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "multi_reader_type"
+        title: "Multi Reader Type"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+    ]
+    drilldown: null
+  }
+  views: []
+  visibility: {
+    visibility: "external"
+    org_id: null
+  }
+  viz_config: {
+    visualizing: false
+    visualizing_quick_toggle: false
+    visualizing_pinned: false
+    color3d_objects: false
+    visualize_on_world_terrain: false
+    world_geom_source: false
+    elevation_geom_source: null
+    default_color: {
+      r: 0.25098039215686274
+      g: 0.25098039215686274
+      b: 1
+      a: 1
+    }
+    threshold: 5
+    overlay_min_zoom: 0
+    overlay_max_zoom: 23
+    interactive_terrain_visualization_mode: "default_mode"
+    fill_polygons: false
+    tooltip_field: null
+    interactive_terrain_visualization_icon: {
+      fa_icon: null
+      legend_entry_name: null
+      icon_size: 30
+      icon_background_color: {
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+      }
+    }
+    hide_default_color_in_legend: false
+    opacity: 1
+    size_unit: "world_units"
+    line_thickness: 0
+    point_thickness: 0
+    border_color: null
+    border_thickness: 0
+    fill_pattern: "solid"
+    fill_pattern_density: "normal"
+    border_pattern: -1
+    enable_experimental_light_weight_model: false
+    light_weight_model_zoom_level_threshold: 16
+    light_weight_model_max_zoom_level_threshold: 23
+    light_weight_model_label_zoom_level_threshold: 18
+    light_weight_model_label_max_zoom_level_threshold: 23
+    tile_aggregation: null
+  }
+  local_mode: true
+  global_enabled: false
+  global_search_enabled: false
+  request_total_count: true
+  properties: {}
+}

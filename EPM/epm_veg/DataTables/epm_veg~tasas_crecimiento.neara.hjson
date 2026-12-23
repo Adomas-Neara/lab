@@ -1,0 +1,654 @@
+{
+  name: "epm_veg~tasas_crecimiento"
+  fields: [
+    {
+      field_name: "nombre_cientifico"
+      field_alias: "nombre_cientifico"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "metro"
+      field_alias: "metro"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "oriente"
+      field_alias: "oriente"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "suroeste"
+      field_alias: "suroeste"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "uraba"
+      field_alias: "uraba"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "bajo_cauca"
+      field_alias: "bajo_cauca"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "nordeste"
+      field_alias: "nordeste"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "occidente"
+      field_alias: "occidente"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "norte_regional"
+      field_alias: "norte_regional"
+      data_type: {
+        type: "real"
+        real: {
+          unit: ""
+          decimal_places: 1
+        }
+      }
+      description: null
+    }
+    {
+      field_name: "tipo"
+      field_alias: "tipo"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+  ]
+  source: {
+    type: "tsv_data"
+    tsv_data: {
+      value:
+        '''
+        nombre_cientifico	metro	oriente	suroeste	uraba	bajo_cauca	nordeste	occidente	norte_regional	tipo
+        Acacia mangium	225	214	233	240	227	235	242	209	
+        Cariniana pyriformis	30	45	44	32	26	26	27	11	
+        Inga densiflora	75	75	70	69	65	64	57	65	
+        Swinglea glutinosa	70	62	68	66	56	51	59	62	
+        Mangifera indica	75	84	72	87	82	87	82	92	
+        Xylopia aromatica	30	42	48	41	45	47	46	21	
+        Vismia lauriformis	40	57	44	53	49	56	60	50	
+        Eugenia uniflora	45	46	41	44	26	65	51	26	
+        Inga alba	75	90	67	60	80	89	92	64	
+        Inga edulis	75	67	69	86	64	56	55	63	
+        Fraxinus chinensis	75	78	77	84	94	76	61	84	
+        Syzygium jambos	45	43	52	41	55	38	52	43	
+        Senna siamea	150	130	149	147	131	143	168	159	
+        Terminalia catappa	75	67	69	91	78	71	84	83	
+        Ficus hartwegii	75	92	80	88	79	63	75	90	
+        Psidium guajava	90	90	100	103	77	78	71	101	
+        Myrcia popayanensis	25	39	40	45	6	9	39	32	
+        Cassia grandis	40	38	38	32	43	42	38	45	
+        Spondias mombin	150	141	132	166	165	160	153	167	
+        Sapium glandulosum	25	11	8	10	13	26	12	33	
+        Hymenaea courbaril	45	63	57	65	43	57	28	25	
+        Enterolobium cyclocarpum	150	139	162	166	144	144	149	143	
+        Trichilia poeppigii	50	62	67	58	60	70	47	45	
+        Parkia pendula	75	79	82	62	88	84	85	90	
+        Tabebuia rosea	125	142	120	137	139	132	122	117	
+        Ochroma pyramidale	250	236	231	235	246	253	243	248	
+        Citrus reticulata Blanco	45	37	35	48	26	62	50	58	
+        Citrus x sinensis	45	35	61	63	37	35	56	32	
+        Gmelina arborea	225	210	214	225	226	230	210	215	
+        Annona muricata	75	68	92	87	82	60	62	78	
+        Cedrela montana	75	80	86	55	69	71	92	84	
+        Theobroma cacao	125	109	123	139	105	115	135	114	
+        Cecropia peltata	250	262	254	257	232	250	238	247	
+        Hevea brasiliensis	125	112	120	132	111	108	132	107	
+        Tectona grandis	225	226	210	217	244	230	222	217	
+        Buchenavia tetraphylla	50	41	37	37	43	34	55	63	
+        Schinus molle	60	47	76	54	52	63	60	70	
+        Guazuma ulmifolia	150	150	133	139	147	164	150	163	
+        Albizia saman	150	152	170	154	166	138	163	133	
+        Cordia alliodora	125	144	127	105	142	142	128	116	
+        Luehea seemannii	75	71	67	61	59	94	65	86	
+        Machaerium capote	50	32	60	49	52	47	56	56	
+        Licania tomentosa	45	37	31	53	48	41	48	45	
+        Zygia longifolia	75	79	60	62	83	93	74	68	
+        Crescentia cujete	60	66	57	65	65	78	45	55	
+        Brownea ariza	40	33	57	54	40	24	22	20	
+        Ficus benjamina	150	139	149	142	133	136	151	155	
+        Vitex gigantea	75	65	62	88	66	65	77	72	
+        Gliricidia sepium	125	137	119	125	126	139	125	140	
+        Ocotea aurantiodora	45	25	30	61	31	46	50	60	
+        Citrus x limonia	60	55	55	61	80	75	61	62	
+        Solanum wrightii	35	39	28	16	30	19	34	34	
+        Cnidoscolus aconitifolius	75	89	94	93	66	92	60	68	
+        Ceiba pentandra	250	252	249	259	253	253	257	258	
+        Jacaranda mimosifolia	75	92	89	89	61	89	81	89	
+        Quercus humboldtii	45	42	44	41	53	55	39	58	
+        Cespedesia spathulata	55	45	51	36	40	75	63	44	
+        Cavendishia pubescens	45	52	46	26	62	30	61	63	
+        Triplaris americana	110	91	113	125	103	110	91	124	
+        Petitia domingensis	75	92	94	76	82	85	89	84	
+        Erythrina fusca	75	74	86	79	60	94	92	78	
+        Salix babylonica	150	156	153	166	143	134	155	169	
+        Handroanthus chrysanthus	50	68	38	37	61	33	60	59	
+        Roseodendron chryseum	50	57	65	62	69	45	57	41	
+        Erythrina edulis	150	145	148	134	160	135	153	144	
+        Pachira quinata	75	82	72	95	70	90	82	75	
+        Pseudobombax septenatum	110	128	99	129	104	126	119	90	
+        Erythrina crista-galli	75	71	70	59	78	84	67	71	
+        Psidium guineense	60	44	42	43	64	50	43	51	
+        Miconia caudata	35	37	18	38	25	40	54	35	
+        Schefflera morototoni	150	163	145	137	149	163	152	138	
+        Anacardium excelsum	95	91	107	106	99	77	92	111	
+        Ficus elastica	150	155	130	151	162	141	155	152	
+        Jacaranda copaia	95	104	111	112	109	115	81	88	
+        Pittosporum tobira	45	44	40	33	56	30	63	35	
+        Ficus nymphaeifolia	150	158	144	155	160	169	157	149	
+        Myroxylon balsamum	50	40	64	51	31	67	45	67	
+        Ficus americana	150	135	168	141	151	131	137	143	
+        Lagerstroemia indica	75	79	88	57	85	80	74	86	
+        Vismia baccifera	60	51	47	41	76	45	70	48	
+        Tabebuia serratifolia	75	65	72	88	75	57	70	92	
+        Spondias purpurea	125	136	110	138	121	132	115	134	
+        Cedrela odorata	150	158	162	150	159	140	160	134	
+        Syzygium malaccense	75	82	87	56	76	82	88	70	
+        Pithecellobium dulce	95	80	98	85	88	102	107	114	
+        Melia azedarach	200	212	203	205	193	218	200	181	
+        Bursera simaruba	125	120	127	121	118	115	116	116	
+        Tibouchina lepidota	60	74	43	59	72	52	58	62	
+        Melaleuca quinquenervia	75	91	80	88	71	60	88	72	
+        Delonix regia	150	162	139	145	149	133	146	170	
+        Cercis siliquastrum	55	40	67	66	72	70	44	36	
+        Spathodea campanulata	150	153	147	161	149	149	151	150	
+        Persea americana	75	87	90	87	57	82	95	77	
+        Melicoccus bijugatus	95	100	113	98	79	98	103	101	
+        Matisia cordata	45	30	26	55	65	30	25	46	
+        Citrus x limon	60	52	51	48	63	60	48	76	
+        Averrhoa carambola	75	69	69	95	90	74	94	93	
+        Manilkara zapota	50	59	63	55	45	57	36	39	
+        Carica papaya	110	124	117	111	118	103	129	125	
+        Nerium oleander	45	50	51	58	55	55	45	63	
+        Roupala monosperma	50	61	52	58	40	34	50	32	
+        Licania arborea	45	52	54	29	47	33	46	40	
+        Genipa americana	75	65	55	70	60	73	60	88	
+        Calliandra haematocephala	60	53	49	61	41	56	73	69	
+        Andira inermis	85	97	79	103	72	69	87	73	
+        Eucalyptus grandis	300	291	301	290	298	311	319	313	
+        Lecythis tuyrana	75	75	61	59	66	83	75	79	
+        Licaria triandra	50	38	43	35	51	46	45	39	
+        Bellucia pentamera	110	108	101	98	99	117	94	124	
+        Myrsine coriacea	45	26	46	57	56	57	55	25	
+        Casuarina equisetifolia	110	95	116	119	99	102	94	109	
+        Sterculia apetala	75	93	79	85	77	71	55	64	
+        Simarouba amara	150	168	154	164	136	134	169	167	
+        Polyscias fruticosa	45	56	45	38	63	52	41	50	
+        Diospyros discolor	50	30	61	30	40	39	42	48	
+        Humiriastrum colombianum	45	34	31	46	35	31	56	46	
+        Senna spectabilis	125	145	137	128	107	143	120	124	
+        Ficus insipida	150	155	151	161	169	160	153	134	
+        Malpighia glabra	75	71	84	59	66	86	74	78	
+        Pouteria sapota	75	78	90	91	69	57	83	94	
+        Tamarindus indica	75	61	93	89	89	88	83	86	
+        Platypodium elegans	110	96	120	95	114	130	111	94	
+        Citrus maxima	60	59	50	60	54	57	53	40	
+        Chrysophyllum cainito	75	60	80	90	88	78	85	81	
+        Ficus obtusifolia	150	159	150	168	147	132	165	146	
+        Anacardium occidentale	95	101	87	102	81	83	103	94	
+        Annona cherimola	45	58	49	42	57	60	42	48	
+        Conocarpus erectus	75	94	69	94	88	67	86	86	
+        Persea caerulea	50	56	51	45	40	51	70	37	
+        Vochysia ferruginea	110	94	107	92	113	126	93	102	
+        Artocarpus altilis	75	73	67	63	90	74	94	66	
+        Caesalpinia ebano	50	36	62	68	37	48	46	39	
+        Calycophyllum candidissimum	75	57	75	58	65	66	71	74	
+        Bixa orellana	75	89	95	63	83	64	78	92	
+        Kigelia africana	85	86	84	76	104	89	89	88	
+        Inga ingoides	150	140	138	133	137	143	130	159	
+        Euphorbia tirucalli	35	32	30	38	40	35	38	15	
+        Astronium balansae	75	55	91	69	87	85	68	85	
+        Morinda citrifolia	90	93	90	94	87	99	73	96	
+        Myrcia splendens	50	39	67	57	61	47	41	35	
+        Spondias pinnata	110	90	130	115	104	95	113	107	
+        Schizolobium parahyba	250	257	238	262	235	237	239	233	
+        Erythrina lysistemon	75	74	76	71	88	77	57	55	
+        Tabernaemontana divaricata	35	49	37	45	50	25	35	18	
+        Prioria copaifera	75	94	63	87	77	95	93	56	
+        Pterocarpus acapulcensis	110	127	116	129	97	116	93	128	
+        Acalypha hispida	45	25	63	44	61	26	27	55	
+        Pyrus communis	50	69	68	52	56	48	36	38	
+        Trichanthera gigantea	150	139	135	157	145	130	131	139	
+        Vernicia fordii	75	58	76	81	83	56	81	80	
+        Caesalpinia pluviosa	110	128	102	92	98	90	122	90	
+        Malvaviscus penduliflorus	35	27	36	52	55	33	49	53	
+        Sambucus canadensis	75	78	60	72	60	71	73	83	
+        Pachira speciosa	110	102	92	97	115	113	94	128	
+        Moringa oleífera	225	234	237	234	218	238	234	237	
+        Pithecellobium arboreum	95	79	113	76	103	109	85	79	
+        Coccoloba acuminata	45	44	63	41	53	34	59	45	
+        Senna pistaciifolia	150	130	153	162	137	155	134	163	
+        Azadirachta indica	150	166	138	152	135	160	153	136	
+        Ficus carica	75	81	77	75	89	56	88	69	
+        Cascabela thevetia	35	40	53	38	21	40	50	20	
+        Bauhinia picta	45	36	61	31	56	50	32	61	
+        Annona squamosa	60	79	46	44	58	60	46	64	
+        Pinus caribaea	250	251	253	242	233	270	235	250	
+        Eucalyptus saligna	225	205	226	206	233	220	225	210	
+        Terminalia ivorensis	150	145	143	134	155	167	138	132	
+        Euphorbia trigona	35	17	42	15	42	55	36	23	
+        Toxicodendron striatum	50	47	31	52	38	65	62	37	
+        Malus pumila	45	39	45	45	43	53	52	60	
+        Brownea stenantha	50	39	51	47	51	56	37	33	
+        Juglans neotropica	75	73	58	61	77	95	70	86	
+        Phyllanthus acidus	75	77	62	74	72	59	57	81	
+        Guarea guidonia	110	111	97	125	104	100	125	95	
+        Piper aduncum	150	166	167	155	133	167	144	140	
+        Cojoba arborea	75	90	84	63	55	75	89	75	
+        Coccoloba uvifera	45	49	61	63	55	61	34	55	
+        Magnolia grandiflora	75	80	72	94	93	77	80	62	
+        Clarisia racemosa	110	121	122	121	94	115	100	100	
+        Couroupita guianensis	85	71	76	84	70	89	70	104	
+        Euphorbia cotinifolia	50	69	38	40	48	60	52	60	
+        Chrysobalanus icaco	60	41	44	53	77	58	76	45	
+        Ficus maxima	150	143	165	140	136	134	150	135	
+        Leucaena leucocephala	150	165	155	155	152	136	170	147	
+        Clusia multiflora	50	40	50	51	42	52	31	38	
+        Vismia guianensis	75	56	91	94	68	69	71	68	
+        Byrsonima crassifolia	75	83	69	72	86	77	57	55	
+        Bougainvillea glabra	45	30	36	41	50	25	28	51	
+        Sapindus saponaria	75	89	57	67	72	57	57	73	
+        Pinus patula	250	234	252	239	236	261	265	249	
+        Albizia guachapele	150	161	145	152	170	137	165	159	
+        Guadua angustifolia	250	231	265	231	262	231	264	254	guadua
+        Dypsis lutescens	50	33	40	59	43	61	53	37	palma
+        Calliandra tergemina	75	81	90	65	78	55	81	70	
+        Araucaria excelsa	125	123	140	115	121	119	111	111	
+        Cupressus lusitanica	75	64	83	60	73	58	70	61	
+        Schefflera actinophylla	50	43	64	40	30	50	42	67	
+        Schinus terebinthifolius	75	67	86	74	58	66	88	83	
+        Cupania americana	75	64	66	77	87	55	64	91	
+        Pyracantha coccinea	45	41	46	29	32	25	32	63	
+        Erythrina poeppigiana	150	143	165	150	167	163	157	137	
+        Clusia alata	50	65	44	32	34	54	55	58	
+        Talipariti tiliaceum	75	64	71	68	77	57	93	68	
+        Syagrus romanzoffiana	75	93	93	77	82	81	73	67	palma
+        Washingtonia robusta	85	93	68	85	86	103	84	70	palma
+        Lagerstroemia speciosa	75	69	88	95	64	72	74	79	
+        Callistemon speciosus	50	58	32	53	32	63	47	68	
+        Cestrum nocturnum	60	69	66	66	53	60	58	78	
+        Guaiacum officinale	45	38	33	38	47	50	63	65	
+        Solanum rudepanum	35	24	37	30	31	48	17	37	
+        Cassia fistula	75	81	85	71	77	59	87	87	
+        Calliandra pittieri	75	57	57	88	69	82	94	92	
+        Cocos nucifera	75	58	56	83	84	79	57	65	palma
+        Archontophoenix cunninghamiana	75	75	71	84	89	93	75	64	palma
+        Pouteria guianensis	60	42	66	49	65	41	67	66	
+        Ficus lyrata	75	73	93	68	62	76	84	85	
+        Alibertia edulis	45	56	59	40	64	28	25	57	
+        Lafoensia punicifolia	75	63	68	77	93	94	56	83	
+        Syzygium paniculatum	75	62	78	75	90	89	72	71	
+        Acacia decurrens	150	157	147	135	137	138	136	148	
+        Schefflera arboricola	50	46	32	70	67	57	67	34	
+        Albizia carbonaria	150	132	135	163	143	131	130	145	
+        Roystonea regia	85	102	96	88	91	73	93	72	palma
+        Elaeis guineensis	125	142	133	141	108	128	107	131	palma
+        Hyophorbe verschaffeltii	45	54	46	59	49	32	26	29	palma
+        Trema micrantha	225	226	228	224	221	240	243	233	
+        Brunellia acostae	50	34	48	42	49	35	59	57	
+        Bunchosia armeniaca	60	72	59	59	49	48	42	77	
+        Bactris gasipaes	125	126	119	118	125	137	140	128	palma
+        Lafoensia acuminata	75	61	60	90	70	64	70	86	
+        Acrocomia aculeata	110	114	117	97	105	100	129	96	palma
+        Bischofia javanica	75	71	74	60	68	74	71	65	
+        Brugmansia arborea	45	26	40	31	28	64	57	46	
+        Tecoma stans	75	63	94	56	67	57	63	70	
+        Dombeya wallichii	50	44	32	63	70	55	51	34	
+        Musa x paradisiaca	150	164	159	160	157	143	134	150	
+        Myrsine guianensis	50	60	31	46	52	46	34	62	
+        Aiphanes horrida	45	63	60	28	31	42	51	39	palma
+        Araucaria angustifolia	125	119	113	129	145	111	106	112	
+        Flacourtia indica	60	65	73	67	63	76	60	49	
+        Terminalia superba	150	148	167	146	141	134	141	157	
+        Caesalpinia pulcherrima	75	82	73	88	62	69	76	67	
+        Senna reticulata	125	122	119	138	141	121	140	127	
+        Eucalyptus cinerea	225	221	234	206	220	224	232	230	
+        Pouteria torta	75	82	78	68	82	63	76	58	
+        Syagrus sancona	75	60	78	70	70	88	66	67	palma
+        Plumeria alba	60	46	46	58	71	51	48	55	
+        Sloanea zuliaensis	45	36	54	52	57	42	50	39	
+        Thespesia populnea	75	58	71	87	66	63	91	80	
+        Delostoma integrifolium	50	30	62	64	39	54	30	36	
+        Livistona rotundifolia	50	58	51	69	47	36	30	39	palma
+        Weinmannia pubescens	60	54	41	41	68	53	62	73	
+        Croton mutisianus	45	55	65	35	27	60	50	39	
+        Prosopis juliflora	150	167	153	163	158	146	165	151	
+        Licuala grandis	50	43	31	56	45	63	67	58	palma
+        Casimiroa edulis	75	57	57	71	56	85	78	85	
+        Erythrina rubrinervia	75	65	89	78	72	94	60	73	
+        Urera caracasana	60	50	40	69	40	48	44	54	
+        Archontophoenix alexandrae	75	79	66	90	58	64	66	56	palma
+        Calophyllum inophyllum	75	80	78	80	93	92	73	94	
+        Ricinus communis	150	150	136	165	152	150	137	144	
+        Arvenses	45	50	27	45	62	56	41	28	
+        Livistona chinensis	50	49	34	38	44	45	38	48	palma
+        Cupressus sempervirens	75	75	65	80	66	92	77	56	
+        Calliandra medellinensis	60	71	75	50	49	54	54	40	
+        Peltophorum pterocarpum	150	138	153	169	163	148	143	149	
+        Piper holtonii	75	86	83	84	77	61	88	72	
+        Petiveria alliacea	45	54	34	30	37	34	61	30	
+        Dracaena fragrans	50	31	66	53	67	34	39	48	
+        Alchornea grandiflora	60	62	54	47	49	47	63	75	
+        Centrolobium paraense	110	105	103	127	119	128	129	119	
+        Garcinia madruno	75	84	75	91	90	72	89	94	
+        Cinnamomum triplinerve	50	53	51	63	61	68	51	65	
+        Salix humboldtiana	95	81	98	91	111	82	114	85	
+        Bauhinia purpurea	75	55	59	80	73	84	74	90	
+        Lippia alba	35	24	34	40	27	18	37	39	
+        Ficus tonduzii	150	169	160	159	156	141	134	132	
+        Bocconia frutescens	75	93	65	90	70	74	90	92	
+        Acacia melanoxylon	225	215	240	214	208	223	213	207	
+        Sambucus peruviana	60	63	53	61	68	58	60	77	
+        Solanum quitoense	75	89	65	78	59	58	86	75	
+        Vitis vinifera	50	38	49	67	43	35	65	54	
+        Morella pubescens	60	46	74	67	50	55	62	51	
+        Thuja orientalis	75	67	58	90	74	70	70	84	
+        Salix viminalis	150	139	130	154	153	169	158	139	
+        Pachira aquatica	110	118	100	116	94	104	115	112	
+        Attalea amygdalina	50	38	34	38	62	37	52	40	palma
+        Gustavia speciosa	60	45	49	48	70	71	71	60	
+        Dracaena marginata	35	29	53	18	46	18	26	39	
+        Bambusa vulgaris	250	251	268	248	235	231	241	252	
+        Vitex divaricata	75	94	64	87	61	95	56	56	
+        Leea guineensis	45	48	61	45	29	61	49	37	
+        Cananga odorata	75	60	93	59	80	79	92	84	
+        Ceiba speciosa	110	96	91	128	96	123	103	103	
+        Phoenix canariensis	75	62	70	77	77	94	64	92	palma
+        Godoya antioquensis	60	48	50	59	73	60	71	77	
+        Murraya paniculata	50	46	46	51	43	36	61	45	
+        Pouteria lucuma	45	47	58	39	55	53	32	33	
+        Cestrum sp	60	40	72	54	78	78	51	55	
+        Ormosia colombiana	75	70	68	59	80	56	76	86	
+        Ligustrum lucidum	75	81	78	84	65	86	95	59	
+        Alnus acuminata	225	224	235	212	211	227	231	228	
+        Grevillea robusta	150	166	132	156	154	160	133	148	
+        Hura crepitans	110	103	91	111	100	124	124	119	
+        Yucca gigantea	50	42	34	62	45	70	54	49	
+        Meriania nobilis	60	63	80	45	71	40	72	50	
+        Acnistus arborescens	45	26	37	41	52	43	59	42	
+        Baccharis nitida	45	25	47	53	52	55	53	62	
+        Hedyosmum bonplandianum	75	76	64	72	92	89	57	84	
+        Boehmeria caudata	75	91	76	88	82	77	85	64	
+        Alchornea latifolia	110	113	105	95	118	123	107	100	
+        Hibiscus rosa-sinensis	50	58	56	57	41	55	70	42	
+        Piper auritum	75	58	70	85	74	77	68	70	
+        Retrophyllum rospigliosii	45	40	30	55	62	56	40	33	
+        Adonidia merrillii	50	46	35	56	38	47	54	57	palma
+        Phoenix dactylifera	75	67	86	92	63	83	68	60	palma
+        Hibiscus syriacus	35	48	33	36	45	27	36	51	
+        Alchornea acutifolia	75	79	95	92	56	67	80	70	
+        Cassia javanica	85	76	93	90	68	100	101	84	
+        Eriobotrya japonica	75	57	68	86	73	57	64	76	
+        Heliconea Sp.	150	157	145	165	149	166	168	141	
+        Lytocaryum weddellianum	50	50	36	50	70	48	45	36	
+        Tibouchina urvilleana	75	74	56	85	87	71	79	90	
+        Myrciaria cauliflora	50	56	47	60	45	53	41	58	
+        Margarita nobilis	45	64	55	63	65	47	38	65	
+        Rhapis excelsa	35	33	54	46	41	35	47	16	palma
+        Coffea arabica	75	93	58	70	88	62	80	83	
+        Tabernaemontana litoralis	60	70	69	62	57	46	52	46	
+        Petrea pubescens	45	44	65	27	50	56	63	64	
+        Nectandra acutifolia	75	57	78	85	75	78	81	66	
+        Klarobelia anomala	50	37	65	46	68	66	40	64	
+        Acalypha sp	60	77	66	74	54	42	77	67	
+        Cajanus cajan	150	152	158	166	154	161	167	153	
+        Hesperomeles obtusifolia	45	56	51	35	28	28	35	40	
+        Attalea butyracea	75	74	61	70	63	65	84	69	palma
+        Bismarckia nobilis	50	32	33	59	64	63	30	60	palma
+        Swietenia macrophylla	225	206	230	207	236	245	245	219	
+        Pittosporum undulatum	75	58	74	75	88	77	79	72	
+        Phoenix reclinata	85	67	88	65	88	82	105	105	palma
+        Pinus cembroides	150	162	137	151	154	130	140	156	
+        Punica granatum	50	57	44	45	43	50	58	59	
+        Psidium cattleianum	75	59	94	95	90	83	82	56	
+        Gossypium barbadense	125	115	136	112	114	122	106	132	
+        Coccothrinax argentata	50	58	52	52	56	70	40	48	palma
+        Koelreuteria bipinnata	75	83	58	82	71	64	71	73	
+        Erythroxylum coca	45	31	38	26	32	34	32	57	
+        Ravenala madagascariensis	85	72	78	94	77	91	98	90	
+        Platymiscium pinnatum	110	100	104	112	90	94	90	119	
+        Zanthoxylum rhoifolium	50	36	62	40	53	34	44	64	
+        Campomanesia lineatifolia	75	80	92	67	80	81	60	59	
+        Bursera tomentosa	50	55	62	55	33	51	60	47	
+        Calliandra magdalenae	75	75	67	79	84	86	92	70	
+        Caryota urens	50	63	48	38	64	41	61	35	palma
+        Thevetia ahouai	45	26	45	48	25	50	29	32	
+        Magnolia sambuensis	75	61	75	59	56	87	81	77	
+        Prunus serotina	75	88	59	80	91	63	88	72	
+        Jasminum multiflorum	45	59	60	49	26	62	44	58	
+        Rosa chinensis	50	42	53	55	42	35	65	66	
+        Caryota mitis	50	58	38	46	56	41	37	31	palma
+        Wodyetia bifurcata	75	87	93	55	91	80	82	67	palma
+        Clusia orthoneura	45	30	47	52	44	36	46	55	
+        Eriotheca gracilipes	75	61	89	72	94	78	55	66	
+        Ficus cuatrecasasiana	150	169	169	169	151	140	135	143	
+        Cupressus glabra	75	65	91	72	88	83	83	58	
+        Cordia gerascanthus	110	94	124	98	114	103	128	94	
+        Vaccinium meridionale	50	58	49	67	66	36	58	57	
+        Gynerium sagittatum	250	264	268	233	256	257	257	255	
+        Copaifera officinalis	110	126	110	99	120	94	124	105	
+        Artocarpus heterophyllus	75	75	83	59	95	92	85	63	
+        Dypsis decaryi	50	45	37	50	43	37	42	48	palma
+        Eugenia myrtifolia	50	52	38	34	42	34	51	57	
+        Baileyana Rubra	75	76	62	66	86	59	57	93	
+        Geoffroea spinosa	50	62	42	60	46	66	34	56	
+        Pandanus utilis	75	63	58	82	56	68	71	89	
+        Adenaria floribunda	75	61	57	55	76	63	59	83	
+        Petrea rugosa	50	58	68	53	58	68	53	56	
+        Erythrina variegata	150	169	142	130	134	146	170	139	
+        Pimenta racemosa	75	83	81	71	58	64	55	82	
+        Dipteryx oleifera	110	94	117	125	98	126	115	130	
+        Populus deltoides	225	216	240	242	213	228	232	231	
+        Pourouma bicolor	110	115	96	98	125	125	110	119	
+        Codiaeum variegatum	50	55	57	53	42	52	50	47	
+        Cycas rumphii	45	42	44	36	36	65	34	55	
+        Astronium graveolens	75	63	57	92	59	69	61	91	
+        Escallonia sp	50	34	33	35	61	43	61	53	
+        Senna pisttacifolia	75	62	90	64	75	86	86	63	
+        Dilodendron costaricense	85	71	67	73	92	70	69	90	
+        Sabal mauritiiformis	50	39	32	70	65	67	51	62	palma
+        Verbesina sp.	75	68	88	89	90	65	67	87	
+        Podocarpus oleifolius	50	68	55	54	44	45	59	45	
+        Duranta erecta	45	49	46	34	57	62	64	42	
+        Ochoterenaea colombiana	75	57	81	63	65	89	89	58	
+        Solanum betaceum	75	81	61	93	89	81	55	60	
+        Platymiscium darienense	110	109	107	95	117	118	126	102	
+        Jatropha integerrima	75	61	83	92	59	80	91	91	
+        Gustavia superba	85	79	95	88	74	83	65	87	
+        Tetrorchidium rubrivenium	75	56	57	71	81	84	69	78	
+        Miconia serrulata	50	52	47	45	66	42	68	37	
+        Pentaclethra macroloba	75	69	86	91	57	56	60	82	
+        Panopsis yolombo	50	41	40	50	50	60	60	41	
+        Calophyllum brasiliense	110	104	102	117	114	90	104	102	
+        Pterygota colombiana	75	87	86	91	91	75	55	77	
+        Bulnesia arborea	50	57	46	40	61	36	52	48	
+        Rizophora mangle	150	137	165	146	153	169	131	131	
+        Wittmackanthus stanleyanus	50	58	68	53	61	63	30	63	
+        Latania lontaroides	50	53	47	66	45	44	48	63	palma
+        Morus insignis	75	86	61	94	59	75	82	70	
+        Minquartia guianensis	85	95	72	81	102	90	95	75	
+        Caesalpinia coriaria	75	94	78	69	75	91	79	81	
+        Gardenia jasminoides	50	38	49	49	41	62	68	50	
+        Smallanthus pyramidalis	75	67	72	56	58	69	65	65	
+        Licaria applanata	50	42	32	39	66	62	60	49	
+        Isertia haenkeana	60	79	69	56	43	40	79	45	
+        Magnolia silvioi	75	88	94	93	90	56	66	67	
+        Carludovica palmata	50	47	50	38	32	43	43	55	
+        Mammea americana	75	81	77	90	59	81	56	75	
+        Euphorbia pulcherrima	45	33	57	51	28	31	61	25	
+        Alchornea sp.	50	55	33	32	58	62	64	40	
+        Citharexylum subflavescens	75	64	75	80	63	95	94	86	
+        Siparuna aspera	60	73	43	70	72	70	43	79	
+        Maclura tinctoria	50	48	68	43	68	67	43	33	
+        Dryopteris filix-mas	35	23	43	24	51	36	54	54	
+        Clethra fagifolia	50	36	40	37	40	62	44	33	
+        Mimosa distachya	75	60	62	66	64	87	87	64	
+        Myrcianthes leucoxyla	50	35	44	62	50	32	58	52	
+        Mussaenda erythrophylla	60	53	60	55	61	59	75	71	
+        Jatropha multifida	75	58	84	82	88	79	95	63	
+        Quercus ocoteifolia	85	104	66	74	72	100	86	103	
+        Brunfelsia grandiflora	50	66	39	42	52	31	44	36	
+        Astrocaryum standleyanum	50	69	53	47	43	57	58	60	palma
+        Cordia collococca	75	78	66	78	60	68	91	82	
+        Vitex parviflora	75	92	91	71	74	72	93	92	
+        Acca sellowiana	45	32	25	35	35	43	30	35	
+        Rhododendron simsii	35	17	27	20	28	51	15	27	
+        Drimys granadensis	50	59	34	68	60	30	39	60	
+        Aspidosperma polyneuron	75	81	81	93	59	59	87	75	
+        Acrocarpus fraxinifolius	225	205	216	221	219	231	243	236	
+        Ixora coccinea	45	49	54	31	29	48	38	38	
+        Dovyalis hebecarpa	50	70	69	32	64	68	56	68	
+        Psychotria elata	60	41	48	64	49	52	58	54	
+        Uncaria Tomentosa	75	86	66	83	80	80	68	92	
+        Telanthophora grandifolia	45	64	29	62	38	59	50	58	
+        Cupaniopsis anacardioides	50	30	48	63	65	34	45	63	
+        Saurauia ursina	75	79	55	87	56	68	56	60	
+        Cyatheas sp	35	49	26	19	49	17	44	46	
+        Conostegia Xalapensis	75	80	86	95	63	94	85	90	
+        Macadamia Integrifolia	75	85	68	85	88	77	87	89	
+        Lippia hirsuta	50	68	33	57	47	37	31	42	
+        Trichilia havanensis	75	82	61	67	83	58	68	83	
+        Caesalpinia spinosa	50	43	57	38	35	52	36	52	
+        Nephelium lappaceum	110	112	127	129	109	96	128	94	
+        Carapa guianensis	85	99	103	103	100	70	95	79	
+        Brunfelsia undulata	50	63	59	52	37	65	50	58	
+        Symphoricarpos albus	35	50	23	38	18	54	37	50	
+        Trichospermum galeottii	75	59	60	74	70	68	83	77	
+        Ormosia macrocalix	85	103	73	79	74	85	69	69	
+        Warszewiczia coccinea	75	62	73	89	76	88	59	85	
+        Trachycarpus fortunei	50	42	34	60	47	59	46	43	palma
+        Monstera deliciosa	45	45	55	36	59	37	41	44	
+        Caryodendron orinocense	85	91	100	100	93	98	86	100	
+        Protium apiculatum	50	52	59	34	49	43	42	58	
+        Casearia sylvestris	75	60	86	72	62	65	77	61	
+        Ocotea sp	50	43	59	34	31	66	63	46	
+        Iochroma arborescens	50	54	69	32	68	31	48	40	
+        Ravenea rivularis	50	30	61	55	48	34	51	41	palma
+        Ptychosperma macarthurii	50	67	66	69	63	53	59	35	palma
+        Aníba perutilis	75	56	89	85	70	75	57	61	
+        Agave de tequila	45	52	40	39	46	64	50	30	
+        Megaskepasma erythrochlamys	50	38	57	31	50	61	68	31	
+        Blighia sapida	75	72	93	73	67	68	73	75	
+        Monnina fastigiata	50	63	64	56	52	46	36	41	
+        Dimocarpus longan	85	69	84	73	94	70	77	100	
+        Citharexylum spinosum	75	57	62	67	55	58	92	80	
+        Cyrtostachys renda	50	51	48	56	60	44	46	56	
+        Dypsis madagascariensis	50	65	32	35	32	47	50	55	palma
+        Petrea volubilis	75	69	75	92	58	78	84	87	
+        Phoenix roebelenii	50	65	35	58	53	32	39	38	palma
+        Macrocarpaea callejasii	50	42	59	68	45	59	68	69	
+        areca catechu	40	25	37	31	36	60	26	48	palma
+        pisonia aculeata	75	82	95	55	82	73	55	63	
+        pisonia brunoniana	75	87	63	68	59	89	73	55	
+        polyscias guilfoylei	45	47	29	25	56	55	44	28	
+        camellia japonica	20	29	18	32	8	22	18	30	
+        eucalyptus deglupta	250	255	237	238	257	232	260	245	
+        margaritaria nobilis	22.5	6	4	7	6	39	24	11	
+        ladanbergia sp	35	27	53	53	55	31	17	29	
+        schefflera sp	45	45	57	43	46	44	64	64	
+        varronia cylindrostachya	30	25	33	34	33	26	18	47	
+        verbesina nudipes	30	10	11	32	21	35	46	34	
+        cordia dentata	45	56	28	55	46	57	51	51	
+        ceroxylon quindiuense	15	24	0	14	30	1	30	0	palma
+        centrolobium yavizanum	75	94	88	89	78	60	84	70	
+        elaeagnus angustifolia	75	91	56	65	67	93	86	71	
+        latania loddigesii	22.5	26	31	7	6	8	42	29	palma
+        syzygium cimini	75	72	78	85	64	95	69	61	
+        etlingera elatior	75	68	70	73	88	94	79	80	
+        ormosia macrocalyx	30	27	46	19	48	37	33	12	
+        piper sp	30	46	42	33	25	16	48	12	
+        diospyros digyna	30	22	23	12	48	19	39	49	
+        casearia corymbosa	30	21	46	20	50	40	38	16	
+        mostera deliciosa	75	59	56	70	60	86	88	84	
+        hedyosmum luteynii todzia	15	10	19	5	20	21	20	28	
+        saurauia montana seem	15	31	4	22	27	34	18	10	
+        chloroleucon tortum	45	32	65	37	34	27	57	64	
+        cinnamomum camphora	75	93	93	60	93	81	79	84	
+        acanthus polystachyus	30	48	41	18	39	41	39	32	
+        oreopanax capitatus	30	31	36	25	34	34	11	29	
+        chamaedorea elegans	15	0	16	32	15	19	16	31	palma
+        senna bicapsularis	45	55	35	32	29	31	63	31	
+        ptychosperma elegans	30	42	27	50	10	20	19	14	palma
+        cereus	15	33	22	34	0	0	22	25	
+        amphitecna latifolia	30	47	31	16	23	48	48	38	
+        citrus mitis	30	35	26	27	40	10	22	20	
+        handroanthus ochraceus	45	34	33	37	48	33	32	52	
+        casearia arguta	30	42	21	21	36	44	39	22	
+        wettinia kalbreyeri	15	3	0	5	26	5	21	0	palma
+        xylosma sp	30	30	28	12	34	32	49	16	
+        annona purpurea	40	52	59	50	22	54	46	49	
+        terminalia amazonia	75	80	88	56	77	87	73	70	
+        tabebuia chrysotricha	45	61	61	55	53	53	36	30	
+        trichilia glabra	30	34	50	15	42	13	19	16	
+        zanthoxylum monophyllum	30	40	34	23	11	34	28	40	
+        tripodanthus acutifolius	15	19	5	32	9	6	0	29	
+        prunus persica	40	37	24	59	43	23	48	29	
+        olea europea	30	44	19	12	33	31	39	19	
+        viburnum sp	30	20	21	34	37	33	18	27	
+        tabebuia billbergii	45	58	48	58	34	60	30	35
+        '''
+    }
+  }
+}

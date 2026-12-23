@@ -1,0 +1,68 @@
+// @dim=0.1
+
+class(EpmReports,
+
+  circuit: public_property(text()),
+
+  dataview_refresh: public_formula(
+    refresh_data_view(veg_dataview)
+  ),
+
+  report_id: public_property(text()),
+
+  report_name: public_property(text()),
+
+  report_type: public_property(text()),
+
+  total_alto: public_formula(
+    sum(veg_entities[].actual_survey_alto)
+  ),
+
+  total_critico: public_formula(
+    sum(veg_entities[].actual_survey_critico)
+  ),
+
+  total_critico_12m: public_formula(
+    sum(veg_entities[].proj_12m_survey_critico)
+  ),
+
+  total_critico_3y: public_formula(
+    sum(veg_entities[].proj_3y_survey_critico)
+  ),
+
+  total_critico_5y: public_formula(
+    sum(veg_entities[].proj_5y_survey_critico)
+  ),
+
+  total_medio: public_formula(
+    sum(veg_entities[].actual_survey_medio)
+  ),
+
+  total_spans: public_formula(
+    len(veg_entities)
+  ),
+
+  veg_dataview: formula(
+    make_data_view(
+          "VegRecord",
+          source: make_vector_layer_source(
+            dataset_id: report_id & "",
+            layer_name: report_name & ""
+          ),
+          field_mapping: make_field_mapping(
+                        global_id:                "global_id",
+                        actual_survey_critico:    "epm_veg~u_report_row.h0_critico",
+                        actual_survey_alto:       "epm_veg~u_report_row.h0_alto",
+                        actual_survey_medio:      "epm_veg~u_report_row.h0_medio",
+                        proj_12m_survey_critico:  "epm_veg~u_report_row.h12_critico",
+                        proj_3y_survey_critico:   "epm_veg~u_report_row.h36_critico",
+                        proj_5y_survey_critico:   "epm_veg~u_report_row.h60_critico",
+                        protection_zone:          "span.epm_veg~u_protection_zone",
+                      )
+        )
+  ),
+
+  veg_entities: public_formula(
+    fetch_all_entities(veg_dataview, error_threshold_count: 10000)
+  ),
+)

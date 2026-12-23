@@ -1,0 +1,16 @@
+// @dim=0.1
+
+class_extension(~CustomPanel,
+
+  u_circuit_selection: public_formula(
+    ui_panel("Circuito",
+       ui_layout_vertical(
+         broadcast(row: model().circuit_info,
+           ui_button(row.circuit_name & "",
+             call(model().u_circuit_navigate, row: row)))))
+  ),
+
+  u_tree_info_panel: public_formula(
+    model().u_tree_info_panel_ui
+  ),
+)

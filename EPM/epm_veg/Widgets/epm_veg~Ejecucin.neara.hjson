@@ -1,0 +1,12 @@
+{
+  id: "110814de332a362bdb8194c"
+  name: "epm_veg~Ejecución"
+  mode: {
+    type: "editor_panel"
+    editor_panel: {
+      is_favourite: false
+    }
+  }
+  formula: "model().epm_veg~u_exec_panel_ui"
+  properties: {}
+}

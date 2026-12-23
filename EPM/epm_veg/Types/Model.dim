@@ -1,0 +1,436 @@
+// @dim=0.1
+
+class_extension(~Model,
+
+  /// Creates a PointCloudVisibilityConfig row for every EPM point class that
+  /// has none yet (colours from table `reglas_invasion`). Idempotent:
+  /// existing rows are left untouched.
+  u_action_create_point_colors: formula(
+    let(missing: u_missing_point_classes,
+    do(broadcast(c: missing,
+      insert_into_collection("PointCloudVisibilityConfig",
+        label: c,
+        color: parse_color(call(u_point_class_color, clase: c))))))
+  ),
+
+  u_automod_mutations: formula(
+    flatten(
+      list(
+      StrainSections[].u_stringing_temp_mutation
+      ),
+    )
+  ),
+
+  /// Bays with a survey environment: the bays whose spans the vegetation
+  /// reports evaluate (`u_veg_spans`).
+  u_bays: public_formula(
+    filter(SpanStacks, broadcast(st: SpanStacks, len(st.u_survey_envs) > 0))
+  ),
+
+  u_circuit_navigate: formula(
+    lambda(row: type_only(index(model().circuit_info, 0)),
+        let(r: not_null(row),
+          make_api_action("editor.perspective_view.look_at",
+            vec3(r.east_m * unit("m") + origin().x,
+                 r.north_m * unit("m") + origin().y,
+                 r.elev_m * unit("m") + origin().z),
+            vec3(0, 0, first_non_null(r.zoom, 50000)))))
+  ),
+
+  /// Row source of "epm_veg~Colores 3D": one row per phase span
+  /// (`u_veg_spans`) with its crowns.
+  u_color_rows: public_formula(
+    u_veg_spans[].u_color_row
+  ),
+
+  /// "Info Árbol" input: growth rate to apply (m/year); 0 = none.
+  u_edit_growth: public_property(real("m")),
+
+  /// "Info Árbol" input: species to apply; empty = none.
+  u_edit_species: public_property(text()),
+
+  /// Whether `especie` is a palm or guadua (`tasas_crecimiento.tipo`): such a
+  /// tree's rate is never spread to its neighbours (`Span.u_tasa_vecindario`).
+  u_es_palma_guadua: formula(
+    lambda(especie: type_only(""),
+    let(e: lower(trim_whitespace(especie)),
+        row: call(u_tasa_fila, especie: especie),
+        tipo: lower(first_non_null(row.tipo, "")),
+      or(tipo = "palma", tipo = "guadua", contains("guadua", e))))
+  ),
+
+  /// Baseline scenario: label of the survey environment (normal
+  /// conditions), found as the design environment labelled "survey" or "Sin
+  /// Viento" (any case), so renaming it in the Environments tab keeps
+  /// working. Default of the "Nivel de Riesgo" and "Ejecución" panels, the
+  /// reference of the wind-swing drawing and of `dist_libre` in "Caída de
+  /// Árboles", and what `SpanStack.u_survey_envs` looks for.
+  u_escenario_base: public_formula(
+    first_non_null(
+      find(u_escenarios,
+        broadcast(l: u_escenarios, list_contains(list("survey", "sin viento"), lower(l)))),
+      "survey")
+  ),
+
+  /// Scenarios the vegetation reports evaluate: every environment of the
+  /// design (Environments tab), in its order, named by its label. Add an
+  /// environment to the design to add a scenario; nothing else names them.
+  u_escenarios: public_formula(
+    Environments[].label
+  ),
+
+  /// Execution export: the checklist logic, see `EjecucionFiltro`.
+  u_exec: public_formula(
+    make_immutable_record("epm_veg~EjecucionFiltro")
+  ),
+
+  /// Checklist "Condición": fall-in reach within 12 months (includes today).
+  u_exec_caida_12m: public_property(nullable(boolean())),
+
+  /// Checklist "Condición": fall-in reach today.
+  u_exec_caida_hoy: public_property(nullable(boolean())),
+
+  /// Checklist "Circuito": selected circuits joined with ";". Unset or
+  /// empty = every circuit.
+  u_exec_circuits_selected: public_property(nullable(text())),
+
+  /// Checklist "Escenario": ticked scenario labels joined with ";". Unset or
+  /// empty = the baseline (`u_escenario_base`).
+  u_exec_escenarios_selected: public_property(nullable(text())),
+
+  /// Checklist "Horizonte": ticked growth horizons in months ("0", "3",
+  /// "6", "12") joined with ";". Unset or empty = Actual only.
+  u_exec_horizontes_selected: public_property(nullable(text())),
+
+  /// Checklist "Condición": ring Alto.
+  u_exec_lv_alto: public_property(nullable(boolean())),
+
+  /// Checklist "Condición": ring Bajo.
+  u_exec_lv_bajo: public_property(nullable(boolean())),
+
+  /// Checklist "Condición": ring Crítico.
+  u_exec_lv_critico: public_property(nullable(boolean())),
+
+  /// Checklist "Condición": ring Medio.
+  u_exec_lv_medio: public_property(nullable(boolean())),
+
+  /// "Ejecución" side panel.
+  u_exec_panel_ui: public_formula(
+    u_exec.panel
+  ),
+
+  /// Row source of "epm_veg~Ejecución Árboles": one row per tree that passes
+  /// the checklist.
+  u_exec_rows: public_formula(
+    u_exec.rows
+  ),
+
+  /// Checklist "Zona": rural spans.
+  u_exec_zone_rural: public_property(nullable(boolean())),
+
+  /// Checklist "Zona": urban spans.
+  u_exec_zone_urbano: public_property(nullable(boolean())),
+
+  /// Fall-in drawing, red: the arc the tree top sweeps as the tree falls
+  /// from upright towards the cable point `punto` it hits (radius `altura`,
+  /// centred on the trunk `base`), and the fallen tree as a line from `base`
+  /// through `punto` to its top, so the overshoot past the cable is visible.
+  /// Drawn by "Caída de Árboles" (`CaidaArbol.viz_caida`).
+  u_fall_in_viz: formula(
+    lambda(base: type_only(origin()), punto: type_only(origin()), altura: type_only(1m),
+    let(dir: normalize(punto - base),
+      viz("style", "solid width:0.25 red",
+        list(
+          viz("arc", base, vec3(0m, 0m, altura), altura * dir),
+          viz("line", base, base + altura * dir)))))
+  ),
+
+  /// Margin added to tree height in the fall-in test (FuVex uses 1 m).
+  u_fall_margin: public_formula(
+    1m
+  ),
+
+  /// Row source of "epm_veg~Caída de Árboles": every tree that passes the
+  /// fall hypotenuse test, once per phase span (`u_veg_spans`) it can hit.
+  u_fall_report_rows: public_formula(
+    flatten(broadcast(s: u_veg_spans, s.u_fall_rows))
+  ),
+
+  /// FIR (fall-in risk) radius around the conductors (m). EPM: 30 m buffer
+  /// = ±15 m. Trees inside it are followed by the report.
+  u_fir_half_width: public_formula(
+    not_null(index(dt_parametros_veg[].fir_semiancho_m, 0))
+  ),
+
+  /// Fixed vegetation growth towards the line, per year. EPM: 77.9 cm/año.
+  u_growth_per_year: public_formula(
+    not_null(index(dt_parametros_veg[].crecimiento_cm_ano, 0)) * 0.01m
+  ),
+
+  /// Outer radius of each level for `zona`, worst first (Crítico, Alto,
+  /// Medio, Bajo). Table `reglas_invasion` is the only source: a missing
+  /// rule or empty r_max_m fails the not_null, so a bad table errors instead
+  /// of silently using other numbers.
+  u_level_breaks: formula(
+    lambda(zona: type_only(""),
+    let(zr: filter(dt_reglas_invasion, dt_reglas_invasion[].zona = zona),
+      broadcast(k: list(0, 1, 2, 3),
+        not_null(not_null(find(zr, zr[].nivel = not_null(index(u_levels, k)))).r_max_m))))
+  ),
+
+  /// "Nivel de Riesgo" side panel: which environment and horizon the 3D
+  /// colours (report columns "3D Crítico" … "3D Bajo") show.
+  u_level_panel_ui: public_formula(
+    let(esc: u_viz_escenario_effective,
+      esc_opts: u_escenarios,
+      mes: u_viz_months_effective,
+      mes_opts: list(0, 3, 6, 12),
+      mes_lbls: list("Actual", "3M", "6M", "12M"),
+      rep: find(TableReports, TableReports[].title = "epm_veg~Colores 3D"),
+      rep_caida: find(TableReports, TableReports[].title = "epm_veg~Caída de Árboles"),
+      missing: u_missing_point_classes,
+    ui_panel(
+      "Nivel de Riesgo",
+      ui_layout_vertical(
+        ui_properties_panel(
+          key_column_size: "small",
+          ui_properties_row("Escenario",
+            ui_input_segmented_control(
+              make_accessor(esc,
+                make_field_mutation(model(), u_viz_escenario: new_value)),
+              esc_opts, labels: esc_opts)),
+          ui_properties_row("Horizonte",
+            ui_input_segmented_control(
+              make_accessor(mes,
+                make_field_mutation(model(), u_viz_months: new_value)),
+              mes_opts, labels: mes_lbls))),
+        if(rep,
+          ui_properties_panel(
+            key_column_size: "small",
+            ui_properties_row("Colores 3D",
+              ui_input_switch(not_null(rep).visualization, "is_visualized")),
+            ui_properties_row("Copas crecidas",
+              ui_input_switch(
+                make_accessor(u_show_copas_effective,
+                  make_field_mutation(model(), u_show_copas: new_value)))),
+            ui_properties_row("Caída de árboles",
+              if(rep_caida,
+                ui_input_switch(not_null(rep_caida).visualization, "is_visualized"),
+                ui_mixed("⚠️ Falta el reporte epm_veg~Caída de Árboles.")))),
+          ui_mixed("⚠️ Falta el reporte epm_veg~Colores 3D.")),
+        
+          )))
+  ),
+
+  /// Level names, worst first. Index k is used by every ring list.
+  u_levels: public_formula(
+    list("Crítico", "Alto", "Medio", "Bajo")
+  ),
+
+  /// EPM point classes without a PointCloudVisibilityConfig row (they would
+  /// render black).
+  u_missing_point_classes: public_formula(
+    let(have: PointCloudVisibilityConfig[].label,
+    filter(u_point_classes, broadcast(c: u_point_classes, index_of(have, c) = null)))
+  ),
+
+  /// Hex colour of a point class, from table `reglas_invasion` only.
+  u_point_class_color: formula(
+    lambda(clase: type_only(""),
+    not_null(find(dt_reglas_invasion, dt_reglas_invasion[].clase_puntos = clase)).color)
+  ),
+
+  /// Point class of each level, worst first (index k as in `u_levels`).
+  u_point_classes: public_formula(
+    list("epm-critico", "epm-alto", "epm-medio", "epm-bajo")
+  ),
+
+  /// How far a field-inventory point (red point, `dt_r04_41_trees`) may lie
+  /// from a segmented crown to be associated with it. Each point goes to its
+  /// nearest crown only (`dt_r04_41_trees.u_arbol_segmentado`).
+  u_radio_inventario: public_formula(
+    5m
+  ),
+
+  /// Extra search distance around the survey conductors (m), see
+  /// `ParametroVeg.margen_busqueda_m`.
+  u_search_margin: public_formula(
+    not_null(index(dt_parametros_veg[].margen_busqueda_m, 0))
+  ),
+
+  /// The sector's circuit: the CIRCUITO most of the model's spans carry.
+  /// Used for sections whose own spans have no GIS circuit.
+  u_sector_circuit: public_formula(
+    let(
+      circuits: filter(
+        filter_nulls(Spans[].u_gis_circuit),
+        filter_nulls(Spans[].u_gis_circuit) <> ""
+      ),
+      names: unique(circuits),
+      counts: broadcast(c: names, len(filter(circuits, circuits = c))),
+      if(
+        len(names) > 0,
+        index(filter(names, counts = max(counts)), 0),
+        null
+      )
+    )
+  ),
+
+  /// The tree the user clicked on (first selected row of dt_trees).
+  u_selected_tree: public_formula(
+    index(
+      filter(
+        model().dt_trees,
+        model().dt_trees[].selected),
+      0)
+  ),
+
+  /// Whether the dashed grown-canopy circles ("Copas crecidas") are drawn.
+  u_show_copas: public_property(nullable(boolean())),
+
+  /// Unset = on, so the outlines show as soon as a horizon is picked.
+  u_show_copas_effective: public_formula(
+    if(u_show_copas = null, true, not_null(u_show_copas))
+  ),
+
+  /// Scientific names of `tasas_crecimiento`, lower case and trimmed,
+  /// aligned with its rows. Built once, so a species lookup
+  /// (`u_tasa_fila`) is one `index_of` instead of normalising every name.
+  u_tasa_claves: formula(
+    broadcast(t: dt_tasas_crecimiento, lower(trim_whitespace(t.nombre_cientifico)))
+  ),
+
+  /// Growth rate of species `especie` in GIS region `region`, from table
+  /// `tasas_crecimiento` (EPM, cm/año per region; name matched ignoring case
+  /// and spaces). Negative rates count as 0. Null = species not in the
+  /// table or region not recognised.
+  u_tasa_especie: formula(
+    lambda(especie: type_only(""), region: type_only(""),
+    let(r: upper(region),
+        row: call(u_tasa_fila, especie: especie),
+        cm: if(row = null, null,
+          contains("METRO", r), not_null(row).metro,
+          contains("ORIENTE", r), not_null(row).oriente,
+          contains("SUROESTE", r), not_null(row).suroeste,
+          contains("URAB", r), not_null(row).uraba,
+          contains("BAJO CAUCA", r), not_null(row).bajo_cauca,
+          contains("NORDESTE", r), not_null(row).nordeste,
+          contains("OCCIDENTE", r), not_null(row).occidente,
+          contains("NORTE", r), not_null(row).norte_regional,
+          null),
+      if(cm = null, null, max(not_null(cm), 0) * 0.01m)))
+  ),
+
+  /// The `tasas_crecimiento` row of species `especie` (case and outer spaces
+  /// ignored). Null = not in the table.
+  u_tasa_fila: formula(
+    lambda(especie: type_only(""),
+    let(k: index_of(u_tasa_claves, lower(trim_whitespace(especie))),
+      if(k = null, null, index(dt_tasas_crecimiento, not_null(k)))))
+  ),
+
+  /// "Info Árbol" side panel: the selected tree's characteristics, species
+  /// and growth rate with its origin, and inputs to correct the species or
+  /// type a growth rate (stored in `tree_overrides`). An empty species or a
+  /// 0 rate means "not set"; "Quitar corrección" clears both.
+  u_tree_info_panel_ui: public_formula(
+    if(u_selected_tree,
+      let(t: not_null(u_selected_tree),
+          ov: t.u_override,
+        ui_panel("Info Árbol",
+          ui_layout_vertical(
+            ui_properties_table(
+              make_props(
+                "Especie", if(t.u_effective_species = "",
+                  "Sin especie (sin punto de inventario)", t.u_effective_species),
+                "Especie inventario", t.u_especie_campo,
+                "Altura máx.", text_unit(t.max_veg_height * unit("m"), "m", 2),
+                "Altura tronco", text_unit(t.trunk_top_height * unit("m"), "m", 2),
+                "Radio copa", text_unit(t.circle_radius * unit("m"), "m", 2),
+                "Crec. efectivo", text_unit(t.u_effective_growth, "m", 2) & "/año",
+                "Origen crec.", t.u_origen_crecimiento),
+              filter_empty: true),
+            ui_properties_panel(
+              key_column_size: "small",
+              ui_properties_row("Especie",
+                ui_layout_vertical(ui_input_text(model(), "u_edit_species"))),
+              ui_properties_row("Crec. (m/año)",
+                ui_layout_vertical(
+                  ui_input_real(model(), "u_edit_growth", "m", digits: 2, step: 0.01m)))),
+            ui_button("Aplicar",
+              if(ov <> null,
+                do(
+                  make_field_mutation(not_null(ov), species: u_edit_species),
+                  make_field_mutation(not_null(ov), growth_m_year: u_edit_growth)),
+                insert_into_collection("tree_overrides",
+                  tree_id: t.u_tree_id & "",
+                  species: u_edit_species,
+                  growth_m_year: u_edit_growth))),
+            ui_button("Quitar corrección",
+              if(ov <> null,
+                do(
+                  make_field_mutation(not_null(ov), species: ""),
+                  make_field_mutation(not_null(ov), growth_m_year: 0m))),
+              mode: "secondary",
+              enabled: ov <> null)))),
+      ui_panel("Info Árbol",
+        ui_mixed("Seleccione un árbol para ver sus características.")))
+  ),
+
+  /// Rows of "epm_veg~Reporte Vegetación": every span environment of the
+  /// phase spans (`u_veg_spans`), i.e. one row per span × scenario.
+  u_veg_envs: public_formula(
+    u_veg_spans[].Environments
+  ),
+
+  /// Spans "epm_veg~Reporte Vegetación" lists: every span of the evaluated
+  /// bays (`u_bays`) except ground wires (`Span.u_is_ground_wire`). A
+  /// span without a survey environment still gets a row, with blank
+  /// measurements, so it is not silently missing.
+  u_veg_spans: public_formula(
+    let(sps: u_bays[].Spans,
+      filter(sps, broadcast(s: sps, not(s.u_is_ground_wire))))
+  ),
+
+  /// Scenario the 3D colours show (environment label).
+  u_viz_escenario: public_property(nullable(text())),
+
+  /// Unset, or a label no longer in the design = the baseline.
+  u_viz_escenario_effective: public_formula(
+    let(v: first_non_null(u_viz_escenario, ""),
+      if(list_contains(u_escenarios, v), v, u_escenario_base))
+  ),
+
+  /// "Sin Viento · Actual", "Viento 1 · 12M"…: what the 3D colours show.
+  u_viz_label: public_formula(
+    let(mes: u_viz_months_effective,
+    u_viz_escenario_effective & " · " & if(mes = 0, "Actual", mes & "M"))
+  ),
+
+  /// Horizon (months) the 3D colours show.
+  u_viz_months: public_property(nullable(integer())),
+
+  /// Unset = Actual (0 months).
+  u_viz_months_effective: public_formula(
+    if(u_viz_months = null, 0, if(not_null(u_viz_months) < 0, 0, not_null(u_viz_months)))
+  ),
+
+  /// Vegetation Report QA: project settings that differ from the spec
+  /// (Fibery "Deliverable C1IN3 - VEG"), joined with ", "; empty = as
+  /// specified. Rings: Urban 0.6 / 1.2 / 2 / 7 m, Rural 1 / 1.5 / 2.5 / 7 m
+  /// (Critical, High, Medium, Low); FIR ±15 m; default growth 77.9 cm/year;
+  /// scenarios: the survey one and 2 wind ones.
+  u_vqa_setup_check: public_formula(
+    let(same: lambda(a: type_only(list(1m)), b: type_only(list(1m)),
+          and(len(a) = len(b), all(broadcast(i: range(len(b)),
+            abs(not_null(index(a, i)) - not_null(index(b, i))) < 0.001m)))),
+      urban: call(u_level_breaks, zona: "URBANO"),
+      rural: call(u_level_breaks, zona: "RURAL"),
+      text_join(", ", true,
+        if(not(call(same, a: urban, b: list(0.6m, 1.2m, 2m, 7m))), "urban rings differ from spec"),
+        if(not(call(same, a: rural, b: list(1m, 1.5m, 2.5m, 7m))), "rural rings differ from spec"),
+        if(abs(u_fir_half_width - 15m) >= 0.001m, "FIR half width is not 15 m"),
+        if(abs(not_null(index(dt_parametros_veg[].crecimiento_cm_ano, 0)) - 77.9) >= 0.001, "default growth is not 77.9 cm/year"),
+        if(len(u_escenarios) < 3, "fewer than 3 scenarios (survey + 2 wind)")))
+  ),
+)

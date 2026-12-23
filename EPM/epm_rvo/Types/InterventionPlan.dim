@@ -1,0 +1,40 @@
+// @dim=0.1
+
+class(InterventionPlan,
+
+  is_active: property(boolean()),
+
+  plan_name: property(text()),
+
+  scenario_id: property(text()),
+
+  u_assigned_poles_count: formula(
+    len(filter(model().Poles, model().Poles[].u_assigned_plan = plan_name))
+  ),
+
+  u_assigned_spans_count: formula(
+    len(filter(model().Spans, model().Spans[].u_assigned_plan = plan_name))
+  ),
+
+  u_plan_bcr: formula(
+    if(u_total_cost = 0, 0, u_total_risk_reduction / u_total_cost)
+  ),
+
+  u_plan_scenario: formula(
+    find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = scenario_id)
+  ),
+
+  u_total_cost: formula(
+    sum(filter(model().Poles[].u_intervention_cost, 
+        model().Poles[].u_assigned_plan = plan_name)) 
+    + sum(filter(model().Spans[].u_intervention_cost, 
+              model().Spans[].u_assigned_plan = plan_name))
+  ),
+
+  u_total_risk_reduction: formula(
+    sum(filter(model().Poles[].u_risk_reduction_benefit, 
+          model().Poles[].u_assigned_plan = plan_name)) 
+    + sum(filter(model().Spans[].u_risk_reduction_benefit, 
+          model().Spans[].u_assigned_plan = plan_name))
+  ),
+)

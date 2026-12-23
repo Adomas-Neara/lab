@@ -1,0 +1,12 @@
+// @dim=0.1
+
+class(RegulatoryTariffs,
+
+  parameter: public_property(text()),
+
+  source: public_property(text()),
+
+  unit: public_property(text()),
+
+  value: public_property(real("")),
+)

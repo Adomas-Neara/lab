@@ -1,0 +1,112 @@
+// @dim=0.1
+
+/// One row of the "epm_veg~Colores 3D" report: the tree crowns of one span,
+/// split by ring and tagged epm-critico / epm-alto / epm-medio / epm-bajo
+/// (red / orange / yellow / green). Kept apart from Reporte Vegetación so
+/// the numbers never load point clouds; the "Nivel de Riesgo" panel switches
+/// this report's 3D view on and off and picks environment and horizon.
+class(ColorVano,
+  metadata(
+    global_id: my_global_id,
+    spatial_anchor: my_anchor,
+  ),
+
+  /// Dashed white outline of each crown grown to the selected horizon (empty
+  /// at Actual).
+  copas: formula(
+    if(vano, not_null(vano).u_canopy_viz)
+  ),
+
+  level: formula(
+    if(n_critico > 0, "Crítico",
+       n_alto > 0, "Alto",
+       n_medio > 0, "Medio",
+       n_bajo > 0, "Bajo",
+       n_caida > 0, "Caída")
+  ),
+
+  /// Span-midpoint anchor (a linestring anchor throws at render time).
+  my_anchor: public_formula(
+    if(my_geometry,
+    make_spatial_anchor(not_null(my_geometry)))
+  ),
+
+  /// Span midpoint.
+  my_geometry: formula(
+    type_only(nullable(geo_point(vec2(origin()))))
+  ),
+
+  /// span._global_id + report suffix.
+  my_global_id: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Trees in the Alto ring.
+  n_alto: formula(
+    type_only(0)
+  ),
+
+  /// Trees in the Bajo ring.
+  n_bajo: formula(
+    type_only(0)
+  ),
+
+  /// Trees that could fall onto the line, in any ring or outside them
+  /// (`SpanEnvironment.u_fall_count`).
+  n_caida: formula(
+    type_only(0)
+  ),
+
+  /// Trees in the Crítico ring (counted from distances).
+  n_critico: formula(
+    type_only(0)
+  ),
+
+  /// Trees in the Medio ring.
+  n_medio: formula(
+    type_only(0)
+  ),
+
+  /// Dashed blue cables of the selected scenario over the baseline (survey)
+  /// cables (empty on the baseline).
+  oscilacion: formula(
+    if(vano, not_null(vano).u_wind_swing_viz)
+  ),
+
+  /// Crowns in the Alto ring.
+  p_alto: formula(
+    nullable(type_only("~PointSelection"))
+  ),
+
+  /// Crowns in the Bajo ring.
+  p_bajo: formula(
+    nullable(type_only("~PointSelection"))
+  ),
+
+  /// Crowns in the Crítico ring. Null = no tree there.
+  p_critico: formula(
+    nullable(type_only("~PointSelection"))
+  ),
+
+  /// Crowns in the Medio ring.
+  p_medio: formula(
+    nullable(type_only("~PointSelection"))
+  ),
+
+  /// Span ID: GIS G3E_FID, else Neara label (`Span.u_span_id`).
+  span_id: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// The span this row belongs to. The 3D overlays below are computed from it
+  /// here rather than passed in: a viz handed to make_immutable_record fails
+  /// with "is type Viz? not Any" in this design.
+  vano: formula(
+    nullable(type_only("~Span"))
+  ),
+
+  /// Environment · horizon the colours show (from "Nivel de Riesgo").
+  vista: formula(
+    type_only(nullable("placeholder"))
+  ),
+)

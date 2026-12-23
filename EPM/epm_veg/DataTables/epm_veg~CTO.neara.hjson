@@ -1,0 +1,1543 @@
+{
+  name: "epm_veg~CTO"
+  fields: [
+    {
+      field_name: "Geometry"
+      field_alias: "geometry"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "AGRUPAMIENTO"
+      field_alias: "agrupamiento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "AISLAMIENTO"
+      field_alias: "aislamiento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "AISLAMIENTO_NEUTRO"
+      field_alias: "aislamiento_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "AdditionalAttributeData"
+      field_alias: "additionalattributedata"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "BARRIO"
+      field_alias: "barrio"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "BARRIO_ID"
+      field_alias: "barrio_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "BoundaryIsVisible"
+      field_alias: "boundaryisvisible"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CALIBRE"
+      field_alias: "calibre"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CALIBRE_NEUTRO"
+      field_alias: "calibre_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CAPACIDAD_NOMINAL"
+      field_alias: "capacidad_nominal"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CENTRO_POBLADO_ID"
+      field_alias: "centro_poblado_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CIRCUITO"
+      field_alias: "circuito"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CIRCUITO_CONN"
+      field_alias: "circuito_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CIRCUITO_SALIDA"
+      field_alias: "circuito_salida"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CLASIFICACION_MERCADO"
+      field_alias: "clasificacion_mercado"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODE_CONDUCTOR"
+      field_alias: "code_conductor"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODE_GUARDA"
+      field_alias: "code_guarda"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODE_NEUTRAL"
+      field_alias: "code_neutral"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO"
+      field_alias: "codigo"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_ACOPIO"
+      field_alias: "codigo_acopio"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_CONN"
+      field_alias: "codigo_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_ENTRADA"
+      field_alias: "codigo_entrada"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_FABRICANTE"
+      field_alias: "codigo_fabricante"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_LINEA_CONN"
+      field_alias: "codigo_linea_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_MARCACION"
+      field_alias: "codigo_marcacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_MATERIAL"
+      field_alias: "codigo_material"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_MATERIAL_NEUTRO"
+      field_alias: "codigo_material_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CODIGO_SALIDA"
+      field_alias: "codigo_salida"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "COMUNA"
+      field_alias: "comuna"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "COMUNA_ID"
+      field_alias: "comuna_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CONFIGURACION_NEUTRO"
+      field_alias: "configuracion_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CONTRATO_INSTALACION"
+      field_alias: "contrato_instalacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CONTRATO_SUMINISTRO"
+      field_alias: "contrato_suministro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "COOR_GPS_LAT"
+      field_alias: "coor_gps_lat"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "COOR_GPS_LON"
+      field_alias: "coor_gps_lon"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "COOR_X"
+      field_alias: "coor_x"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "COOR_Y"
+      field_alias: "coor_y"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "COOR_Z"
+      field_alias: "coor_z"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CORREGIMIENTO"
+      field_alias: "corregimiento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "CORREGIMIENTO_ID"
+      field_alias: "corregimiento_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "Clientes_2026_06"
+      field_alias: "clientes_2026_06"
+      data_type: {
+        type: "integer"
+        integer: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ColorRGB"
+      field_alias: "colorrgb"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ColorTranslucency"
+      field_alias: "colortranslucency"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "DEPARTAMENTO"
+      field_alias: "departamento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "DIRECCION"
+      field_alias: "direccion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "Description"
+      field_alias: "description"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "EMPRESA_ORIGEN"
+      field_alias: "empresa_origen"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ESTACION_TAREA"
+      field_alias: "estacion_tarea"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ESTADO"
+      field_alias: "estado"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ESTADO_SALUD"
+      field_alias: "estado_salud"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "EST_ESTABLE"
+      field_alias: "est_estable"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "EST_OPERATIVO"
+      field_alias: "est_operativo"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FABRICANTE"
+      field_alias: "fabricante"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FASES"
+      field_alias: "fases"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FASES_CONN"
+      field_alias: "fases_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_ACTUALIZACION_EAM"
+      field_alias: "fecha_actualizacion_eam"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_COLOCACION"
+      field_alias: "fecha_colocacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_ESTIMADA_INS"
+      field_alias: "fecha_estimada_ins"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_FABRICACION"
+      field_alias: "fecha_fabricacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_FUERA_OPERACION"
+      field_alias: "fecha_fuera_operacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_INSTALACION"
+      field_alias: "fecha_instalacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_MODIFICACION"
+      field_alias: "fecha_modificacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_OPERACION"
+      field_alias: "fecha_operacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FECHA_REMPLAZO"
+      field_alias: "fecha_remplazo"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FID_ANTERIOR"
+      field_alias: "fid_anterior"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FID_PADRE_CONN"
+      field_alias: "fid_padre_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FID_RAMAL"
+      field_alias: "fid_ramal"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FINALIDAD_PROYECTO"
+      field_alias: "finalidad_proyecto"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FINANCIO_MME"
+      field_alias: "financio_mme"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FillColorRGB"
+      field_alias: "fillcolorrgb"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FillColorTranslucency"
+      field_alias: "fillcolortranslucency"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FillIsVisible"
+      field_alias: "fillisvisible"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "FontSize"
+      field_alias: "fontsize"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "G3E_CID"
+      field_alias: "g3e_cid"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "G3E_CNO"
+      field_alias: "g3e_cno"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "G3E_FID"
+      field_alias: "g3e_fid"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "G3E_FNO"
+      field_alias: "g3e_fno"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "G3E_ID"
+      field_alias: "g3e_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "G3E_STYLEID"
+      field_alias: "g3e_styleid"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "GKMLPrimaryKey"
+      field_alias: "gkmlprimarykey"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "GLOBAL_ID"
+      field_alias: "global_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "GRUPO"
+      field_alias: "grupo"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "GRUPO_CALIDAD"
+      field_alias: "grupo_calidad"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "GUARDA"
+      field_alias: "guarda"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ID_MERCADO"
+      field_alias: "id_mercado"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "IPID"
+      field_alias: "ipid"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "IUA"
+      field_alias: "iua"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "Icon"
+      field_alias: "icon"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "IconSize"
+      field_alias: "iconsize"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "JOB_COLOCACION"
+      field_alias: "job_colocacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "JOB_MODIFICACION"
+      field_alias: "job_modificacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "LOCALIZACION"
+      field_alias: "localizacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "LOCALIZACION_CONN"
+      field_alias: "localizacion_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "LONGITUD_CONN"
+      field_alias: "longitud_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "LabelColorRGB"
+      field_alias: "labelcolorrgb"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "LabelColorTranslucency"
+      field_alias: "labelcolortranslucency"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "MATERIAL"
+      field_alias: "material"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "MATERIAL_AISLAMIENTO"
+      field_alias: "material_aislamiento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "MATERIAL_NEUTRO"
+      field_alias: "material_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "MERCADO"
+      field_alias: "mercado"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "MUNICIPIO"
+      field_alias: "municipio"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NIVEL_AISLAMIENTO"
+      field_alias: "nivel_aislamiento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NODO1_ID"
+      field_alias: "nodo1_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NODO2_ID"
+      field_alias: "nodo2_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NODO_TRANSFORM_CONN"
+      field_alias: "nodo_transform_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NODO_UBICACION_V"
+      field_alias: "nodo_ubicacion_v"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NOMBRE_MTTO"
+      field_alias: "nombre_mtto"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NOMBRE_OPERACION"
+      field_alias: "nombre_operacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NRIESGO"
+      field_alias: "nriesgo"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NRO_CONDUCT_FASE"
+      field_alias: "nro_conduct_fase"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NRO_CONDUCT_NEUTRO"
+      field_alias: "nro_conduct_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "NUMERO_FASES"
+      field_alias: "numero_fases"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "Name"
+      field_alias: "name"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "OBSERVACIONES"
+      field_alias: "observaciones"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ORDEN"
+      field_alias: "orden"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "OT_MAXIMO"
+      field_alias: "ot_maximo"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PLIV"
+      field_alias: "pliv"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PORCENTAJE_PROP"
+      field_alias: "porcentaje_prop"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PORCENTAJE_PROP_2"
+      field_alias: "porcentaje_prop_2"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PORCENTAJE_PROP_3"
+      field_alias: "porcentaje_prop_3"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PORCENTAJE_PROP_4"
+      field_alias: "porcentaje_prop_4"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PROFUNDIDAD"
+      field_alias: "profundidad"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PROPIETARIO"
+      field_alias: "propietario"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PROPIETARIO_2"
+      field_alias: "propietario_2"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PROPIETARIO_3"
+      field_alias: "propietario_3"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PROPIETARIO_4"
+      field_alias: "propietario_4"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PROYECTO"
+      field_alias: "proyecto"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "PROYECTO_CRI"
+      field_alias: "proyecto_cri"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "REGION"
+      field_alias: "region"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "REQUERIMIENTO"
+      field_alias: "requerimiento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "SALINIDAD"
+      field_alias: "salinidad"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "SECCION_CORTE"
+      field_alias: "seccion_corte"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "SOBREPUESTO"
+      field_alias: "sobrepuesto"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "SUBESTACION"
+      field_alias: "subestacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "SUBESTACION_CONN"
+      field_alias: "subestacion_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "SUBREGION"
+      field_alias: "subregion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TENSION"
+      field_alias: "tension"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TENSION_CONN"
+      field_alias: "tension_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TENSION_SECUNDARIA_CONN"
+      field_alias: "tension_secundaria_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_AISLAMIENTO"
+      field_alias: "tipo_aislamiento"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_AISLAMIENTO_NEUTRO"
+      field_alias: "tipo_aislamiento_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_CABLE_NEUTRO"
+      field_alias: "tipo_cable_neutro"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_CONDUCTOR"
+      field_alias: "tipo_conductor"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_LINEA_CONN"
+      field_alias: "tipo_linea_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_PROYECTO"
+      field_alias: "tipo_proyecto"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_RED"
+      field_alias: "tipo_red"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_RED_CONN"
+      field_alias: "tipo_red_conn"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_REFERENCIACION"
+      field_alias: "tipo_referenciacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TIPO_REMUNERACION"
+      field_alias: "tipo_remuneracion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "TRABAJO_PROGRAMADO"
+      field_alias: "trabajo_programado"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "UBICACION_EAM"
+      field_alias: "ubicacion_eam"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "UC"
+      field_alias: "uc"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "UNIDAD_MED_CAPACIDAD"
+      field_alias: "unidad_med_capacidad"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "USO"
+      field_alias: "uso"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "USUARIO_COLOCACION"
+      field_alias: "usuario_colocacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "USUARIO_MODIFICACION"
+      field_alias: "usuario_modificacion"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "VEREDA"
+      field_alias: "vereda"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "VEREDA_ID"
+      field_alias: "vereda_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "Width"
+      field_alias: "width"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "ZONAID"
+      field_alias: "zonaid"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "kml_document_path"
+      field_alias: "kml_document_path"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "kml_id"
+      field_alias: "kml_id"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "kml_name"
+      field_alias: "kml_name"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "kml_parent"
+      field_alias: "kml_parent"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "kml_style_url"
+      field_alias: "kml_style_url"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "multi_reader_full_id"
+      field_alias: "multi_reader_full_id"
+      data_type: {
+        type: "integer"
+        integer: {}
+      }
+      description: null
+    }
+    {
+      field_name: "multi_reader_id"
+      field_alias: "multi_reader_id"
+      data_type: {
+        type: "integer"
+        integer: {}
+      }
+      description: null
+    }
+    {
+      field_name: "multi_reader_keyword"
+      field_alias: "multi_reader_keyword"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+    {
+      field_name: "multi_reader_type"
+      field_alias: "multi_reader_type"
+      data_type: {
+        type: "text"
+        text: {}
+      }
+      description: null
+    }
+  ]
+  source: {
+    type: "vector_data"
+    vector_data: {
+      layer_name: "CTO"
+      dataset_id: ""
+      fetch_all: false
+    }
+  }
+}

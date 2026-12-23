@@ -1,0 +1,12 @@
+{
+  id: "84b4d1d3668d6e216ba3374"
+  name: "epm_rvo~Riesgo Actual"
+  mode: {
+    type: "editor_panel"
+    editor_panel: {
+      is_favourite: false
+    }
+  }
+  formula: "epm_rvo~u_rvo_risk_panel"
+  properties: {}
+}

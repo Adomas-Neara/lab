@@ -1,0 +1,14 @@
+{
+  id: "1848fa3e2a26b67bc314563b"
+  key: "epm_rvo~risk_comparison"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_rvo~RiskComparison"
+  data:
+    '''
+    snapshot_type,u_atmospheric,u_equipment,u_equipment_cond,u_equipment_hist,u_fauna,u_infrastructure,u_infrastructure_cond,u_infrastructure_hist,u_operational,u_other,u_unknown,u_vegetation,u_vegetation_cond,u_vegetation_hist
+    Actual,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    Futuro,100887948.52405119,6381558.967273919,6381558.967273919,0,0,46096983.743747875,13520927.719100248,32576056.024647627,0,1931384.4426330917,3665923.7372192983,4776263499.750257,4776263499.750257,0
+    '''
+}

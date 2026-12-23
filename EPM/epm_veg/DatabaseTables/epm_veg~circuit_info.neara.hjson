@@ -1,0 +1,20 @@
+{
+  id: "d02945a9722cfd6fd0e45cd5"
+  key: "epm_veg~circuit_info"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_veg~CircuitInfo"
+  data:
+    '''
+    circuit_name,east_m,elev_m,model_id,north_m,pc_id,zoom
+    219-13,4763587.51,1333.37,,2225082.44,dnlJC1CanLX4,40000
+    R17-40,4730748.77,1351.96,,2265561.3,dSHF53CUJiXy,10000
+    101-12,4760843.31,1174.93,,2286726.49,dFKD1B1Y5hlD,30000
+    101-41,4760343.97,1230.09,,2281511.93,dFKD1B1Y5hlD,15000
+    R46-41,4725245.2,2729.43,,2301327.89,dNtVJC2EEiwY,42000
+    501-14,4701033.23,1308.7,,2226583.13,dcDFwg7qEhQv,17000
+    R04-41,4721907.92,2612.18,,2240123.13,d8EYWjky6sSP,35000
+    401-16,4597753.17,24.69,dIHATbBo3UI2,2428203.1,dHkJADsbwL2D,23000
+    '''
+}

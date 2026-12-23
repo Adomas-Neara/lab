@@ -1,0 +1,17 @@
+// @dim=0.1
+
+class(RiskEngine,
+
+  u_age_curve_exponent: formula(
+    //nullable(type_only(0.01))
+    2.0000000001
+  ),
+
+  u_analysis_horizon_years: formula(
+    10
+  ),
+
+  u_discount_rate: formula(
+    0.1
+  ),
+)

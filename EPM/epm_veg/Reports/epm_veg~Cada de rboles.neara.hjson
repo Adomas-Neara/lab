@@ -1,0 +1,1133 @@
+{
+  id: "a2653ef879bad1013dbb57d"
+  title: "epm_veg~Caída de Árboles"
+  description: null
+  root: "Model"
+  favorite: false
+  editable_data: true
+  export_column_header_type: "field_title"
+  table: {
+    query: {
+      queries: [
+        {
+          collection: "epm_veg~u_fall_report_rows"
+          filter: {
+            conditions: []
+            bounds_filter: "none"
+            quick_search: null
+          }
+        }
+      ]
+      sort: {
+        fields: []
+      }
+      page_size: 300
+      offset: 0
+    }
+    fields: [
+      {
+        name: "tree_id"
+        title: "ID Árbol"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: true
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "viz_caida"
+        title: "3D Caída"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: true
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "especie"
+        title: "Especie"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "g3e_fid"
+        title: "G3E_FID"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: true
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "span_id"
+        title: "Span ID"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: true
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "circuito"
+        title: "Circuito"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "tension"
+        title: "Tensión"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "region"
+        title: "Región"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "zona"
+        title: "Zona"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "horizonte"
+        title: "Alcanza la red"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "escenario"
+        title: "Escenario crítico"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "nivel"
+        title: "Nivel anillo (actual)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "hipotenusa"
+        title: "Hipotenusa caída (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "dist_horizontal"
+        title: "Dist. horizontal (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "dist_vertical"
+        title: "Altura conductor sobre base (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "alcance_actual"
+        title: "Alcance caída actual (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "alcance_12m"
+        title: "Alcance caída 12M (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "holgura_actual"
+        title: "Holgura actual (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "holgura_12m"
+        title: "Holgura 12M (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "dist_libre"
+        title: "Dist. libre copa-conductor (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "altura_max"
+        title: "Altura máx. (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "altura_media"
+        title: "Altura media (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "altura_tronco"
+        title: "Altura tronco (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "diametro_copa"
+        title: "Diámetro copa (m)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "area_copa"
+        title: "Área copa (m²)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "crecimiento"
+        title: "Crecimiento (m/año)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "latitud"
+        title: "Latitud"
+        unit: null
+        decimal_places: 6
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "longitud"
+        title: "Longitud"
+        unit: null
+        decimal_places: 6
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "clientes_tramo"
+        title: "Clientes tramo (GIS)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "seccion"
+        title: "Sección de corte"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: true
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "sec_clientes"
+        title: "Clientes afectados (sección)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "sec_duracion_h"
+        title: "Duración media interrupción (h)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "sec_saidi"
+        title: "Impacto SAIDI (cliente·h)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "sec_saifi"
+        title: "Impacto SAIFI (clientes)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "sec_uiti"
+        title: "UITI (kWh)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "sec_compensacion"
+        title: "Compensación por evento (COP)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+    ]
+    drilldown: null
+  }
+  views: []
+  visibility: {
+    visibility: "external"
+    org_id: null
+  }
+  viz_config: {
+    visualizing: true
+    visualizing_quick_toggle: false
+    visualizing_pinned: false
+    color3d_objects: false
+    visualize_on_world_terrain: false
+    world_geom_source: false
+    elevation_geom_source: null
+    default_color: {
+      r: 0.25098039215686274
+      g: 0.25098039215686274
+      b: 1
+      a: 1
+    }
+    threshold: 5
+    overlay_min_zoom: 0
+    overlay_max_zoom: 23
+    interactive_terrain_visualization_mode: "default_mode"
+    fill_polygons: false
+    tooltip_field: null
+    interactive_terrain_visualization_icon: {
+      fa_icon: null
+      legend_entry_name: null
+      icon_size: 30
+      icon_background_color: {
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+      }
+    }
+    hide_default_color_in_legend: false
+    opacity: 1
+    size_unit: "world_units"
+    line_thickness: 1
+    point_thickness: 1
+    border_color: null
+    border_thickness: 0
+    fill_pattern: "solid"
+    fill_pattern_density: "normal"
+    border_pattern: -1
+    enable_experimental_light_weight_model: false
+    light_weight_model_zoom_level_threshold: 16
+    light_weight_model_max_zoom_level_threshold: 23
+    light_weight_model_label_zoom_level_threshold: 18
+    light_weight_model_label_max_zoom_level_threshold: 23
+    tile_aggregation: null
+  }
+  local_mode: true
+  global_enabled: true
+  global_search_enabled: false
+  request_total_count: true
+  properties: {}
+}

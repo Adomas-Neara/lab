@@ -1,0 +1,499 @@
+// @dim=0.1
+
+class_extension(~Model,
+
+  u_active_plans_cost: formula(
+    sum(filter(model().intervention_plans[].u_total_cost, model().intervention_plans[].is_active = true))
+  ),
+
+  u_active_plans_risk_reduction: formula(
+    sum(filter(model().intervention_plans[].u_total_risk_reduction, model().intervention_plans[].is_active = true))
+  ),
+
+  u_active_proposals_cost: formula(
+    sum(filter(model().propuesta_intervencion[].u_total_cost,
+        and(model().propuesta_intervencion[].nombre <> null,
+            model().propuesta_intervencion[].nombre <> "",
+            model().propuesta_intervencion[].activo = true)))
+  ),
+
+  u_active_proposals_cost_infra: formula(
+    u_active_proposals_cost - u_active_proposals_cost_veg
+  ),
+
+  u_active_proposals_cost_veg: formula(
+    sum(filter(propuesta_intervencion[].u_total_cost,
+        and(propuesta_intervencion[].activo = true,
+            propuesta_intervencion[].nombre <> null,
+            propuesta_intervencion[].nombre <> "",
+            or(propuesta_intervencion[].escenario = "S1.1",
+               propuesta_intervencion[].escenario = "S1.2"))))
+  ),
+
+  u_active_proposals_npv_benefit: formula(
+    sum(filter(propuesta_intervencion[].u_npv_benefit,
+          and(propuesta_intervencion[].nombre <> null,
+              propuesta_intervencion[].nombre <> "",
+              propuesta_intervencion[].activo = true)))
+  ),
+
+  u_active_proposals_npv_benefit_infra: formula(
+    sum(filter(propuesta_intervencion[].u_npv_benefit,
+          and(propuesta_intervencion[].nombre <> null,
+              propuesta_intervencion[].nombre <> "",
+              propuesta_intervencion[].activo = true,
+              propuesta_intervencion[].escenario <> "S1.1",
+              propuesta_intervencion[].escenario <> "S1.2")))
+  ),
+
+  u_active_proposals_npv_benefit_veg: formula(
+    sum(filter(propuesta_intervencion[].u_npv_benefit,
+          and(propuesta_intervencion[].nombre <> null,
+              propuesta_intervencion[].nombre <> "",
+              propuesta_intervencion[].activo = true,
+              or(propuesta_intervencion[].escenario = "S1.1",
+                 propuesta_intervencion[].escenario = "S1.2"))))
+  ),
+
+  u_active_proposals_risk_reduction: formula(
+    sum(filter(propuesta_intervencion[].u_risk_reduction,
+          and(propuesta_intervencion[].nombre <> null,
+              propuesta_intervencion[].nombre <> "",
+              propuesta_intervencion[].activo = true,
+              propuesta_intervencion[].escenario <> "S1.1",
+              propuesta_intervencion[].escenario <> "S1.2")))
+      + u_total_veg_reduction_s1
+  ),
+
+  u_active_proposals_risk_reduction_infra: formula(
+    sum(filter(propuesta_intervencion[].u_risk_reduction,
+          and(propuesta_intervencion[].nombre <> null,
+              propuesta_intervencion[].nombre <> "",
+              propuesta_intervencion[].activo = true,
+              propuesta_intervencion[].escenario <> "S1.1",
+              propuesta_intervencion[].escenario <> "S1.2")))
+  ),
+
+  u_active_proposals_risk_reduction_veg: formula(
+    u_total_veg_reduction_s1
+  ),
+
+  u_annual_reactive_cost: formula(
+    u_annual_reactive_cost_poles + u_annual_reactive_cost_devices + u_annual_reactive_cost_spans
+  ),
+
+  u_annual_reactive_cost_devices: formula(
+    sum(model().Poles[].u_device_reactive_repair_cost)
+  ),
+
+  u_annual_reactive_cost_devices_projected: formula(
+    sum(model().Poles[].u_device_reactive_repair_cost_projected)
+  ),
+
+  u_annual_reactive_cost_poles: formula(
+    sum(model().Poles[].u_reactive_repair_cost)
+  ),
+
+  u_annual_reactive_cost_poles_projected: formula(
+    sum(model().Poles[].u_reactive_repair_cost_projected)
+  ),
+
+  u_annual_reactive_cost_projected: formula(
+    u_annual_reactive_cost_poles_projected + u_annual_reactive_cost_devices_projected + u_annual_reactive_cost_spans_projected
+  ),
+
+  u_annual_reactive_cost_spans: formula(
+    sum(model().Spans[].u_reactive_repair_cost)
+  ),
+
+  u_annual_reactive_cost_spans_projected: formula(
+    sum(model().Spans[].u_reactive_repair_cost_projected)
+  ),
+
+  u_budget_base_risk: formula(
+    if(u_budget_risk_base = "Futuro", u_total_risk_projected, u_total_risk_actual)
+  ),
+
+  u_budget_infra_base_risk: formula(
+    if(u_budget_infra_risk_base = "Futuro",
+       u_total_risk_infrastructure_projected + u_total_risk_equipment_projected + u_total_risk_atmospheric_projected,
+       u_total_risk_infrastructure + u_total_risk_equipment + u_total_risk_atmospheric)
+  ),
+
+  u_budget_infra_mm: property(real("")),
+
+  u_budget_infra_remaining: formula(
+    u_budget_infra_mm * 1000000 - u_active_proposals_cost_infra
+  ),
+
+  u_budget_infra_risk_base: property(text()),
+
+  u_budget_proposals: formula(
+    filter(propuesta_intervencion,
+        and(propuesta_intervencion[].nombre <> null,
+            propuesta_intervencion[].nombre <> "",
+            propuesta_intervencion[].nombre <> "Restante"))
+  ),
+
+  u_budget_proposals_infra: formula(
+    filter(propuesta_intervencion,
+        and(propuesta_intervencion[].nombre <> null,
+            propuesta_intervencion[].nombre <> "",
+            propuesta_intervencion[].nombre <> "Restante",
+            propuesta_intervencion[].escenario <> "S1.1",
+            propuesta_intervencion[].escenario <> "S1.2"))
+  ),
+
+  u_budget_proposals_veg: formula(
+    filter(propuesta_intervencion,
+        and(propuesta_intervencion[].nombre <> null,
+            propuesta_intervencion[].nombre <> "",
+            propuesta_intervencion[].nombre <> "Restante",
+            or(propuesta_intervencion[].escenario = "S1.1",
+               propuesta_intervencion[].escenario = "S1.2")))
+  ),
+
+  u_budget_remaining: formula(
+    u_total_budget - u_active_proposals_cost
+  ),
+
+  u_budget_risk_base: property(text()),
+
+  u_budget_utilization: formula(
+    if(u_total_budget = 0, 0, u_active_proposals_cost / u_total_budget)
+  ),
+
+  u_budget_veg_base_risk: formula(
+    if(u_budget_veg_risk_base = "Futuro", u_total_risk_vegetation_projected,
+       u_total_risk_vegetation_hist + u_total_risk_vegetation_cond)
+  ),
+
+  u_budget_veg_mm: property(real("")),
+
+  u_budget_veg_remaining: formula(
+    u_budget_veg_mm * 1000000 - u_active_proposals_cost_veg
+  ),
+
+  u_budget_veg_risk_base: property(text()),
+
+  u_cumulative_reactive_cost_npv: formula(
+    let(
+      avg_annual: (u_annual_reactive_cost + u_annual_reactive_cost_projected) / 2,
+      r: u_risk_engine.u_discount_rate,
+      n: u_projection_years,
+      pva: (1 - 1 / ((1 + r) ^ n)) / r,
+      avg_annual * pva)
+  ),
+
+  u_debug_ids: public_formula(
+    try("veg=" & text_unit(model().u_total_risk_vegetation, "", 0), "ERR_VEG") & " | " &
+     try("atmo=" & text_unit(model().u_total_risk_atmospheric, "", 0), "ERR_ATMO") & " | " &
+     try("unkn=" & text_unit(model().u_total_risk_unknown, "", 0), "ERR_UNKN") & " | " &
+     try("other=" & text_unit(model().u_total_risk_other, "", 0), "ERR_OTHER")
+  ),
+
+  u_debug_sections: public_formula(
+    let(
+        all_veg: flatten(list(model().epm_reports[].veg_entities)),
+        zones: all_veg[].protection_zone,
+        unique(filter(zones, zones <> null))
+      )
+  ),
+
+  u_impact_model: formula(
+    make_immutable_record("ImpactModel")
+  ),
+
+  u_intervention_plans: formula(
+    model().intervention_plans
+  ),
+
+  u_new_proposal_creator: property(text()),
+
+  u_new_proposal_name: property(text()),
+
+  u_new_proposal_scenario: property(text()),
+
+  u_p_outage_critical_tree: formula(
+    find(model().regulatory_tariffs[].value, model().regulatory_tariffs[].parameter = "p_outage_critical_tree")
+  ),
+
+  u_p_outage_high_tree: formula(
+    find(model().regulatory_tariffs[].value, model().regulatory_tariffs[].parameter = "p_outage_high_tree")
+  ),
+
+  u_portfolio_bcr: formula(
+    if(u_active_proposals_cost = 0, 0.0, u_active_proposals_npv_benefit / u_active_proposals_cost)
+  ),
+
+  u_portfolio_bcr_infra: formula(
+    if(u_active_proposals_cost_infra = 0, 0.0, u_active_proposals_npv_benefit_infra / u_active_proposals_cost_infra)
+  ),
+
+  u_portfolio_bcr_veg: formula(
+    if(u_active_proposals_cost_veg = 0, 0.0, u_active_proposals_npv_benefit_veg / u_active_proposals_cost_veg)
+  ),
+
+  u_portfolio_execution_hours: formula(
+    sum(filter(propuesta_intervencion[].u_tiempo_ejecucion_h,
+         and(propuesta_intervencion[].nombre <> null,
+             propuesta_intervencion[].nombre <> "",
+             propuesta_intervencion[].activo = true)))
+  ),
+
+  u_portfolio_execution_hours_infra: formula(
+    sum(filter(propuesta_intervencion[].u_tiempo_ejecucion_h,
+         and(propuesta_intervencion[].nombre <> null,
+             propuesta_intervencion[].nombre <> "",
+             propuesta_intervencion[].activo = true,
+             propuesta_intervencion[].escenario <> "S1.1",
+             propuesta_intervencion[].escenario <> "S1.2")))
+  ),
+
+  u_portfolio_execution_hours_veg: formula(
+    sum(filter(propuesta_intervencion[].u_tiempo_ejecucion_h,
+         and(propuesta_intervencion[].nombre <> null,
+             propuesta_intervencion[].nombre <> "",
+             propuesta_intervencion[].activo = true,
+             or(propuesta_intervencion[].escenario = "S1.1",
+                propuesta_intervencion[].escenario = "S1.2"))))
+  ),
+
+  u_portfolio_risk_reduction_pct: formula(
+    if(u_budget_base_risk = 0, 0.0, u_active_proposals_risk_reduction / u_budget_base_risk)
+  ),
+
+  u_projection_horizon: property(text()),
+
+  u_projection_years: formula(
+    if(u_projection_horizon = "3 Años", 3, if(u_projection_horizon = "5 Años", 5, 1))
+  ),
+
+  u_risk_engine: formula(
+    make_immutable_record("RiskEngine")
+  ),
+
+  u_risk_with_interventions: formula(
+    u_budget_base_risk - u_active_proposals_risk_reduction
+  ),
+
+  u_s1_cleared_keys: formula(
+    let(props: filter(propuesta_intervencion,
+            and(propuesta_intervencion[].activo = true, propuesta_intervencion[].escenario = "S1")),
+        let(spans: flatten(list(props[].u_assigned_spans)),
+          flatten(list(spans[].u_veg_key_a, spans[].u_veg_key_b))))
+  ),
+
+  u_scenario_evaluator: formula(
+    make_immutable_record("ScenarioEvaluator")
+  ),
+
+  u_total_annual_expected_loss: formula(
+    sum(model().switching_sections[].u_annual_expected_loss)
+  ),
+
+  u_total_budget: formula(
+    u_total_budget_mm * 1000000
+  ),
+
+  u_total_budget_mm: property(real("")),
+
+  u_total_customers: formula(
+    sum(model().switching_sections[].customers_affected)
+  ),
+
+  u_total_monetary_impact: formula(
+    sum(model().switching_sections[].u_section_monetary_impact)
+  ),
+
+  u_total_npv_risk: formula(
+    sum(model().switching_sections[].u_npv_risk)
+  ),
+
+  u_total_risk_actual: formula(
+    u_total_risk_vegetation_cond +
+        u_total_risk_infrastructure_cond +
+        u_total_risk_equipment_cond +
+        u_total_risk_atmospheric +
+        u_total_risk_otros
+  ),
+
+  u_total_risk_atmospheric: formula(
+    sum(model().switching_sections[].u_risk_atmospheric)
+  ),
+
+  u_total_risk_atmospheric_cond: formula(
+    sum(model().switching_sections[].u_risk_atmospheric_cond)
+  ),
+
+  u_total_risk_atmospheric_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "atmospheric"),
+      u_total_risk_atmospheric * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_equipment: formula(
+    sum(model().switching_sections[].u_risk_equipment)
+  ),
+
+  u_total_risk_equipment_cond: formula(
+    sum(model().switching_sections[].u_risk_equipment_cond)
+  ),
+
+  u_total_risk_equipment_cond_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "equipment"),
+      u_total_risk_equipment_cond * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_equipment_hist: formula(
+    sum(model().switching_sections[].u_risk_equipment_hist)
+  ),
+
+  u_total_risk_equipment_hist_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "equipment"),
+      u_total_risk_equipment_hist * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_equipment_projected: formula(
+    u_total_risk_equipment_hist_projected + u_total_risk_equipment_cond_projected
+  ),
+
+  u_total_risk_fauna: formula(
+    sum(model().switching_sections[].u_risk_fauna)
+  ),
+
+  u_total_risk_fauna_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "fauna"),
+      u_total_risk_fauna * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_infrastructure: formula(
+    sum(model().switching_sections[].u_risk_infrastructure)
+  ),
+
+  u_total_risk_infrastructure_cond: formula(
+    sum(model().switching_sections[].u_risk_infrastructure_cond)
+  ),
+
+  u_total_risk_infrastructure_cond_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "infrastructure"),
+      u_total_risk_infrastructure_cond * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_infrastructure_hist: formula(
+    sum(model().switching_sections[].u_risk_infrastructure_hist)
+  ),
+
+  u_total_risk_infrastructure_hist_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "infrastructure"),
+      u_total_risk_infrastructure_hist * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_infrastructure_projected: formula(
+    u_total_risk_infrastructure_hist_projected + u_total_risk_infrastructure_cond_projected
+  ),
+
+  u_total_risk_operational: formula(
+    sum(model().switching_sections[].u_risk_operational)
+  ),
+
+  u_total_risk_operational_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "operational"),
+      u_total_risk_operational * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_other: formula(
+    sum(model().switching_sections[].u_risk_other)
+  ),
+
+  u_total_risk_other_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "other"),
+      u_total_risk_other * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_otros: formula(
+    u_total_risk_fauna + u_total_risk_unknown + u_total_risk_operational + u_total_risk_other
+  ),
+
+  u_total_risk_otros_projected: formula(
+    u_total_risk_fauna_projected + u_total_risk_unknown_projected + u_total_risk_operational_projected + u_total_risk_other_projected
+  ),
+
+  u_total_risk_projected: formula(
+    u_total_risk_vegetation_projected 
+    + u_total_risk_atmospheric_projected 
+    + u_total_risk_infrastructure_projected 
+    + u_total_risk_equipment_projected 
+    + u_total_risk_otros_projected
+  ),
+
+  u_total_risk_unknown: formula(
+    sum(model().switching_sections[].u_risk_unknown)
+  ),
+
+  u_total_risk_unknown_projected: formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "unknown"),
+      u_total_risk_unknown * if(f = null, 1.0,
+        if(u_projection_horizon = "3 Años", f.factor_3y,
+          if(u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_total_risk_vegetation: formula(
+    sum(model().switching_sections[].u_risk_vegetation)
+  ),
+
+  u_total_risk_vegetation_cond: formula(
+    sum(model().switching_sections[].u_risk_vegetation_cond)
+  ),
+
+  u_total_risk_vegetation_cond_12m: formula(
+    if(u_total_risk_vegetation_cond = 0, 0,
+        sum(broadcast(sec: model().switching_sections,
+          if(sec.u_veg_critico = 0, sec.u_risk_vegetation_cond,
+            sec.u_risk_vegetation_cond * sec.u_veg_critico_12m / sec.u_veg_critico))))
+  ),
+
+  u_total_risk_vegetation_cond_3y: formula(
+    if(u_total_risk_vegetation_cond = 0, 0,
+       sum(broadcast(sec: model().switching_sections,
+         if(sec.u_veg_critico = 0, sec.u_risk_vegetation_cond,
+           sec.u_risk_vegetation_cond * sec.u_veg_critico_3y / sec.u_veg_critico))))
+  ),
+
+  u_total_risk_vegetation_cond_5y: formula(
+    if(u_total_risk_vegetation_cond = 0, 0,
+        sum(broadcast(sec: model().switching_sections,
+          if(sec.u_veg_critico = 0, sec.u_risk_vegetation_cond,
+            sec.u_risk_vegetation_cond * sec.u_veg_critico_5y / sec.u_veg_critico))))
+  ),
+
+  u_total_risk_vegetation_hist: formula(
+    sum(model().switching_sections[].u_risk_vegetation_hist)
+  ),
+
+  u_total_risk_vegetation_projected: formula(
+    u_total_risk_vegetation_hist +
+      if(u_projection_horizon = "3 Años", u_total_risk_vegetation_cond_3y,
+        if(u_projection_horizon = "5 Años", u_total_risk_vegetation_cond_5y,
+          u_total_risk_vegetation_cond_12m))
+  ),
+
+  u_total_veg_reduction_s1: formula(
+    sum(switching_sections[].u_veg_reduction_s1)
+  ),
+)

@@ -1,0 +1,18 @@
+// @dim=0.1
+
+class(OutageEvent,
+
+  cause: public_property(text()),
+
+  customers_affected: public_property(real("")),
+
+  duration_hours: public_property(real("")),
+
+  equipment_code: public_property(text()),
+
+  event_month: public_property(real("")),
+
+  event_year: public_property(real("")),
+
+  uiti: public_property(real("")),
+)

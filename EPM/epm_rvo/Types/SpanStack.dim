@@ -1,0 +1,21 @@
+// @dim=0.1
+
+class_extension(~SpanStack,
+
+  u_switching_section_id: formula(
+    //To Replace
+     if(pole1 <> null, pole1.u_switching_section_id,
+        pole2 <> null, pole2.u_switching_section_id, null
+        )
+  ),
+
+  u_veg_key_a: formula(
+    if(or(pole1 = null, pole2 = null), "",
+        get_prop(pole1.gis_properties, "G3E_FID", "text") & ":" & get_prop(pole2.gis_properties, "G3E_FID", "text"))
+  ),
+
+  u_veg_key_b: formula(
+     if(or(pole1 = null, pole2 = null), "",
+        get_prop(pole2.gis_properties, "G3E_FID", "text") & ":" & get_prop(pole1.gis_properties, "G3E_FID", "text"))
+  ),
+)

@@ -1,0 +1,14 @@
+// @dim=0.1
+
+class(RiskProjectionFactors,
+
+  factor_1y: public_property(real("")),
+
+  factor_3y: public_property(real("")),
+
+  factor_5y: public_property(real("")),
+
+  front: public_property(text()),
+
+  source: public_property(text()),
+)

@@ -1,0 +1,185 @@
+// @dim=0.1
+
+/// Execution export: the user ticks criteria in the "Ejecución" panel and
+/// the report "epm_veg~Ejecución Árboles" lists the trees that pass, one row
+/// per tree, ready to export as a shapefile (report menu → Export →
+/// Shapefile).
+/// 
+/// The ticks live on Model (`u_exec_*` properties) so they persist; this
+/// singleton (`Model.u_exec`) turns them into the lists the phase spans
+/// read (`Span.u_exec_candidates`).
+/// 
+/// Rules: inside a group a tree needs any one ticked option; across groups
+/// it needs every group. An empty "Zona" or "Circuito" group does not
+/// filter. An empty "Condición" group exports nothing, so the export is
+/// always an explicit choice. "Escenario" picks the conductors the tree is
+/// measured against: the closest of the ticked ones counts.
+class(EjecucionFiltro,
+
+  /// Whether at least one "Condición" is ticked.
+  any_condition: public_formula(
+    or(len(levels) > 0, caida_hoy, caida_12m)
+  ),
+
+  /// "Caída 12M" ticked: trees whose fall reaches a conductor today or after
+  /// 12 months of growth.
+  caida_12m: public_formula(
+    first_non_null(model().u_exec_caida_12m, false)
+  ),
+
+  /// "Caída hoy" ticked: trees whose fall reaches a conductor today.
+  caida_hoy: public_formula(
+    first_non_null(model().u_exec_caida_hoy, false)
+  ),
+
+  /// Circuits of the evaluated phase spans (`Model.u_veg_spans`), sorted:
+  /// the options of "Circuito".
+  circuit_options: public_formula(
+    sort(unique(filter_nulls(model().u_veg_spans[].u_gis_circuit)))
+  ),
+
+  /// Ticked circuits. Empty = every circuit.
+  circuits: public_formula(
+    text_split(first_non_null(model().u_exec_circuits_selected, ""), ";", true)
+  ),
+
+  /// Ticked scenarios (design environment labels, `Model.u_escenarios`):
+  /// the tree is measured against the closest of their cables. Labels no
+  /// longer in the design (e.g. after renaming an environment) are dropped;
+  /// unset or empty = the baseline, so a fresh panel measures against the
+  /// survey.
+  escenarios: public_formula(
+    let(raw: text_split(first_non_null(model().u_exec_escenarios_selected, ""), ";", true),
+      sel: filter(raw, broadcast(s: raw, list_contains(model().u_escenarios, s))),
+      if(len(sel) = 0, list(model().u_escenario_base), sel))
+  ),
+
+  /// Ticked horizons as option values ("0", "3", "6", "12"). Unset or empty
+  /// = Actual only.
+  horizontes_sel: public_formula(
+    let(raw: text_split(first_non_null(model().u_exec_horizontes_selected, ""), ";", true),
+        sel: filter(raw, broadcast(x: raw, list_contains(list("0", "3", "6", "12"), x))),
+      if(len(sel) = 0, list("0"), sel))
+  ),
+
+  /// Ticked rings, worst first (names as in table `reglas_invasion`).
+  levels: public_formula(
+    filter(model().u_levels, list(
+      first_non_null(model().u_exec_lv_critico, false),
+      first_non_null(model().u_exec_lv_alto, false),
+      first_non_null(model().u_exec_lv_medio, false),
+      first_non_null(model().u_exec_lv_bajo, false)))
+  ),
+
+  /// Ticked horizons (months). A tree passes the ring condition if its ring
+  /// is ticked in at least one of them (e.g. Bajo today but Alto at 3M).
+  months: public_formula(
+    broadcast(x: horizontes_sel, not_null(parse_num(x)))
+  ),
+
+  /// The "Ejecución" side panel: the checklists, the number of trees that
+  /// pass and the button that opens the report to export.
+  panel: public_formula(
+    ui_panel("Ejecución - Exportar árboles",
+      ui_panel("Condición (marque al menos una)",
+        ui_properties_panel(
+        key_column_size: "small",
+        ui_properties_row("Crítico",
+          ui_input_check(make_accessor(first_non_null(model().u_exec_lv_critico, false),
+            make_field_mutation(model(), u_exec_lv_critico: new_value)))),
+        ui_properties_row("Alto",
+          ui_input_check(make_accessor(first_non_null(model().u_exec_lv_alto, false),
+            make_field_mutation(model(), u_exec_lv_alto: new_value)))),
+        ui_properties_row("Medio",
+          ui_input_check(make_accessor(first_non_null(model().u_exec_lv_medio, false),
+            make_field_mutation(model(), u_exec_lv_medio: new_value)))),
+        ui_properties_row("Bajo",
+          ui_input_check(make_accessor(first_non_null(model().u_exec_lv_bajo, false),
+            make_field_mutation(model(), u_exec_lv_bajo: new_value)))),
+        ui_properties_row("Caída hoy",
+          ui_input_check(make_accessor(caida_hoy,
+            make_field_mutation(model(), u_exec_caida_hoy: new_value)))),
+        ui_properties_row("Caída 12M",
+          ui_input_check(make_accessor(caida_12m,
+            make_field_mutation(model(), u_exec_caida_12m: new_value)))))),
+      ui_panel("Escenario (conductores de referencia)",
+        ui_properties_panel(
+        key_column_size: "small",
+        ui_mixed("Escenario:"),
+        broadcast(o: model().u_escenarios,
+          ui_properties_row(o,
+            ui_input_check(make_accessor(list_contains(escenarios, o),
+              make_field_mutation(model(), u_exec_escenarios_selected:
+                call(toggle, current: escenarios, options: model().u_escenarios, o: o, on: new_value)))))),
+        ui_mixed("Horizontes:"),
+        broadcast(o: list("0", "3", "6", "12"),
+          ui_properties_row(if(o = "0", "Actual", o & "M"),
+            ui_input_check(make_accessor(list_contains(horizontes_sel, o),
+              make_field_mutation(model(), u_exec_horizontes_selected:
+                call(toggle, current: horizontes_sel, options: list("0", "3", "6", "12"), o: o, on: new_value)))))))),
+      ui_panel("Zona (sin marcar = todas)",
+        ui_properties_panel(
+        key_column_size: "small",
+        ui_properties_row("Urbano",
+          ui_input_check(make_accessor(first_non_null(model().u_exec_zone_urbano, false),
+            make_field_mutation(model(), u_exec_zone_urbano: new_value)))),
+        ui_properties_row("Rural",
+          ui_input_check(make_accessor(first_non_null(model().u_exec_zone_rural, false),
+            make_field_mutation(model(), u_exec_zone_rural: new_value)))),
+        ui_mixed("Circuitos"),
+        broadcast(o: circuit_options,
+          ui_properties_row(o,
+            ui_input_check(make_accessor(list_contains(circuits, o),
+              make_field_mutation(model(), u_exec_circuits_selected:
+                call(toggle, current: circuits, options: circuit_options, o: o, on: new_value)))))))),
+      ui_properties_panel(
+        key_column_size: "small",
+        ui_properties_row("Árboles a exportar",
+          if(any_condition, len(rows) & "", "Marque al menos una condición"))),
+      ui_button("Abrir reporte para exportar", launch_report("epm_veg~Ejecución Árboles"),
+        enabled: any_condition),
+      ui_button("Limpiar criterios",
+        do(
+          make_field_mutation(model(), u_exec_lv_critico: null),
+          make_field_mutation(model(), u_exec_lv_alto: null),
+          make_field_mutation(model(), u_exec_lv_medio: null),
+          make_field_mutation(model(), u_exec_lv_bajo: null),
+          make_field_mutation(model(), u_exec_caida_hoy: null),
+          make_field_mutation(model(), u_exec_caida_12m: null),
+          make_field_mutation(model(), u_exec_escenarios_selected: null),
+          make_field_mutation(model(), u_exec_horizontes_selected: null),
+          make_field_mutation(model(), u_exec_zone_urbano: null),
+          make_field_mutation(model(), u_exec_zone_rural: null),
+          make_field_mutation(model(), u_exec_circuits_selected: null)),
+        mode: "secondary"),
+      help: "Dentro de un grupo basta con cumplir una opción; entre grupos se deben cumplir todos. Con varios horizontes basta con que el árbol esté en un anillo marcado en uno de ellos. Zona y Circuito sin marcar no filtran. Con los criterios listos, abra el reporte y use Exportar → Shapefile (SHP): un punto por árbol, en el tronco.")
+  ),
+
+  /// The trees that pass the checklist, one per tree: a tree followed by
+  /// several phase spans keeps the row of the span where it is closest to
+  /// the conductors.
+  rows: public_formula(
+    let(cands: flatten(broadcast(s: model().u_veg_spans, s.u_exec_candidates)),
+      groups: group_by(cands, cands[].tree_id),
+      filter_nulls(broadcast(k: map_keys(groups),
+        let(g: map_lookup(groups, k),
+          min_by(g, broadcast(r: g, first_non_null(r.dist_libre, 1000m)))))))
+  ),
+
+  /// A checkbox of a group: the ticks `current` with option `o` set to `on`,
+  /// in the order of `options`, joined with ";" for the `u_exec_*_selected`
+  /// property of the group.
+  toggle: formula(
+    lambda(current: type_only(list("" & "")), options: type_only(list("" & "")), o: type_only("" & ""),
+        on: type_only(true),
+      text_join(";", true, filter(options,
+        broadcast(x: options, if(x = o, on, list_contains(current, x))))))
+  ),
+
+  /// Ticked zones (span `u_area_type` values). Empty = every zone.
+  zones: public_formula(
+    filter(list("URBANO", "RURAL"), list(
+      first_non_null(model().u_exec_zone_urbano, false),
+      first_non_null(model().u_exec_zone_rural, false)))
+  ),
+)

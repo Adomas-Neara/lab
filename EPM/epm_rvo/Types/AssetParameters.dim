@@ -1,0 +1,14 @@
+// @dim=0.1
+
+class(AssetParameters,
+
+  asset_type: public_property(text()),
+
+  base_failure_rate: public_property(real("")),
+
+  replacement_cost_cop: public_property(real("")),
+
+  source: public_property(text()),
+
+  useful_life_years: public_property(real("")),
+)

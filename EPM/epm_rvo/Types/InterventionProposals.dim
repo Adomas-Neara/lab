@@ -1,0 +1,191 @@
+// @dim=0.1
+
+class(InterventionProposals,
+
+  activo: public_property(boolean()),
+
+  cantidad_vanos: formula(
+    len(u_assigned_spans)
+  ),
+
+  creador: public_property(text()),
+
+  escenario: public_property(text()),
+
+  estado: public_property(text()),
+
+  nombre: public_property(text()),
+
+  nombre_escenario: public_formula(
+    let(s: u_scenario, if(s = null, escenario, s.name))
+  ),
+
+  u_annuity_factor: formula(
+    let(r: model().u_risk_engine.u_discount_rate,
+        s: u_scenario,
+        n: if(or(s = null, s.benefit_years = null), 1.0,
+             if(s.benefit_years <= 1,
+                model().u_risk_engine.u_analysis_horizon_years * 1.0,
+                min(s.benefit_years * 1.0, model().u_risk_engine.u_analysis_horizon_years * 1.0))),
+        if(n <= 0, 0.0, (1 - 1 / (1 + r) ^ n) / r))
+  ),
+
+  u_assigned_poles: formula(
+    if(or(u_pole_ids = null, u_pole_ids = ""), list(),
+        filter(model().Poles,
+          broadcast(p: model().Poles, contains("," & p.id & ",", u_pole_ids, false))))
+  ),
+
+  u_assigned_spans: formula(
+    if(or(u_span_ids = null, u_span_ids = ""), list(),
+        filter(model().Spans,
+          broadcast(sp: model().Spans, contains("," & sp.id & ",", u_span_ids, false))))
+  ),
+
+  u_bcr: formula(
+    if(u_npv_cost = 0, 0, u_npv_benefit / u_npv_cost)
+  ),
+
+  u_bcr_mayor_mejor: public_formula(
+    u_bcr
+  ),
+
+  u_beneficio_millones: public_formula(
+    u_risk_reduction / 1000000
+  ),
+
+  u_beneficio_npv_millones: public_formula(
+    u_npv_benefit / 1000000
+  ),
+
+  u_benefit_years: formula(
+    let(s: u_scenario,
+        let(h: model().u_risk_engine.u_analysis_horizon_years * 1.0,
+          if(or(s = null, s.benefit_years = null), 1.0, min(s.benefit_years, h))))
+  ),
+
+  u_cantidad_postes: formula(
+    len(u_assigned_poles)
+  ),
+
+  u_costo_intervencion_millones: public_formula(
+    u_total_cost / 1000000
+  ),
+
+  u_costo_npv_millones: public_formula(
+    u_npv_cost / 1000000
+  ),
+
+  u_cumulative_hours: public_formula(
+    let(prev: filter(model().propuesta_intervencion,
+        and(model().propuesta_intervencion[].activo = true,
+            model().propuesta_intervencion[].u_orden_ejecucion > 0,
+            model().propuesta_intervencion[].u_orden_ejecucion <= u_orden_ejecucion)),
+        sum(prev[].u_tiempo_ejecucion_h))
+  ),
+
+  u_npv_benefit: formula(
+    u_risk_reduction * u_annuity_factor
+  ),
+
+  u_npv_cost: formula(
+    let(s: u_scenario,
+        if(or(s = null, s.benefit_years = null), u_total_cost,
+          if(s.benefit_years <= 1,
+             u_total_cost * u_annuity_factor,
+             u_total_cost)))
+  ),
+
+  u_orden_ejecucion: public_property(integer()),
+
+  u_pie_value: public_formula(
+     if(nombre = "Restante",
+          max(model().u_budget_remaining / 1000000, 0.0),
+          if(and(activo = true, nombre <> null, nombre <> ""), u_total_cost / 1000000, 0.0))
+  ),
+
+  u_pie_value_infra: public_formula(
+    if(nombre = "Restante",
+      max(model().u_budget_infra_remaining / 1000000, 0.0),
+      if(and(activo = true, nombre <> null, nombre <> "",
+             escenario <> "S1.1", escenario <> "S1.2"),
+        u_total_cost / 1000000, 0.0))
+  ),
+
+  u_pie_value_veg: public_formula(
+    if(nombre = "Restante",
+      max(model().u_budget_veg_remaining / 1000000, 0.0),
+      if(and(activo = true, nombre <> null, nombre <> "",
+             or(escenario = "S1.1", escenario = "S1.2")),
+        u_total_cost / 1000000, 0.0))
+  ),
+
+  u_pole_ids: property(text()),
+
+  u_risk_reduction: formula(
+    if(or(escenario = "S1.1", escenario = "S1.2"),
+        let(
+          keys: flatten(list(u_assigned_spans[].u_veg_key_a, u_assigned_spans[].u_veg_key_b)),
+          all_veg: flatten(list(model().epm_reports[].veg_entities)),
+          p_crit: model().u_p_outage_critical_tree,
+          p_alto: model().u_p_outage_high_tree,
+          if(or(p_crit = null, p_alto = null), 0.0,
+            sum(broadcast(v: filter(all_veg, broadcast(w: all_veg, index_of(keys, w.global_id) >= 0)),
+              let(
+                stack: find(model().SpanStacks,
+                  or(model().SpanStacks[].u_veg_key_a = v.global_id,
+                     model().SpanStacks[].u_veg_key_b = v.global_id)),
+                nc: if(v.actual_survey_critico = null, 0.0, v.actual_survey_critico),
+                na: if(v.actual_survey_alto = null, 0.0, v.actual_survey_alto),
+                let(
+                  sec: find(model().switching_sections,
+                    model().switching_sections[].section_id = if(stack = null, "", stack.u_switching_section_id)),
+                  if(sec = null, 0.0,
+                    (1 - (1 - p_crit) ^ nc * (1 - p_alto) ^ na) * sec.u_section_monetary_impact)
+                )
+              )
+            ))
+          )
+        ),
+        let(s: u_scenario,
+          if(s = null, 0.0,
+            sum(broadcast(p: u_assigned_poles,
+              if(p.u_failure_probability = null, 0.0,
+                 p.u_failure_probability * s.risk_reduction * p.u_monetary_contribution)))
+            + sum(broadcast(sp: u_assigned_spans,
+              if(sp.u_failure_probability = null, 0.0,
+                 sp.u_failure_probability * s.risk_reduction * sp.u_monetary_contribution)))
+          )
+        )
+      )
+  ),
+
+  u_scenario: formula(
+    find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = escenario)
+  ),
+
+  u_span_ids: property(text()),
+
+  u_tiempo_ejecucion_h: formula(
+    let(s: u_scenario,
+        if(s = null, 0,
+          (u_cantidad_postes + cantidad_vanos) * s.execution_time_hours
+        )
+      )
+  ),
+
+  u_total_cost: formula(
+    let(s: u_scenario,
+        if(s = null, 0,
+          sum(broadcast(p: u_assigned_poles,
+            let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = p.u_pole_asset_type),
+              if(params = null, 0, params.replacement_cost_cop * s.cost_factor))
+          ))
+          + sum(broadcast(sp: u_assigned_spans,
+            let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = "conductor"),
+              if(params = null, 0, params.replacement_cost_cop * s.cost_factor))
+          ))
+        )
+      )
+  ),
+)

@@ -1,0 +1,171 @@
+// @dim=0.1
+
+/// One row of the "epm_veg~Ejecución Árboles" report: a tree that passes
+/// the "Ejecución" checklist (`EjecucionFiltro`), built by
+/// `Span.u_exec_candidates`.
+/// 
+/// The report is the execution export: its point geometry is the trunk, so
+/// "Export → Shapefile" gives one point per tree. Column titles are at most
+/// 10 characters, the shapefile attribute name limit, so they reach the
+/// field crews unchanged.
+class(EjecucionArbol,
+  metadata(
+    global_id: my_global_id,
+    spatial_anchor: my_anchor,
+  ),
+
+  /// Maximum vegetation height (survey).
+  alt_max: public_formula(
+    arbol.max_veg_height * 1m
+  ),
+
+  /// Trunk top height (survey).
+  alt_tronco: public_formula(
+    arbol.trunk_top_height * 1m
+  ),
+
+  /// The segmented tree.
+  arbol: formula(
+    type_only(not_null(index(model().dt_trees, 0)))
+  ),
+
+  /// Crown area of the segmentation polygon (m²).
+  area_copa: public_formula(
+    arbol.area
+  ),
+
+  /// Fall-in result on the ticked conductors: "Hoy", "12M" or null (the fall
+  /// does not reach them).
+  caida: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Circuit of the row's phase span (GIS CIRCUITO).
+  circuito: public_formula(
+    vano.u_gis_circuit
+  ),
+
+  /// Customers affected per outage of the span's switching section.
+  clientes: public_formula(
+    vano.u_sec_customers
+  ),
+
+  /// Compensation of one outage of that section (COP).
+  compensac: public_formula(
+    vano.u_sec_compensation
+  ),
+
+  /// Crown diameter (survey): twice the segmentation circle radius.
+  diam_copa: public_formula(
+    arbol.circle_radius * 2m
+  ),
+
+  /// Clear distance today from the crown to the closest ticked scenario's
+  /// conductors. Null = not measured.
+  dist_libre: formula(
+    type_only(nullable(1m))
+  ),
+
+  /// Species: typed in "Info Árbol", else the field-inventory point's
+  /// (`dt_trees.u_effective_species`), else empty.
+  especie: public_formula(
+    arbol.u_effective_species
+  ),
+
+  /// G3E_FID of the row's phase span.
+  g3e_fid: public_formula(
+    vano.u_g3e_fid
+  ),
+
+  /// Shortest fall hypotenuse to the ticked conductors. Null = no
+  /// conductors.
+  hipotenusa: formula(
+    type_only(nullable(1m))
+  ),
+
+  /// Trunk latitude (survey).
+  latitud: public_formula(
+    arbol.trunk_lat
+  ),
+
+  /// Trunk longitude (survey).
+  longitud: public_formula(
+    arbol.trunk_lon
+  ),
+
+  /// Trunk-point anchor: the shapefile point.
+  my_anchor: public_formula(
+    make_spatial_anchor(my_geometry)
+  ),
+
+  /// Trunk position.
+  my_geometry: public_formula(
+    let(p: arbol.u_fall_base,
+      geo_point(vec2(p.x, p.y)))
+  ),
+
+  /// Tree ID + report suffix (one row per tree).
+  my_global_id: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Worst ring over the ticked horizons, for the span's zona: Crítico …
+  /// Bajo, "Fuera de anillos" or "Sin medir".
+  nivel: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Ring of the tree at horizon 12M (closest ticked scenario, its own
+  /// growth rate): Crítico … Bajo, "Fuera de anillos" or "Sin medir".
+  rango_12m: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Ring of the tree at horizon 3M (closest ticked scenario, its own
+  /// growth rate): Crítico … Bajo, "Fuera de anillos" or "Sin medir".
+  rango_3m: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Ring of the tree at horizon 6M (closest ticked scenario, its own
+  /// growth rate): Crítico … Bajo, "Fuera de anillos" or "Sin medir".
+  rango_6m: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Ring of the tree at horizon Actual (closest ticked scenario, its own
+  /// growth rate): Crítico … Bajo, "Fuera de anillos" or "Sin medir".
+  rango_act: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Switching section of the row's phase span (epm_rvo).
+  seccion: public_formula(
+    vano.u_switching_section
+  ),
+
+  /// Span ID: GIS G3E_FID, else Neara label (`Span.u_span_id`).
+  span_id: public_formula(
+    vano.u_span_id
+  ),
+
+  /// GIS conductor type of the row's phase span (MATERIAL CALIBRE).
+  tipo_cond: public_formula(
+    vano.u_gis_conductor_type
+  ),
+
+  /// Tree ID (crown centroid + area), as in the trees report.
+  tree_id: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// The phase span whose measurement the row carries.
+  vano: formula(
+    type_only("~Span")
+  ),
+
+  /// Zona of the span (Urbano / Rural).
+  zona: public_formula(
+    vano.u_area_type
+  ),
+)

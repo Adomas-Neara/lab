@@ -1,0 +1,12 @@
+{
+  id: "6071971ddcfb7173af5d7c"
+  name: "epm_rvo~RVO Vegetacion"
+  mode: {
+    type: "editor_panel"
+    editor_panel: {
+      is_favourite: false
+    }
+  }
+  formula: "epm_rvo~u_rvo_budget_panel_veg"
+  properties: {}
+}

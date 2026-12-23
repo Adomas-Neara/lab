@@ -1,0 +1,204 @@
+// @dim=0.1
+
+class_extension(~SpanEnvironment,
+
+  /// Zona of the span's rings (`Span.u_area_type`). RURAL when the
+  /// environment has no span, matching the span's own fallback.
+  u_area_type: formula(
+    first_non_null(span.u_area_type, "RURAL")
+  ),
+
+  /// Clear distance of every tree of the span (`Span.u_trees`) to this
+  /// environment's cables (trees with no measurement dropped).
+  u_dist: public_formula(
+    filter_nulls(u_dist_raw)
+  ),
+
+  /// Per-tree clear distance to this environment's cables, aligned with
+  /// `Span.u_trees`: from the crown points when loaded
+  /// (`Span.u_tree_points`), else from the crown apex. Null = could not be
+  /// measured (e.g. a failed simulation left the environment without
+  /// cables).
+  u_dist_raw: public_formula(
+    let(cab: Cables, ps: span.u_tree_points, ts: span.u_trees,
+    broadcast(i: range(len(ts)),
+      let(p: index(ps, i), top: not_null(index(ts, i)).u_tree_top,
+        let(md: if(p,
+                  if(not_null(p).num_points > 0,
+                    measure_distance(not_null(p), cab),
+                    measure_distance(top, cab)),
+                  measure_distance(top, cab)),
+          if(md, not_null(md).distance)))))
+  ),
+
+  /// Scenario of this span environment: label of its design environment
+  /// ("Sin Viento", "Viento 1", …; `Model.u_escenarios`).
+  u_escenario: public_formula(
+    first_non_null(environment.label, "")
+  ),
+
+  /// Trees flagged by `u_fall_flags`.
+  u_fall_count: formula(
+    let(fl: u_fall_flags, len(filter(fl, fl)))
+  ),
+
+  /// Fall-in risk per tree, aligned with `Span.u_trees`, at the "Nivel de
+  /// Riesgo" horizon: the tree pivots on its trunk base, so it can hit the
+  /// line only if its fall reach (height + fall margin + growth,
+  /// `dt_trees.u_fall_reach`) is at least the straight 3D distance from the
+  /// base to this environment's nearest cable (`u_fall_meas`, the same
+  /// hypotenuse test as "Caída de Árboles"). Every tree that can fall onto
+  /// the line is flagged, whatever its ring.
+  u_fall_flags: formula(
+    let(mes: model().u_viz_months_effective,
+      ts: span.u_trees, ms: u_fall_meas,
+    broadcast(i: range(len(ts)),
+      let(t: not_null(index(ts, i)), m: index(ms, i),
+          sh: t.u_effective_growth * mes / 12,
+        if(m = null, false,
+          t.u_fall_reach + sh >= not_null(m).distance))))
+  ),
+
+  /// Fall hypotenuse of each tree of the span (`Span.u_trees`) to this
+  /// environment's cables: closest 3D distance from the trunk base to a
+  /// cable, i.e. √(horizontal² + cable height²). Null = no cables.
+  u_fall_meas: formula(
+    broadcast(t: span.u_trees, measure_distance(t.u_fall_base, Cables))
+  ),
+
+  /// Growth rate of each tree in `u_dist` (m/year), aligned with it.
+  u_growths: formula(
+    let(raw: u_dist_raw, ts: span.u_trees,
+    filter_nulls(broadcast(i: range(len(raw)),
+      if(index(raw, i) <> null, not_null(index(ts, i)).u_effective_growth))))
+  ),
+
+  /// Trees in ring k (0 Crítico … 3 Bajo) on this environment's cables after
+  /// the "Nivel de Riesgo" horizon's growth (`Model.u_viz_months_effective`).
+  /// Each tree grows at its own rate; one that has grown through the line
+  /// stays Crítico.
+  u_level_count: formula(
+    lambda(k: type_only(0),
+    let(ds: u_dist_raw, ts: span.u_trees,
+        b: call(model().u_level_breaks, zona: u_area_type),
+        mes: model().u_viz_months_effective,
+      let(hi: not_null(index(b, k)),
+          lo: if(k = 0, 0m - 1000m, not_null(index(b, k - 1))),
+        len(filter_nulls(broadcast(i: range(len(ds)),
+          let(d: index(ds, i),
+            if(d = null, null,
+              let(sh: not_null(index(ts, i)).u_effective_growth * mes / 12,
+                if(and(not_null(d) - sh <= hi, not_null(d) - sh > lo), true))))))))))
+  ),
+
+  /// Crowns of the trees at ring k (0 Crítico … 3 Bajo), as `u_level_count`
+  /// counts them, re-tagged with the ring's point class so they paint red /
+  /// orange / yellow / green in 3D. Null when no tree is at that level.
+  u_level_points: formula(
+    lambda(k: type_only(0),
+    let(ds: u_dist_raw, ts: span.u_trees, ps: span.u_tree_points,
+        b: call(model().u_level_breaks, zona: u_area_type),
+        mes: model().u_viz_months_effective,
+      let(hi: not_null(index(b, k)),
+          lo: if(k = 0, 0m - 1000m, not_null(index(b, k - 1))),
+        let(sel: filter_nulls(broadcast(i: range(len(ps)),
+                   let(d: index(ds, i),
+                       sh: not_null(index(ts, i)).u_effective_growth * mes / 12,
+                     if(d = null, null,
+                       if(not_null(d) - sh > hi, null,
+                         if(not_null(d) - sh <= lo, null, index(ps, i))))))),
+          if(len(sel) > 0,
+            combine_points(sel, not_null(index(model().u_point_classes, k))))))))
+  ),
+
+  /// This span × scenario's row of "epm_veg~Reporte Vegetación"
+  /// (`u_report_row.h0_critico`, …; rows from `Model.u_veg_envs`).
+  u_report_row: public_formula(
+    make_immutable_record("epm_veg~ResumenVano",
+    span_id: span.u_span_id,
+    escenario: u_escenario,
+    tipo_conductor: let(ty: span.section.type, if(ty, not_null(ty).label)),
+    gis_conductor_type: span.u_gis_conductor_type,
+    zona: u_area_type,
+    fuente_zona: span.u_area_source,
+    b: call(model().u_level_breaks, zona: u_area_type),
+    d: u_dist,
+    crec: u_growths,
+    despeje_suelo: ground_clearance,
+    n_arboles: len(filter_nulls(list(span))[].u_trees),
+    my_geometry: span.u_mid_point,
+    my_global_id: first_non_null(span._global_id, span.label, "") & "-" & u_escenario & "-EPM-VEG")
+  ),
+
+  /// Ring k of `u_level_count` / `u_level_points` as plain fields (k = 0
+  /// Crítico … 3 Bajo), so the span reads them without calling this
+  /// environment's lambdas.
+  u_ring_count_0: formula(
+    call(u_level_count, k: 0)
+  ),
+
+  u_ring_count_1: formula(
+    call(u_level_count, k: 1)
+  ),
+
+  u_ring_count_2: formula(
+    call(u_level_count, k: 2)
+  ),
+
+  u_ring_count_3: formula(
+    call(u_level_count, k: 3)
+  ),
+
+  u_ring_points_0: formula(
+    call(u_level_points, k: 0)
+  ),
+
+  u_ring_points_1: formula(
+    call(u_level_points, k: 1)
+  ),
+
+  u_ring_points_2: formula(
+    call(u_level_points, k: 2)
+  ),
+
+  u_ring_points_3: formula(
+    call(u_level_points, k: 3)
+  ),
+
+  /// Vegetation Report QA: this row's spec problems, joined with ", ": the
+  /// span's (`Span.u_vqa_span_issues`) plus "critical count drops over
+  /// time". Empty = the row meets the checked parts of the spec.
+  u_vqa_check: public_formula(
+    text_join(", ", true,
+      span.u_vqa_span_issues,
+      if(u_vqa_critical_drops, "critical count drops over time"))
+  ),
+
+  /// Vegetation Report QA: trees only grow, so the number of Critical trees
+  /// may not go down from one horizon to the next (current, 3M, 6M, 12M, 3Y,
+  /// 5Y). True when it does: the growth or ring inputs are inconsistent.
+  u_vqa_critical_drops: public_formula(
+    let(r: u_report_row,
+      c: broadcast(x: list(r.h0_critico, r.h3_critico, r.h6_critico, r.h12_critico, r.h36_critico, r.h60_critico),
+        first_non_null(x, 0)),
+      any(broadcast(i: range(len(c) - 1), not_null(index(c, i + 1)) < not_null(index(c, i)))))
+  ),
+
+  /// Vegetation Report QA: whether the row has any problem (`u_vqa_check`).
+  u_vqa_needs_check: public_formula(
+    u_vqa_check <> ""
+  ),
+
+  /// Vegetation Report QA: the project's setup check
+  /// (`Model.u_vqa_setup_check`), shown on every row.
+  u_vqa_setup_check: public_formula(
+    model().u_vqa_setup_check
+  ),
+
+  /// Vegetation Report QA: trees of the span with vegetation points on this
+  /// environment's wires: a clear distance (`u_dist_raw`, before growth) of
+  /// at most 0.1 m. Usually conductor points classified as vegetation.
+  u_vqa_trees_on_wire: public_formula(
+    len(filter(u_dist, broadcast(d: u_dist, d <= 0.1m)))
+  ),
+)

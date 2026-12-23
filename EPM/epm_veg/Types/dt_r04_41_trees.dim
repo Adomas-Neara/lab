@@ -1,0 +1,13 @@
+// @dim=0.1
+
+class_extension(~dt_r04_41_trees,
+
+  /// The segmented crown (`dt_trees`) nearest to this field-inventory point,
+  /// within `Model.u_radio_inventario` (0 m when the point is inside it):
+  /// that tree takes this point's species and growth rate. Null = no crown
+  /// that close.
+  u_arbol_segmentado: public_formula(
+    index(geo_query(model().dt_trees, geometry, model().u_radio_inventario,
+      sort_by_closest: true), 0)
+  ),
+)

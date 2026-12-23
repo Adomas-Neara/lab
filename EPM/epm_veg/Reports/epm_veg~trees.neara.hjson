@@ -1,0 +1,1423 @@
+{
+  id: "2926604b569e8598cf8b049"
+  title: "epm_veg~trees"
+  description: null
+  root: "Model"
+  favorite: false
+  editable_data: true
+  export_column_header_type: "field_title"
+  table: {
+    query: {
+      queries: [
+        {
+          collection: "dt_trees"
+          filter: {
+            conditions: []
+            bounds_filter: "none"
+            quick_search: null
+          }
+        }
+      ]
+      sort: {
+        fields: []
+      }
+      page_size: 300
+      offset: 0
+    }
+    fields: [
+      {
+        name: "self"
+        title: "Self"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_tree_id"
+        title: "Tree Id"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "srid"
+        title: "Srid"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "area"
+        title: "Area"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "average_veg_height"
+        title: "Average Veg Height"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "centroid_lat"
+        title: "Centroid Lat"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "centroid_lon"
+        title: "Centroid Lon"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "centroid_x"
+        title: "Centroid X"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "centroid_y"
+        title: "Centroid Y"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "centroid_z"
+        title: "Centroid Z"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "circle_radius"
+        title: "Circle Radius"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "highest_point_lat"
+        title: "Highest Point Lat"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "highest_point_lon"
+        title: "Highest Point Lon"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "highest_point_x"
+        title: "Highest Point X"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "highest_point_y"
+        title: "Highest Point Y"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "highest_point_z"
+        title: "Highest Point Z"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "max_veg_height"
+        title: "Max Veg Height"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "min_circle_radius"
+        title: "Min Circle Radius"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "min_circle_x"
+        title: "Min Circle X"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "min_circle_y"
+        title: "Min Circle Y"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "oldest_gps_datetime"
+        title: "Oldest Gps Datetime"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "oldest_gps_time"
+        title: "Oldest Gps Time"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "trunk_lat"
+        title: "Trunk Lat"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "trunk_lon"
+        title: "Trunk Lon"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "trunk_top_height"
+        title: "Trunk Top Height"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "trunk_x"
+        title: "Trunk X"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "trunk_y"
+        title: "Trunk Y"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "veg_item"
+        title: "Veg Item"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "selected"
+        title: "Selected"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_effective_species"
+        title: "Especie"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_effective_growth"
+        title: "Crecimiento anual"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_origen_crecimiento"
+        title: "Origen crec."
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_id_arbol_campo"
+        title: "ID árbol inventario"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_g3e_fid"
+        title: "G3E_FID cercanos"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_g3e_fid"
+        title: "G3E_FID asociado"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_circuit"
+        title: "Circuito"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_voltage"
+        title: "Tensión"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_region"
+        title: "Región"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_customers"
+        title: "Clientes tramo (GIS)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_section"
+        title: "Sección de corte"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_sec_customers"
+        title: "Clientes afectados (sección)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_sec_duration_h"
+        title: "Duración media interrupción (h)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_sec_saidi"
+        title: "Impacto SAIDI (cliente·h)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_sec_saifi"
+        title: "Impacto SAIFI (clientes)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_sec_uiti"
+        title: "UITI (kWh)"
+        unit: null
+        decimal_places: 2
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+      {
+        name: "epm_veg~u_span_sec_compensation"
+        title: "Compensación por evento (COP)"
+        unit: null
+        decimal_places: 0
+        null_value: ""
+        cell_title: null
+        quicksearch: false
+        search_option: "none"
+        show_spatial: false
+        grouped: false
+        aggregation_func: null
+        colored: false
+        color_map: {
+          type: "categorical"
+          categorical: {
+            overrides: []
+            formula_map: {
+              field_name: ""
+            }
+            default_theme: {
+              type: "discrete"
+              discrete: {}
+            }
+          }
+        }
+        timestamp_display_format: null
+        readonly: false
+      }
+    ]
+    drilldown: null
+  }
+  views: []
+  visibility: {
+    visibility: "external"
+    org_id: null
+  }
+  viz_config: {
+    visualizing: false
+    visualizing_quick_toggle: true
+    visualizing_pinned: false
+    color3d_objects: false
+    visualize_on_world_terrain: false
+    world_geom_source: false
+    elevation_geom_source: null
+    default_color: {
+      r: 0.25098039215686274
+      g: 0.25098039215686274
+      b: 1
+      a: 1
+    }
+    threshold: 5
+    overlay_min_zoom: 0
+    overlay_max_zoom: 23
+    interactive_terrain_visualization_mode: "default_mode"
+    fill_polygons: false
+    tooltip_field: null
+    interactive_terrain_visualization_icon: {
+      fa_icon: null
+      legend_entry_name: null
+      icon_size: 30
+      icon_background_color: {
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+      }
+    }
+    hide_default_color_in_legend: false
+    opacity: 1
+    size_unit: "world_units"
+    line_thickness: 0
+    point_thickness: 0
+    border_color: null
+    border_thickness: 0
+    fill_pattern: "solid"
+    fill_pattern_density: "normal"
+    border_pattern: -1
+    enable_experimental_light_weight_model: false
+    light_weight_model_zoom_level_threshold: 16
+    light_weight_model_max_zoom_level_threshold: 23
+    light_weight_model_label_zoom_level_threshold: 18
+    light_weight_model_label_max_zoom_level_threshold: 23
+    tile_aggregation: null
+  }
+  local_mode: true
+  global_enabled: false
+  global_search_enabled: false
+  request_total_count: true
+  properties: {}
+}

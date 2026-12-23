@@ -1,0 +1,19 @@
+{
+  id: "996aea7c8ac745898e9fb95"
+  key: "epm_rvo~regulatory_tariffs"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_rvo~RegulatoryTariffs"
+  data:
+    '''
+    parameter,source,unit,value
+    CUITi,REFERENCE,COP/kWh,1500
+    CUIFi,REFERENCE,COP/evento,10000
+    saidi_penalty,REFERENCE,COP/hora-cliente,2000
+    saifi_penalty,REFERENCE,COP/cliente,5000
+    cost_per_critical_tree,REFERENCE,COP/arbol,500000
+    p_outage_critical_tree,REFERENCE,eventos/árbol/año,0.3
+    p_outage_high_tree,REFERENCE,eventos/árbol/año,0.1
+    '''
+}

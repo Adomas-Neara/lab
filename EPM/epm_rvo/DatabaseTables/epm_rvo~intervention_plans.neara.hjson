@@ -1,0 +1,9 @@
+{
+  id: "f7b49d24377d486a060b1f5"
+  key: "epm_rvo~intervention_plans"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_rvo~InterventionPlan"
+  data: "is_active,plan_name,scenario_id"
+}

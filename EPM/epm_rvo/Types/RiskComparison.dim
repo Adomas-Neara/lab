@@ -1,0 +1,101 @@
+// @dim=0.1
+
+class(RiskComparison,
+
+  snapshot_type: public_property(text()),
+
+  u_atmospheric: public_property(real("")),
+
+  u_atmospheric_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_atmospheric / 1000000, u_atmospheric / 1000000)
+  ),
+
+  u_equipment: public_property(real("")),
+
+  u_equipment_cond: public_property(real("")),
+
+  u_equipment_cond_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_equipment_cond / 1000000, u_equipment_cond / 1000000)
+  ),
+
+  u_equipment_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_equipment / 1000000, u_equipment / 1000000)
+  ),
+
+  u_equipment_hist: public_property(real("")),
+
+  u_equipment_hist_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_equipment_hist / 1000000, u_equipment_hist / 1000000)
+  ),
+
+  u_fauna: public_property(real("")),
+
+  u_fauna_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_fauna / 1000000, u_fauna / 1000000)
+  ),
+
+  u_infrastructure: public_property(real("")),
+
+  u_infrastructure_cond: public_property(real("")),
+
+  u_infrastructure_cond_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_infrastructure_cond / 1000000, u_infrastructure_cond / 1000000)
+  ),
+
+  u_infrastructure_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_infrastructure / 1000000, u_infrastructure / 1000000)
+  ),
+
+  u_infrastructure_hist: public_property(real("")),
+
+  u_infrastructure_hist_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_infrastructure_hist / 1000000, u_infrastructure_hist / 1000000)
+  ),
+
+  u_operational: public_property(real("")),
+
+  u_operational_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_operational / 1000000, u_operational / 1000000)
+  ),
+
+  u_other: public_property(real("")),
+
+  u_other_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_other / 1000000, u_other / 1000000)
+  ),
+
+  u_otros_display: public_formula(
+    u_fauna_display + u_unknown_display + u_operational_display + u_other_display
+  ),
+
+  u_total_display: public_formula(
+    u_vegetation_cond_display + u_infrastructure_cond_display 
+    + u_equipment_cond_display + u_atmospheric_display 
+    + u_fauna_display + u_unknown_display 
+    + u_operational_display + u_other_display
+  ),
+
+  u_unknown: public_property(real("")),
+
+  u_unknown_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_unknown / 1000000, u_unknown / 1000000)
+  ),
+
+  u_vegetation: public_property(real("")),
+
+  u_vegetation_cond: public_property(real("")),
+
+  u_vegetation_cond_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_vegetation_cond / 1000000, u_vegetation_cond / 1000000)
+  ),
+
+  u_vegetation_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_vegetation / 1000000, u_vegetation / 1000000)
+  ),
+
+  u_vegetation_hist: public_property(real("")),
+
+  u_vegetation_hist_display: public_formula(
+    if(snapshot_type = "Actual", model().u_total_risk_vegetation_hist / 1000000, u_vegetation_hist / 1000000)
+  ),
+)

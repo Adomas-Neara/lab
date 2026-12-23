@@ -1,0 +1,28 @@
+// @dim=0.1
+
+class_extension(~Pole,
+
+  u_g3e_fid_pole: public_formula(
+    get_prop(gis_properties,"G3E_FID","text")
+  ),
+
+  u_latitud: public_formula(
+    reproject(location, to_srid: "4326").y
+  ),
+
+  u_longitude: public_formula(
+    reproject(location, to_srid: "4326").x
+  ),
+
+  u_test: public_formula(
+    get_prop(gis_properties,"FECHA_INSTALACION","text")
+  ),
+
+  u_test_2: public_formula(
+    model().epm_rvo~u_debug_sections
+  ),
+
+  u_zone: public_formula(
+    get_prop(gis_properties,"CLASIFICACION_MERCADO","text")
+  ),
+)

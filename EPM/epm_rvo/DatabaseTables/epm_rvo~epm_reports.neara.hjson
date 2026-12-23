@@ -1,0 +1,13 @@
+{
+  id: "f1f7a2e3ef5355eb1507ec7"
+  key: "epm_rvo~epm_reports"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_rvo~EpmReports"
+  data:
+    '''
+    circuit,report_id,report_name,report_type
+    401-16,dXNivPMcq9gQ,epm_veg~Reporte Vegetación,Vegetation
+    '''
+}

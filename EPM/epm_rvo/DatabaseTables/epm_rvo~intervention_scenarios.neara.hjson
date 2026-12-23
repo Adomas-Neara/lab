@@ -1,0 +1,20 @@
+{
+  id: "dd977e73c754d1dafc389b95"
+  key: "epm_rvo~intervention_scenarios"
+  default_namespace: {
+    n: null
+  }
+  type_key: "epm_rvo~InterventionScenarios"
+  data:
+    '''
+    applies_to,benefit_years,cost_factor,description,execution_time_hours,name,risk_reduction,scenario_id,source,veg_cost_alto,veg_cost_critico,veg_cost_medio
+    conductor,1,0.05,Poda de vegetación que amenaza la red,2.5,Poda,0.55,S1.1,REFERENCE,400000,250000,150000
+    conductor,20,0.05,Tala de vegetación crítica que amenaza la red,4,Tala,0.55,S1.2,REFERENCE,400000,400000,400000
+    recloser,20,1,Instalación de reconectador automático para seccionalización y reducción de tiempos de interrupción,8,Instalación de Reconectador,0.65,S2,REFERENCE,0,0,0
+    conductor,30,0.8,Reemplazo de conductor desnudo por cable cubierto para reducir contactos y fallas por vegetación,5,Instalación de Cable Cubierto,0.85,S3,REFERENCE,0,0,0
+    poles,15,0.1,Reemplazo o upgrade de aisladores para mejorar resistencia al flameo y contaminación,3,Reforzamiento de Aisladores,0.45,S4.1,REFERENCE,0,0,0
+    poles,20,0.08,Mejora del sistema de puesta a tierra para reducir sobretensiones y mejorar protección,4,Reforzamiento Puesta a Tierra,0.4,S4.2,REFERENCE,0,0,0
+    poles,15,0.12,Instalación de pararrayos/descargadores para proteger equipos contra sobretensiones atmosféricas,2.5,Instalación Descargadores de Sobretensión,0.5,S4.3,REFERENCE,0,0,0
+    conductor,25,0.3,Instalación de cable de guarda para protección contra descargas atmosféricas directas,4,Instalación Cable de Guarda,0.5,S4.4,REFERENCE,0,0,0
+    '''
+}

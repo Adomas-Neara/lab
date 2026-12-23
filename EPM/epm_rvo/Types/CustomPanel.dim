@@ -1,0 +1,410 @@
+// @dim=0.1
+
+class_extension(~CustomPanel,
+
+  u_budget_executive_section: formula(
+     ui_properties_panel("Resumen Ejecutivo del Portafolio",
+        ui_properties_row("Inversión", text_unit(model().u_active_proposals_cost / 1000000, "", 2) & " MM"),
+        ui_properties_row("Beneficio por Reducción del Riesgo Anual", text_unit(model().u_active_proposals_risk_reduction / 1000000, "", 2) & " MM (" & text_unit(model().u_portfolio_risk_reduction_pct * 100, "", 1) & "%)"),
+        ui_properties_row("Beneficio VPN", text_unit(model().u_active_proposals_npv_benefit / 1000000, "", 2) & " MM"),
+        ui_properties_row("BCR del Portafolio", text_unit(model().u_portfolio_bcr, "", 2)),
+        ui_properties_row("Tiempo de Ejecución", text_unit(model().u_portfolio_execution_hours / 160, "", 1) & " meses")
+      )
+  ),
+
+  u_budget_impact_section: formula(
+    ui_properties_panel("Impacto de Intervenciones (MM COP)",
+       ui_properties_row("Riesgo Base",
+         ui_layout_vertical(
+           ui_input_suggest(model(), "u_budget_risk_base", list("Actual", "Futuro"))
+         )
+       ),
+       ui_properties_row("Riesgo " & if(model().u_budget_risk_base = "Futuro", "Proyectado", "Actual") & " Sin Intervención",
+         text_unit(model().u_budget_base_risk / 1000000, "", 2)),
+       ui_properties_row("Beneficio por Propuestas Activas",
+         text_unit(model().u_active_proposals_risk_reduction / 1000000, "", 2)),
+       ui_properties_row("Riesgo Con Intervenciones",
+         text_unit(model().u_risk_with_interventions / 1000000, "", 2)),
+       ui_properties_row("Beneficio VPN Propuestas Activas (" & text_unit(model().u_risk_engine.u_analysis_horizon_years, "", 0) & " años, " & text_unit(model().u_risk_engine.u_discount_rate * 100, "", 0) & "%)",
+          text_unit(model().u_active_proposals_npv_benefit / 1000000, "", 2)),
+     )
+  ),
+
+  u_budget_infra_executive: formula(
+    ui_properties_panel("Resumen Infraestructura",
+      ui_properties_row("Inversión", text_unit(model().u_active_proposals_cost_infra / 1000000, "", 2) & " MM"),
+      ui_properties_row("Beneficio Reducción Riesgo", text_unit(model().u_active_proposals_risk_reduction_infra / 1000000, "", 2) & " MM"),
+      ui_properties_row("Beneficio VPN", text_unit(model().u_active_proposals_npv_benefit_infra / 1000000, "", 2) & " MM"),
+      ui_properties_row("BCR Infraestructura", text_unit(model().u_portfolio_bcr_infra, "", 2)),
+      ui_properties_row("Tiempo de Ejecución", text_unit(model().u_portfolio_execution_hours_infra / 160, "", 1) & " meses")
+    )
+  ),
+
+  u_budget_infra_proposals_table: formula(
+    ui_properties_panel("Propuestas Infraestructura (MM COP)",
+      ui_collection_report(
+        items: model().u_budget_proposals_infra,
+        field_names: list("nombre","escenario","nombre_escenario","activo","u_orden_ejecucion","u_cantidad_postes","cantidad_vanos",
+        "u_costo_intervencion_millones","u_costo_npv_millones","u_beneficio_millones","u_beneficio_npv_millones","u_bcr_mayor_mejor","u_tiempo_ejecucion_h")
+      )
+    )
+  ),
+
+  u_budget_infra_summary: formula(
+    ui_properties_panel("Presupuesto Infraestructura",
+      ui_properties_row("Presupuesto (MM COP)",
+        ui_layout_vertical(ui_input_slider(model(), "u_budget_infra_mm", min: 0, max: 300, step: 5))
+      ),
+      ui_properties_row("Costo Activas", text_unit(model().u_active_proposals_cost_infra / 1000000, "", 2) & " MM"),
+      ui_properties_row("Restante", text_unit(model().u_budget_infra_remaining / 1000000, "", 2) & " MM")
+    )
+  ),
+
+  u_budget_proposals_table: formula(
+    ui_properties_panel("Propuestas de Intervención (Costos en MM COP, BCR: Mayor es Mejor)",
+        ui_collection_report(
+          items: model().u_budget_proposals,
+          field_names: list("nombre","escenario","nombre_escenario", "creador", "activo", "u_orden_ejecucion","u_cantidad_postes", "cantidad_vanos", 
+          "u_costo_intervencion_millones", "u_costo_npv_millones", "u_beneficio_millones", "u_beneficio_npv_millones","u_bcr_mayor_mejor", "u_tiempo_ejecucion_h")
+        )
+      )
+  ),
+
+  u_budget_summary_section: formula(
+    ui_properties_panel("Presupuesto",
+      ui_properties_row("Presupuesto Vegetación (MM COP)",
+        ui_layout_vertical(
+            ui_input_slider(model(), "u_budget_veg_mm", min: 0, max: 300, step: 5)
+                      )
+                      ),
+                      ui_properties_row("Costo Veg Activas", text_unit(model().u_active_proposals_cost_veg / 1000000, "", 2) & " MM"),
+                      ui_properties_row("Restante Veg", text_unit(model().u_budget_veg_remaining / 1000000, "", 2) & " MM"),
+                      ui_properties_row("Presupuesto Infraestructura (MM COP)",
+                          ui_layout_vertical(
+                              ui_input_slider(model(), "u_budget_infra_mm", min: 0, max: 300, step: 5)
+                          )
+                      ),
+            ui_properties_row("Costo Infra Activas", text_unit(model().u_active_proposals_cost_infra / 1000000, "", 2) & " MM"),
+            ui_properties_row("Restante Infra", text_unit(model().u_budget_infra_remaining / 1000000, "", 2) & " MM"),
+               ui_properties_row("Costo Propuestas Activas", text_unit(model().u_active_proposals_cost / 1000000, "", 2) & " MM"),
+               ui_properties_row("Presupuesto Restante", text_unit(model().u_budget_remaining / 1000000, "", 2) & " MM"),
+               ui_properties_row("Utilización", text_unit(model().u_budget_utilization * 100, "", 1) & "%"),
+               if(model().u_budget_remaining < 0,
+              ui_button("PRESUPUESTO EXCEDIDO por " & text_unit(-model().u_budget_remaining / 1000000, "", 2) & " MM",
+                do(make_field_mutation(model(), u_total_budget_mm: model().u_total_budget_mm)),
+                mode: "violent"
+              ),
+              ui_mixed("")
+              )
+             )
+  ),
+
+  u_budget_veg_executive: formula(
+    ui_properties_panel("Resumen Vegetación",
+      ui_properties_row("Inversión", text_unit(model().u_active_proposals_cost_veg / 1000000, "", 2) & " MM"),
+      ui_properties_row("Beneficio Reducción Riesgo", text_unit(model().u_active_proposals_risk_reduction_veg / 1000000, "", 2) & " MM"),
+      ui_properties_row("Beneficio VPN", text_unit(model().u_active_proposals_npv_benefit_veg / 1000000, "", 2) & " MM"),
+      ui_properties_row("BCR Vegetación", text_unit(model().u_portfolio_bcr_veg, "", 2)),
+      ui_properties_row("Tiempo de Ejecución", text_unit(model().u_portfolio_execution_hours_veg / 160, "", 1) & " meses")
+    )
+  ),
+
+  u_budget_veg_impact_section: formula(
+    ui_properties_panel("Impacto de Intervenciones Vegetación (MM COP)",
+      ui_properties_row("Riesgo Base",
+        ui_layout_vertical(
+          ui_input_suggest(model(), "u_budget_veg_risk_base", list("Actual", "Futuro"))
+        )
+      ),
+      ui_properties_row("Riesgo Vegetación " & if(model().u_budget_veg_risk_base = "Futuro", "Proyectado", "Actual") & " Sin Intervención",
+        text_unit(model().u_budget_veg_base_risk / 1000000, "", 2)),
+      ui_properties_row("Beneficio por Propuestas Activas",
+        text_unit(model().u_active_proposals_risk_reduction_veg / 1000000, "", 2)),
+      ui_properties_row("Riesgo Con Intervenciones",
+        text_unit((model().u_budget_veg_base_risk - model().u_active_proposals_risk_reduction_veg) / 1000000, "", 2)),
+      ui_properties_row("Beneficio VPN Propuestas Activas (" & text_unit(model().u_risk_engine.u_analysis_horizon_years, "", 0) & " años, " & text_unit(model().u_risk_engine.u_discount_rate * 100, "", 0) & "%)",
+        text_unit(model().u_active_proposals_npv_benefit_veg / 1000000, "", 2))
+    )
+  ),
+
+  u_budget_veg_proposals_table: formula(
+    ui_properties_panel("Propuestas Vegetación (MM COP)",
+      ui_collection_report(
+        items: model().u_budget_proposals_veg,
+        field_names: list("nombre","escenario","nombre_escenario","activo","u_orden_ejecucion","cantidad_vanos",
+        "u_costo_intervencion_millones","u_costo_npv_millones","u_beneficio_millones","u_beneficio_npv_millones","u_bcr_mayor_mejor","u_tiempo_ejecucion_h")
+      )
+    )
+  ),
+
+  u_budget_veg_summary: formula(
+    ui_properties_panel("Presupuesto Vegetación",
+      ui_properties_row("Presupuesto (MM COP)",
+        ui_layout_vertical(ui_input_slider(model(), "u_budget_veg_mm", min: 0, max: 300, step: 5))
+      ),
+      ui_properties_row("Costo Activas", text_unit(model().u_active_proposals_cost_veg / 1000000, "", 2) & " MM"),
+      ui_properties_row("Restante", text_unit(model().u_budget_veg_remaining / 1000000, "", 2) & " MM")
+    )
+  ),
+
+  u_futuro_horizon_section: formula(
+    ui_properties_row("Horizonte de Proyección",
+        ui_layout_vertical(
+          ui_input_suggest(model(), "u_projection_horizon", list("1 Año", "3 Años", "5 Años"))
+        )
+      )
+  ),
+
+  u_futuro_reactive_cost_section: formula(
+    ui_layout_vertical(
+        ui_properties_panel("Costo Reparación Reactiva Actual (MM COP/Año)",
+          ui_properties_row("Postes", text_unit(model().u_annual_reactive_cost_poles / 1000000, "", 2)),
+          ui_properties_row("Dispositivos", text_unit(model().u_annual_reactive_cost_devices / 1000000, "", 2)),
+          ui_properties_row("Conductores", text_unit(model().u_annual_reactive_cost_spans / 1000000, "", 2)),
+          ui_properties_row("TOTAL", text_unit(model().u_annual_reactive_cost / 1000000, "", 2))
+        ),
+        if(model().u_projection_horizon <> null,
+          ui_properties_panel("Costo Reparación Reactiva Proyectado - " & model().u_projection_horizon & " (MM COP/Año)",
+            ui_properties_row("Postes", text_unit(model().u_annual_reactive_cost_poles_projected / 1000000, "", 2)),
+            ui_properties_row("Dispositivos", text_unit(model().u_annual_reactive_cost_devices_projected / 1000000, "", 2)),
+            ui_properties_row("Conductores", text_unit(model().u_annual_reactive_cost_spans_projected / 1000000, "", 2)),
+            ui_properties_row("TOTAL", text_unit(model().u_annual_reactive_cost_projected / 1000000, "", 2))
+          ),
+          ui_mixed("")
+        )
+      )
+  ),
+
+  u_futuro_risk_actual_section: formula(
+    ui_properties_panel("Riesgo Actual (MM COP)",
+        ui_properties_row("Vegetación", text_unit((model().u_total_risk_vegetation_hist + model().u_total_risk_vegetation_cond) / 1000000, "", 2)),
+        ui_properties_row("Infraestructura", text_unit((model().u_total_risk_infrastructure_hist + model().u_total_risk_infrastructure_cond) / 1000000, "", 2)),
+        ui_properties_row("Equipos", text_unit((model().u_total_risk_equipment_hist + model().u_total_risk_equipment_cond) / 1000000, "", 2)),
+        ui_properties_row("Atmosférico", text_unit(model().u_total_risk_atmospheric / 1000000, "", 2)),
+        ui_properties_row("Fauna", text_unit(model().u_total_risk_fauna / 1000000, "", 2)),
+        ui_properties_row("Desconocida", text_unit(model().u_total_risk_unknown / 1000000, "", 2)),
+        ui_properties_row("Operativa", text_unit(model().u_total_risk_operational / 1000000, "", 2)),
+        ui_properties_row("Otros", text_unit(model().u_total_risk_other / 1000000, "", 2)),
+        ui_properties_row("TOTAL", text_unit(model().u_total_risk_actual / 1000000, "", 2))
+      )
+  ),
+
+  u_futuro_risk_projected_section: formula(
+    if(model().u_projection_horizon <> null,
+        ui_layout_vertical(
+          ui_properties_panel("Riesgo Proyectado - " & model().u_projection_horizon & " (MM COP)",
+            ui_properties_row("Vegetación", text_unit(model().u_total_risk_vegetation_projected / 1000000, "", 2)),
+            ui_properties_row("Atmosférico", text_unit(model().u_total_risk_atmospheric_projected / 1000000, "", 2)),
+            ui_properties_row("Infraestructura", text_unit(model().u_total_risk_infrastructure_projected / 1000000, "", 2)),
+            ui_properties_row("Equipos", text_unit(model().u_total_risk_equipment_projected / 1000000, "", 2)),
+            ui_properties_row("Fauna", text_unit(model().u_total_risk_fauna_projected / 1000000, "", 2)),
+            ui_properties_row("Desconocida", text_unit(model().u_total_risk_unknown_projected / 1000000, "", 2)),
+            ui_properties_row("Operativa", text_unit(model().u_total_risk_operational_projected / 1000000, "", 2)),
+            ui_properties_row("Otros", text_unit(model().u_total_risk_other_projected / 1000000, "", 2)),
+            ui_properties_row("TOTAL", text_unit(model().u_total_risk_projected / 1000000, "", 2))
+          ),
+          if(u_futuro_row,
+            ui_button("Guardar Proyección",
+              do(
+                make_field_mutation(u_futuro_row,
+                  u_vegetation: model().u_total_risk_vegetation_projected,
+                  u_vegetation_hist: model().u_total_risk_vegetation_hist,
+                  u_vegetation_cond: if(model().u_projection_horizon = "3 Años", model().u_total_risk_vegetation_cond_3y,
+                    if(model().u_projection_horizon = "5 Años", model().u_total_risk_vegetation_cond_5y,
+                      model().u_total_risk_vegetation_cond_12m)),
+                  u_atmospheric: model().u_total_risk_atmospheric_projected,
+                  u_infrastructure: model().u_total_risk_infrastructure_projected,
+                  u_infrastructure_hist: model().u_total_risk_infrastructure_hist_projected,
+                  u_infrastructure_cond: model().u_total_risk_infrastructure_cond_projected,
+                  u_equipment: model().u_total_risk_equipment_projected,
+                  u_equipment_hist: model().u_total_risk_equipment_hist_projected,
+                  u_equipment_cond: model().u_total_risk_equipment_cond_projected,
+                  u_fauna: model().u_total_risk_fauna_projected,
+                  u_unknown: model().u_total_risk_unknown_projected,
+                  u_operational: model().u_total_risk_operational_projected,
+                  u_other: model().u_total_risk_other_projected
+                )
+              ),
+              mode: "primary"
+            ),
+            ui_mixed("Fila Futuro no encontrada en risk_comparison")
+          )
+        ),
+        ui_mixed("Seleccione un horizonte de proyección")
+      )
+  ),
+
+  u_futuro_row: formula(
+    find(model().risk_comparison, model().risk_comparison[].snapshot_type = "Futuro")
+  ),
+
+  u_rvo_budget_panel_infra: public_formula(
+    ui_panel("RVO - Presupuesto Infraestructura",
+       ui_layout_vertical(
+        u_budget_infra_executive,
+        u_budget_infra_summary,
+        u_budget_impact_section,
+        u_budget_infra_proposals_table
+    )
+    )
+  ),
+
+  u_rvo_budget_panel_veg: public_formula(
+    ui_panel("RVO - Presupuesto Vegetación",
+       ui_layout_vertical(
+        u_budget_veg_executive,
+        u_budget_veg_summary,
+        u_budget_veg_impact_section,
+        u_budget_veg_proposals_table
+    )
+    )
+  ),
+
+  u_rvo_futuro_panel: public_formula(
+    ui_panel("RVO - Proyección Futuro",
+        ui_layout_vertical(
+          u_futuro_horizon_section,
+          u_futuro_risk_actual_section,
+          u_futuro_risk_projected_section,
+          u_futuro_reactive_cost_section,
+        )
+      )
+  ),
+
+  u_rvo_risk_panel: public_formula(
+    ui_panel("RVO - Riesgo Actual de Infraestructura",
+        ui_layout_vertical(
+          ui_properties_panel("Resumen de Riesgo",
+          ui_properties_row("Impacto Monetario Histórico (COP)", text_unit(model().u_total_monetary_impact / 1000000, "", 2) & " MM"),
+          ui_properties_row("Riesgo por Condición (COP)", text_unit((model().u_total_risk_vegetation_cond + model().u_total_risk_infrastructure_cond + model().u_total_risk_equipment_cond) / 1000000, "", 2) & " MM"),
+          ui_properties_row("Riesgo Total (COP)", text_unit(model().u_total_risk_actual / 1000000, "", 2) & " MM"),
+          ui_properties_row("Pérdida Anual Esperada (COP) [5% PENDIENTE EPM]", text_unit(model().u_total_annual_expected_loss / 1000000, "", 2) & " MM"),
+          ui_properties_row("Total Clientes Afectados", text_unit(model().u_total_customers, "", 0))
+        ),
+          ui_properties_panel("Composición del Riesgo (MM COP)",
+            ui_properties_table(
+              make_props(
+                "Vegetación – Histórico", text_unit(model().u_total_risk_vegetation_hist / 1000000, "", 2),
+                "Vegetación – Condición", text_unit(model().u_total_risk_vegetation_cond / 1000000, "", 2),
+                "Vegetación – Total", text_unit((model().u_total_risk_vegetation_hist + model().u_total_risk_vegetation_cond) / 1000000, "", 2),
+                "Infraestructura – Histórico", text_unit(model().u_total_risk_infrastructure_hist / 1000000, "", 2),
+                "Infraestructura – Condición", text_unit(model().u_total_risk_infrastructure_cond / 1000000, "", 2),
+                "Infraestructura – Total", text_unit((model().u_total_risk_infrastructure_hist + model().u_total_risk_infrastructure_cond) / 1000000, "", 2),
+                "Equipos – Histórico", text_unit(model().u_total_risk_equipment_hist / 1000000, "", 2),
+                "Equipos – Condición", text_unit(model().u_total_risk_equipment_cond / 1000000, "", 2),
+                "Equipos – Total", text_unit((model().u_total_risk_equipment_hist + model().u_total_risk_equipment_cond) / 1000000, "", 2),
+                "Descargas Atmosféricas", text_unit(model().u_total_risk_atmospheric / 1000000, "", 2),
+                "Otros", text_unit(model().u_total_risk_other / 1000000, "", 2),
+                "TOTAL Histórico", text_unit(model().u_total_monetary_impact / 1000000, "", 2),
+                "TOTAL Condición", text_unit((model().u_total_risk_vegetation_cond + model().u_total_risk_infrastructure_cond + model().u_total_risk_equipment_cond + model().u_total_risk_atmospheric_cond) / 1000000, "", 2),
+                "TOTAL", text_unit(model().u_total_risk_actual / 1000000, "", 2)
+              )
+            )
+          ),
+          ui_properties_panel("Detalle por Sección de Corte",
+           ui_properties_row("Riesgo Actual", ui_button("Abrir", launch_report("epm_rvo~Secciones de Corte"))),
+           ui_properties_row("Proyección de Riesgo", ui_button("Abrir", launch_report("epm_rvo~Proyección de Riesgo")))
+           )))
+    
+  ),
+
+  u_rvo_submanager_panel: public_formula(
+    let(
+                selected_scenario: find(model().intervention_scenarios,
+              model().intervention_scenarios[].scenario_id = if(substring(model().u_new_proposal_scenario, 2, 3) = ".", substring(model().u_new_proposal_scenario, 0, 4), substring(model().u_new_proposal_scenario, 0, 2))),
+                next_slot: find(model().propuesta_intervencion,
+              or(model().propuesta_intervencion[].nombre = null, model().propuesta_intervencion[].nombre = "")),
+                selected_poles: filter(model().Poles, model().Poles[].selected = true),
+                selected_spans: filter(model().Spans, model().Spans[].selected = true),
+    
+            ui_panel("RVO - Gestión de Intervenciones",
+              ui_layout_vertical(
+                ui_properties_panel("Crear Propuesta",
+                  ui_properties_row("Nombre Propuesta",
+                    ui_layout_vertical(
+                      ui_input_text(model(), "u_new_proposal_name", multiline: false)
+                    )
+                  ),
+                  ui_properties_row("Creador",
+                    ui_layout_vertical(
+                      ui_input_text(model(), "u_new_proposal_creator", multiline: false)
+                    )
+                  ),
+                  ui_properties_row("Escenario",
+                    ui_layout_vertical(
+                     ui_input_suggest(model(), "u_new_proposal_scenario",
+          broadcast(s: model().intervention_scenarios, s.scenario_id & " - " & s.name))
+                    )
+                  ),
+                  if(selected_scenario <> null,
+                    ui_properties_row("Descripción",
+                      selected_scenario.name & ": " & selected_scenario.description),
+                    ui_mixed("")
+                  ),
+                  ui_properties_row("Seleccionados",
+                    text_unit(len(selected_poles), "", 0) & " postes, " &
+                    text_unit(len(selected_spans), "", 0) & " vanos"
+                  ),
+                  if(and(model().u_new_proposal_name <> null, model().u_new_proposal_scenario <> null, next_slot <> null),
+                    ui_button("Crear Propuesta con Selección",
+                      do(
+                          make_field_mutation(next_slot,
+                            nombre: model().u_new_proposal_name,
+                            escenario: if(substring(model().u_new_proposal_scenario, 2, 3) = ".", substring(model().u_new_proposal_scenario, 0, 4), substring(model().u_new_proposal_scenario, 0, 2)),
+                            creador: model().u_new_proposal_creator,
+                            estado: "Borrador",
+                            u_pole_ids: "," & text_join(",", true, broadcast(p: selected_poles, p.id & "")) & ",",
+                            u_span_ids: "," & text_join(",", true, broadcast(sp: selected_spans, sp.id & "")) & ","
+                          ),
+                          broadcast(p: selected_poles, make_field_mutation(p, selected: false)),
+                          broadcast(sp: selected_spans, make_field_mutation(sp, selected: false))
+                        ),
+                      mode: "primary"
+                    ),
+                    ui_mixed(if(next_slot = null, "No hay slots disponibles", "Complete nombre y escenario"))
+                    )
+                    ),
+                ui_properties_panel("Propuestas Creadas",
+                  ui_accordion(
+                    broadcast(prop: filter(model().propuesta_intervencion,
+                          and(model().propuesta_intervencion[].nombre <> null,
+                              model().propuesta_intervencion[].nombre <> "",
+                              model().propuesta_intervencion[].nombre <> "Restante")),
+                      ui_accordion_item(
+                            prop.nombre & " (" & prop.escenario & ") - " & prop.creador,
+                            ui_layout_vertical(
+                              ui_properties_table(
+                                make_props(
+                                  "Estado", prop.estado,
+                                  "Postes", prop.u_cantidad_postes,
+                                  "Vanos", prop.cantidad_vanos,
+                                  "Costo de Intervención", text_unit(prop.u_total_cost / 1000000, "", 2) & " MM",
+                                  "Beneficio por Reducción del Riesgo", text_unit(prop.u_risk_reduction / 1000000, "", 2) & " MM",
+                                  "Beneficio VPN", text_unit(prop.u_npv_benefit / 1000000, "", 2) & " MM",
+                                  "BCR", text_unit(prop.u_bcr, "", 2),
+                                  "Tiempo Est. (h)", text_unit(prop.u_tiempo_ejecucion_h, "", 1)
+                                )
+                              ),
+                              ui_button("Eliminar Propuesta",
+                                do(
+                                    make_field_mutation(prop,
+                                                      nombre: "",
+                                                      escenario: "",
+                                                      creador: "",
+                                                      estado: "",
+                                                      u_pole_ids: "",
+                                                      u_span_ids: ""
+                                                    )
+                                  ),
+                                mode: "violent"
+                              )
+                            )
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          )
+  ),
+)

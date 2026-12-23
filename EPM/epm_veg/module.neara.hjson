@@ -1,0 +1,15 @@
+{
+  organization_module_ref: null
+  title: "epm_veg"
+  key: "epm_veg"
+  description: ""
+  lock: "unlocked"
+  language_enhancement_config: {
+    language_enhancements: [
+      "eval-err"
+      "nac"
+      "field-err"
+    ]
+  }
+  translation_data_table: null
+}

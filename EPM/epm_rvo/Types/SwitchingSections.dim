@@ -1,0 +1,519 @@
+// @dim=0.1
+
+class(SwitchingSections,
+
+  avg_demand_kw: public_formula(
+    let(events: filter(model().dt_outage_events, model().dt_outage_events[].equipo_afectado_open= section_id),
+      if(sum(events[].duracion) = 0, 0,
+        sum(events[].uiti) / sum(events[].duracion)))
+  ),
+
+  avg_outage_duration_hours: public_formula(
+    let(events: filter(model().dt_outage_events, model().dt_outage_events[].equipo_afectado_open = section_id),
+         if(len(events) = 0, 0,
+           sum(events[].duracion) / len(events)))
+  ),
+
+  customers_affected: public_formula(
+    let(events: filter(model().dt_outage_events, model().dt_outage_events[].equipo_afectado_open = section_id),
+          if(len(events) = 0, 0,
+            sum(events[].cant_clientes_afectados) / len(events)))
+  ),
+
+  section_id: public_property(text()),
+
+  u_annual_expected_loss: formula(
+    u_section_monetary_impact * 0.05
+  ),
+
+  u_bcr_s1_1: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S1.1"),
+        if(s = null, 0,
+          let(
+            cost: not_null(s).veg_cost_critico * u_veg_critico
+                + not_null(s).veg_cost_alto * u_veg_alto
+                + not_null(s).veg_cost_medio * u_veg_medio,
+            benefit: u_npv_risk * not_null(s).risk_reduction,
+            if(cost = 0, 0, benefit / cost)
+          )
+        )
+      )
+  ),
+
+  u_bcr_s1_2: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S1.2"),
+        if(s = null, 0,
+          let(
+            cost: not_null(s).veg_cost_critico * u_veg_critico
+                + not_null(s).veg_cost_alto * u_veg_alto
+                + not_null(s).veg_cost_medio * u_veg_medio,
+            benefit: u_npv_risk * not_null(s).risk_reduction,
+            if(cost = 0, 0, benefit / cost)
+          )
+        )
+      )
+  ),
+
+  u_bcr_s2: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S2"),
+      if(or(s = null, u_npv_risk = 0), 0,
+        let(cost: s.cost_factor * u_npv_risk,
+          benefit: u_npv_risk * s.risk_reduction,
+          if(cost = 0, 0, benefit / cost)
+        )
+      )
+    )
+  ),
+
+  u_bcr_s3: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S3"),
+      if(or(s = null, u_npv_risk = 0), 0,
+        let(cost: s.cost_factor * u_npv_risk,
+          benefit: u_npv_risk * s.risk_reduction,
+          if(cost = 0, 0, benefit / cost)
+        )
+      )
+    )
+  ),
+
+  u_bcr_s4_1: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S4.1"),
+      if(or(s = null, u_npv_risk = 0), 0,
+        let(cost: s.cost_factor * u_npv_risk,
+          benefit: u_npv_risk * s.risk_reduction,
+          if(cost = 0, 0, benefit / cost)
+        )
+      )
+    )
+  ),
+
+  u_bcr_s4_2: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S4.2"),
+      if(or(s = null, u_npv_risk = 0), 0,
+        let(cost: s.cost_factor * u_npv_risk,
+          benefit: u_npv_risk * s.risk_reduction,
+          if(cost = 0, 0, benefit / cost)
+        )
+      )
+    )
+  ),
+
+  u_bcr_s4_3: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S4.3"),
+      if(or(s = null, u_npv_risk = 0), 0,
+        let(cost: s.cost_factor * u_npv_risk,
+          benefit: u_npv_risk * s.risk_reduction,
+          if(cost = 0, 0, benefit / cost)
+        )
+      )
+    )
+  ),
+
+  u_bcr_s4_4: formula(
+    let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = "S4.4"),
+      if(or(s = null, u_npv_risk = 0), 0,
+        let(cost: s.cost_factor * u_npv_risk,
+          benefit: u_npv_risk * s.risk_reduction,
+          if(cost = 0, 0, benefit / cost)
+        )
+      )
+    )
+  ),
+
+  u_cond_equipment: formula(
+    let(device_poles: filter(u_section_poles, u_section_poles[].u_device_type <> null),
+        let(devices_fp: filter(device_poles, device_poles[].u_device_failure_probability <> null),
+          if(len(devices_fp) = 0, 0, sum(devices_fp[].u_device_failure_probability) / len(devices_fp))
+        )
+      )
+  ),
+
+  u_cond_infrastructure: formula(
+    let(
+        poles_fp: filter(u_section_poles, u_section_poles[].u_failure_probability <> null),
+        spans_fp: filter(u_section_spans, u_section_spans[].u_failure_probability <> null),
+        if(len(poles_fp) + len(spans_fp) = 0, 0,
+          (sum(poles_fp[].u_failure_probability) + sum(spans_fp[].u_failure_probability)) / (len(poles_fp) + len(spans_fp)))
+      )
+  ),
+
+  u_cond_total: formula(
+    u_cond_vegetation + u_cond_infrastructure + u_cond_equipment
+  ),
+
+  u_cond_vegetation: formula(
+    if(u_veg_spans_count > 0,
+        u_veg_critico / u_veg_spans_count,
+        (u_cond_infrastructure + u_cond_equipment) / 2)
+  ),
+
+  u_cond_vegetation_12m: formula(
+    if(u_veg_spans_count > 0,
+        u_veg_critico_12m / u_veg_spans_count,
+        (u_cond_infrastructure + u_cond_equipment) / 2)
+  ),
+
+  u_cond_vegetation_3y: formula(
+    if(u_veg_spans_count > 0,
+        u_veg_critico_3y / u_veg_spans_count,
+        (u_cond_infrastructure + u_cond_equipment) / 2)
+  ),
+
+  u_cond_vegetation_5y: formula(
+    if(u_veg_spans_count > 0,
+        u_veg_critico_5y / u_veg_spans_count,
+        (u_cond_infrastructure + u_cond_equipment) / 2)
+  ),
+
+  u_cost_per_critical_tree: formula(
+    let(tariffs: model().regulatory_tariffs,
+        find(tariffs[].value, tariffs[].parameter = "cost_per_critical_tree"))
+  ),
+
+  u_hist_group_ch: formula(
+    let(events: filter(u_section_events, or(
+       u_section_events[].codigo_causa_apertura = "20",
+       u_section_events[].codigo_causa_apertura = "50",
+       u_section_events[].codigo_causa_apertura = "3",
+       u_section_events[].codigo_causa_apertura = "4",
+       u_section_events[].codigo_causa_apertura = "7",
+       u_section_events[].codigo_causa_apertura = "8",
+       u_section_events[].codigo_causa_apertura = "10",
+       u_section_events[].codigo_causa_apertura = "14",
+       u_section_events[].codigo_causa_apertura = "27",
+       u_section_events[].codigo_causa_apertura = "12",
+       u_section_events[].codigo_causa_apertura = "13",
+       u_section_events[].codigo_causa_apertura = "100",
+       u_section_events[].codigo_causa_apertura = "108")),
+       sum(broadcast(e: events, e.cant_clientes_afectados * e.duracion))
+     )
+  ),
+
+  u_npv_risk: formula(
+    let(r: model().u_risk_engine.u_discount_rate,
+      n: model().u_risk_engine.u_analysis_horizon_years,
+      if(r = 0, u_annual_expected_loss * n,
+        u_annual_expected_loss * (1 - (1 + r) ^ (0 - n)) / r
+      )
+    )
+  ),
+
+  u_risk_atmospheric: public_formula(
+    let(events: filter(u_section_events, or(u_section_events[].codigo_causa_apertura = "23", 
+                                            u_section_events[].codigo_causa_apertura = "24")),
+        if(u_section_total_ch = 0, 0,
+          sum(broadcast(e: events, e.cant_clientes_afectados * e.duracion)) / u_section_total_ch * u_section_monetary_impact))
+  ),
+
+  u_risk_atmospheric_cond: public_formula(
+    0.01
+  ),
+
+  u_risk_atmospheric_projected: public_formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "atmospheric"),
+      u_risk_atmospheric * if(f = null, 1.0,
+        if(model().u_projection_horizon = "3 Años", f.factor_3y,
+          if(model().u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_risk_equipment: public_formula(
+    let(equip_ch: sum(broadcast(e: filter(u_section_events, or(u_section_events[].codigo_causa_apertura = "12", 
+                                                               u_section_events[].codigo_causa_apertura = "13", 
+                                                               u_section_events[].codigo_causa_apertura = "100", 
+                                                               u_section_events[].codigo_causa_apertura = "108")),
+                                                  e.cant_clientes_afectados * e.duracion)),
+        let(
+          h: if(u_section_total_ch = 0, 0, equip_ch / u_section_total_ch),
+          group_h: if(u_section_total_ch = 0, 0, u_hist_group_ch / u_section_total_ch),
+          c: if(u_cond_total = 0, 0.333, u_cond_equipment / u_cond_total),
+          (0.6 * h + 0.4 * c * group_h) * u_section_monetary_impact
+        )
+      )
+  ),
+
+  u_risk_equipment_cond: public_formula(
+    u_cond_equipment * u_section_monetary_impact
+  ),
+
+  u_risk_equipment_hist: public_formula(
+    let(equip_ch: sum(broadcast(e: filter(u_section_events, or(
+            u_section_events[].codigo_causa_apertura = "12",
+            u_section_events[].codigo_causa_apertura = "13",
+            u_section_events[].codigo_causa_apertura = "100",
+            u_section_events[].codigo_causa_apertura = "108")),
+          e.cant_clientes_afectados * e.duracion)),
+        if(u_section_total_ch = 0, 0,
+          equip_ch / u_section_total_ch * u_section_monetary_impact))
+  ),
+
+  u_risk_equipment_projected: public_formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "equipment"),
+      u_risk_equipment * if(f = null, 1.0,
+        if(model().u_projection_horizon = "3 Años", f.factor_3y,
+          if(model().u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_risk_fauna: public_formula(
+    let(events: filter(u_section_events, u_section_events[].codigo_causa_apertura = "22"),
+        if(u_section_total_ch = 0, 0,
+          sum(broadcast(e: events, e.cant_clientes_afectados * e.duracion)) / u_section_total_ch * u_section_monetary_impact))
+  ),
+
+  u_risk_infrastructure: public_formula(
+    let(infra_ch: sum(broadcast(e: filter(u_section_events, or(u_section_events[].codigo_causa_apertura = "3", 
+                                          u_section_events[].codigo_causa_apertura = "4", 
+                                          u_section_events[].codigo_causa_apertura = "7", 
+                                          u_section_events[].codigo_causa_apertura = "8", 
+                                          u_section_events[].codigo_causa_apertura = "10", 
+                                          u_section_events[].codigo_causa_apertura = "14", 
+                                          u_section_events[].codigo_causa_apertura = "27")), 
+                                     e.cant_clientes_afectados * e.duracion)),
+        let(
+          h: if(u_section_total_ch = 0, 0, infra_ch / u_section_total_ch),
+          group_h: if(u_section_total_ch = 0, 0, u_hist_group_ch / u_section_total_ch),
+          c: if(u_cond_total = 0, 0.333, u_cond_infrastructure / u_cond_total),
+          (0.6 * h + 0.4 * c * group_h) * u_section_monetary_impact
+        )
+      )
+  ),
+
+  u_risk_infrastructure_cond: public_formula(
+    u_cond_infrastructure * u_section_monetary_impact
+  ),
+
+  u_risk_infrastructure_hist: public_formula(
+    let(infra_ch: sum(broadcast(e: filter(u_section_events, or(
+            u_section_events[].codigo_causa_apertura = "3",
+            u_section_events[].codigo_causa_apertura = "4",
+            u_section_events[].codigo_causa_apertura = "7",
+            u_section_events[].codigo_causa_apertura = "8",
+            u_section_events[].codigo_causa_apertura = "10",
+            u_section_events[].codigo_causa_apertura = "14",
+            u_section_events[].codigo_causa_apertura = "27")),
+          e.cant_clientes_afectados * e.duracion)),
+        if(u_section_total_ch = 0, 0,
+          infra_ch / u_section_total_ch * u_section_monetary_impact))
+  ),
+
+  u_risk_infrastructure_projected: public_formula(
+    let(f: find(model().risk_projection_factors, model().risk_projection_factors[].front = "infrastructure"),
+      u_risk_infrastructure * if(f = null, 1.0,
+        if(model().u_projection_horizon = "3 Años", f.factor_3y,
+          if(model().u_projection_horizon = "5 Años", f.factor_5y, f.factor_1y))))
+  ),
+
+  u_risk_infrastructure_trend: formula(
+    let(
+        infra_events: filter(u_section_events, or(
+          u_section_events[].codigo_causa_apertura = "3",
+          u_section_events[].codigo_causa_apertura = "4",
+          u_section_events[].codigo_causa_apertura = "7",
+          u_section_events[].codigo_causa_apertura = "8",
+          u_section_events[].codigo_causa_apertura = "10",
+          u_section_events[].codigo_causa_apertura = "14",
+          u_section_events[].codigo_causa_apertura = "27")),
+        let(
+          years: unique(infra_events[].a_o),
+          let(
+            min_y: min(years),
+            ch_per_year: broadcast(y: years,
+              sum(broadcast(e: filter(infra_events, infra_events[].a_o = y),
+                e.cant_clientes_afectados * e.duracion))),
+            let(
+              points: broadcast(y: years, ch: ch_per_year,
+                vec2(y - min_y + 1, ch)),
+              let(
+                pf: fit_power_function(points),
+                next_x: max(years) - min_y + 2,
+                pf.a * next_x ^ pf.b
+              )
+            )
+          )
+        )
+      )
+  ),
+
+  u_risk_operational: public_formula(
+    let(events: filter(u_section_events, or(u_section_events[].codigo_causa_apertura = "17", 
+                                             u_section_events[].codigo_causa_apertura = "26", 
+                                             u_section_events[].codigo_causa_apertura = "38", 
+                                             u_section_events[].codigo_causa_apertura = "51", 
+                                             u_section_events[].codigo_causa_apertura = "52", 
+                                             u_section_events[].codigo_causa_apertura = "54", 
+                                             u_section_events[].codigo_causa_apertura = "58", 
+                                             u_section_events[].codigo_causa_apertura = "107", 
+                                             u_section_events[].codigo_causa_apertura = "109", 
+                                             u_section_events[].codigo_causa_apertura = "110")),
+        if(u_section_total_ch = 0, 0,
+          sum(broadcast(e: events, e.cant_clientes_afectados * e.duracion)) / u_section_total_ch * u_section_monetary_impact))
+  ),
+
+  u_risk_other: public_formula(
+    u_section_monetary_impact - u_risk_vegetation_hist - u_risk_atmospheric - u_risk_infrastructure_hist - u_risk_equipment_hist - u_risk_fauna - u_risk_unknown - u_risk_operational
+  ),
+
+  u_risk_total_current: public_formula(
+    u_risk_vegetation_cond + u_risk_infrastructure_cond + u_risk_equipment_cond + u_risk_atmospheric_cond
+  ),
+
+  u_risk_total_projected: public_formula(
+    u_risk_vegetation_projected + u_risk_infrastructure_projected + u_risk_equipment_projected + u_risk_atmospheric_projected
+  ),
+
+  u_risk_unknown: public_formula(
+    let(events: filter(u_section_events, or(u_section_events[].codigo_causa_apertura = "21", 
+                                            u_section_events[].codigo_causa_apertura = "28", 
+                                            u_section_events[].codigo_causa_apertura = "29")),
+        if(u_section_total_ch = 0, 0,
+          sum(broadcast(e: events, e.cant_clientes_afectados * e.duracion)) / u_section_total_ch * u_section_monetary_impact))
+  ),
+
+  u_risk_vegetation: public_formula(
+    let(veg_ch: sum(broadcast(e: filter(u_section_events, or(u_section_events[].codigo_causa_apertura = "20",
+                                                             u_section_events[].codigo_causa_apertura = "50")),
+                                        e.cant_clientes_afectados * e.duracion)),
+       let(
+         h: if(u_section_total_ch = 0, 0, veg_ch / u_section_total_ch),
+         group_h: if(u_section_total_ch = 0, 0, u_hist_group_ch / u_section_total_ch),
+         c: if(u_cond_total = 0, 0.333, u_cond_vegetation / u_cond_total),
+         (0.6 * h + 0.4 * c * group_h) * u_section_monetary_impact
+       )
+     )
+  ),
+
+  u_risk_vegetation_cond: public_formula(
+    let(tariffs: model().regulatory_tariffs,
+        p_crit: find(tariffs[].value, tariffs[].parameter = "p_outage_critical_tree"),
+        p_alto: find(tariffs[].value, tariffs[].parameter = "p_outage_high_tree"),
+        if(or(p_crit = null, p_alto = null), 0.0,
+          sum(broadcast(v: u_veg_section_entities,
+            let(nc: if(v.actual_survey_critico = null, 0.0, v.actual_survey_critico),
+                na: if(v.actual_survey_alto = null, 0.0, v.actual_survey_alto),
+                1 - (1 - p_crit) ^ nc * (1 - p_alto) ^ na)))
+          * u_section_monetary_impact))
+  ),
+
+  u_risk_vegetation_cond_after: formula(
+    let(p_crit: model().u_p_outage_critical_tree,
+          p_alto: model().u_p_outage_high_tree,
+          cleared: model().u_s1_cleared_keys,
+        if(or(p_crit = null, p_alto = null), 0.0,
+          sum(broadcast(v: u_veg_section_entities,
+            if(index_of(cleared, v.global_id) >= 0, 0.0,
+              let(nc: if(v.actual_survey_critico = null, 0.0, v.actual_survey_critico),
+                  na: if(v.actual_survey_alto = null, 0.0, v.actual_survey_alto),
+                1 - (1 - p_crit) ^ nc * (1 - p_alto) ^ na))))
+          * u_section_monetary_impact))
+  ),
+
+  u_risk_vegetation_cond_projected: public_formula(
+    if(u_veg_critico = 0, u_risk_vegetation_cond,
+        u_risk_vegetation_cond *
+          if(model().u_projection_horizon = "3 Años", u_veg_critico_3y,
+            if(model().u_projection_horizon = "5 Años", u_veg_critico_5y,
+              u_veg_critico_12m)) / u_veg_critico)
+  ),
+
+  u_risk_vegetation_hist: public_formula(
+    let(veg_ch: sum(broadcast(e: filter(u_section_events, or(
+         u_section_events[].codigo_causa_apertura = "20",
+         u_section_events[].codigo_causa_apertura = "50")),
+       e.cant_clientes_afectados * e.duracion)),
+       if(u_section_total_ch = 0, 0,
+         veg_ch / u_section_total_ch * u_section_monetary_impact))
+  ),
+
+  u_risk_vegetation_projected: public_formula(
+    u_risk_vegetation_hist + u_risk_vegetation_cond_projected
+  ),
+
+  u_section_events: formula(
+    filter(model().dt_outage_events, model().dt_outage_events[].equipo_afectado_open = section_id)
+  ),
+
+  u_section_monetary_impact: formula(
+    let(tariffs: model().regulatory_tariffs,
+      cuiti: find(tariffs[].value, tariffs[].parameter = "CUITi"),
+      cuifi: find(tariffs[].value, tariffs[].parameter = "CUIFi"),
+      if(or(cuiti = null, cuifi = null), 0,
+        u_section_saidi_impact * cuiti + u_section_saifi_impact * cuifi
+      )
+    )
+  ),
+
+  u_section_poles: formula(
+    filter(model().Poles, model().Poles[].u_switching_section_id = section_id)
+  ),
+
+  u_section_saidi_impact: formula(
+    customers_affected * avg_outage_duration_hours
+  ),
+
+  u_section_saifi_impact: formula(
+    customers_affected
+  ),
+
+  u_section_spans: formula(
+    let(bays: filter(model().SpanStacks, model().SpanStacks[].u_switching_section_id = section_id),
+        flatten(list(bays[].Spans)))
+  ),
+
+  u_section_total_ch: formula(
+    sum(broadcast(e: u_section_events, e.cant_clientes_afectados * e.duracion))
+  ),
+
+  u_section_uiti: formula(
+    avg_outage_duration_hours * avg_demand_kw
+  ),
+
+  u_veg_alto: public_formula(
+    sum(u_veg_section_entities[].actual_survey_alto)
+  ),
+
+  u_veg_critico: public_formula(
+    sum(u_veg_section_entities[].actual_survey_critico)
+  ),
+
+  u_veg_critico_12m: public_formula(
+    sum(u_veg_section_entities[].proj_12m_survey_critico)
+  ),
+
+  u_veg_critico_3m: public_formula(
+    sum(u_veg_section_entities[].proj_3m_survey_critico)
+  ),
+
+  u_veg_critico_3y: public_formula(
+    sum(u_veg_section_entities[].proj_3y_survey_critico)
+  ),
+
+  u_veg_critico_5y: public_formula(
+    sum(u_veg_section_entities[].proj_5y_survey_critico)
+  ),
+
+  u_veg_critico_6m: public_formula(
+    sum(u_veg_section_entities[].proj_6m_survey_critico)
+  ),
+
+  u_veg_medio: public_formula(
+    sum(u_veg_section_entities[].actual_survey_medio)
+  ),
+
+  u_veg_reduction_s1: formula(
+    u_risk_vegetation_cond - u_risk_vegetation_cond_after
+  ),
+
+  u_veg_risk_score: public_formula(
+    u_veg_critico * 3 + u_veg_alto * 2 + u_veg_medio
+  ),
+
+  u_veg_section_entities: formula(
+    let(
+        all_veg: flatten(list(model().epm_reports[].veg_entities)),
+        filter(all_veg, all_veg[].protection_zone = section_id)
+      )
+  ),
+
+  u_veg_spans_count: public_formula(
+    len(u_veg_section_entities)
+  ),
+)

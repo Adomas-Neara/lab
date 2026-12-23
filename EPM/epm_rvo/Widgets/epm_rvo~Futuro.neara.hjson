@@ -1,0 +1,12 @@
+{
+  id: "9f8fd13a17a6c80cf701b1b"
+  name: "epm_rvo~Futuro"
+  mode: {
+    type: "editor_panel"
+    editor_panel: {
+      is_favourite: false
+    }
+  }
+  formula: "epm_rvo~u_rvo_futuro_panel"
+  properties: {}
+}

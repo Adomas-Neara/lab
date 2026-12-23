@@ -1,0 +1,263 @@
+// @dim=0.1
+
+/// One row of the "epm_veg~Caída de Árboles" report: a tree that can hit a
+/// phase span if it falls (`Span.u_fall_rows`).
+/// 
+/// Fall hypotenuse test: the tree pivots on its trunk base. It reaches the
+/// line when its height + 1 m margin (+ growth) is at least the straight 3D
+/// distance from the base to the nearest conductor, i.e. the hypotenuse of
+/// the horizontal distance and the conductor height. The shortest of the
+/// survey / Wind 1 / Wind 2 hypotenuses governs the row.
+/// 
+/// Columns come in three groups: the survey estimate of the tree (from the
+/// segmentation layer, table "trees"), the span it hits (G3E_FID and GIS
+/// data) and the impact of an outage of that span's switching section
+/// (epm_rvo: customers, SAIDI / SAIFI, compensation, risk).
+class(CaidaArbol,
+  metadata(
+    global_id: my_global_id,
+    spatial_anchor: my_anchor,
+  ),
+
+  /// Fall reach after 12 months of the tree's own growth rate.
+  alcance_12m: public_formula(
+    arbol.u_fall_reach + arbol.u_effective_growth
+  ),
+
+  /// Fall reach today: maximum height + fall margin.
+  alcance_actual: public_formula(
+    arbol.u_fall_reach
+  ),
+
+  /// Maximum vegetation height (survey).
+  altura_max: public_formula(
+    arbol.max_veg_height * 1m
+  ),
+
+  /// Average vegetation height of the crown (survey).
+  altura_media: public_formula(
+    arbol.average_veg_height * 1m
+  ),
+
+  /// Trunk top height (survey).
+  altura_tronco: public_formula(
+    arbol.trunk_top_height * 1m
+  ),
+
+  /// The segmented tree.
+  arbol: formula(
+    type_only(not_null(index(model().dt_trees, 0)))
+  ),
+
+  /// Crown area of the segmentation polygon (m²).
+  area_copa: public_formula(
+    arbol.area
+  ),
+
+  /// Circuit of the span hit (GIS CIRCUITO).
+  circuito: public_formula(
+    tramo.u_gis_circuit
+  ),
+
+  /// Customers of the span hit (GIS Clientes_2026_06).
+  clientes_tramo: public_formula(
+    tramo.u_tests
+  ),
+
+  /// Growth rate used for the 12-month reach (override or project value).
+  crecimiento: public_formula(
+    arbol.u_effective_growth
+  ),
+
+  /// Crown diameter (survey): twice the segmentation circle radius.
+  diametro_copa: public_formula(
+    arbol.circle_radius * 2m
+  ),
+
+  /// Horizontal part of the governing hypotenuse.
+  dist_horizontal: formula(
+    type_only(nullable(1m))
+  ),
+
+  /// Clear distance from the crown to the survey conductors, as the
+  /// Reporte Vegetación measures it. Null = not measured.
+  dist_libre: formula(
+    type_only(nullable(1m))
+  ),
+
+  /// Vertical part of the governing hypotenuse: conductor height above the
+  /// trunk base.
+  dist_vertical: formula(
+    type_only(nullable(1m))
+  ),
+
+  /// Scenario with the shortest hypotenuse: label of its design environment
+  /// ("Sin Viento", "Viento 1", …).
+  escenario: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Species: typed in "Info Árbol", else the field-inventory point's
+  /// (`dt_trees.u_effective_species`), else empty.
+  especie: public_formula(
+    arbol.u_effective_species
+  ),
+
+  /// G3E_FID of the span hit.
+  g3e_fid: public_formula(
+    tramo.u_g3e_fid
+  ),
+
+  /// Shortest fall hypotenuse: 3D distance from the trunk base to the
+  /// nearest conductor.
+  hipotenusa: formula(
+    type_only(1m)
+  ),
+
+  /// Reach minus hypotenuse after 12 months of growth (always ≥ 0 here).
+  holgura_12m: public_formula(
+    alcance_12m - hipotenusa
+  ),
+
+  /// Reach minus hypotenuse today. ≥ 0 = the tree hits the line now;
+  /// < 0 = by how much it still falls short.
+  holgura_actual: public_formula(
+    alcance_actual - hipotenusa
+  ),
+
+  /// When the tree first reaches the line: "Actual" or "12M".
+  horizonte: public_formula(
+    if(alcance_actual >= hipotenusa, "Actual", "12M")
+  ),
+
+  /// Trunk latitude (survey).
+  latitud: public_formula(
+    arbol.trunk_lat
+  ),
+
+  /// Trunk longitude (survey).
+  longitud: public_formula(
+    arbol.trunk_lon
+  ),
+
+  /// Trunk-point anchor (a polygon anchor would follow the crown outline).
+  my_anchor: public_formula(
+    make_spatial_anchor(my_geometry)
+  ),
+
+  /// Trunk position on the map.
+  my_geometry: public_formula(
+    let(p: arbol.u_fall_base,
+      geo_point(vec2(p.x, p.y)))
+  ),
+
+  /// Tree ID + span ID + report suffix.
+  my_global_id: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Ring the crown sits in today on the survey conductors (rules of table
+  /// `reglas_invasion` for the span's zona, worst first). "Fuera de anillos"
+  /// = only the fall puts it at risk.
+  nivel: public_formula(
+    let(zr: filter(model().dt_reglas_invasion, model().dt_reglas_invasion[].zona = zona),
+      hit: find(zr, zr[].r_max_m >= dist_libre),
+      if(dist_libre = null, "Sin medir", first_non_null(hit.nivel, "Fuera de anillos")))
+  ),
+
+  /// Conductor point the governing hypotenuse ends on: where the tree hits.
+  punto_conductor: formula(
+    type_only(nullable(origin()))
+  ),
+
+  /// Region of the span hit (GIS REGION).
+  region: public_formula(
+    tramo.u_region
+  ),
+
+  /// Average customers affected per outage of the section of the span hit
+  /// (`Span.u_sec_customers`).
+  sec_clientes: public_formula(
+    tramo.u_sec_customers
+  ),
+
+  /// Compensation of one outage of the section (COP), see
+  /// `Span.u_sec_compensation`.
+  sec_compensacion: public_formula(
+    tramo.u_sec_compensation
+  ),
+
+  /// Average outage duration of the section (hours).
+  sec_duracion_h: public_formula(
+    tramo.u_sec_duration_h
+  ),
+
+  /// SAIDI impact of one outage of the section (customer·hours).
+  sec_saidi: public_formula(
+    tramo.u_sec_saidi
+  ),
+
+  /// SAIFI impact of one outage of the section (customers).
+  sec_saifi: public_formula(
+    tramo.u_sec_saifi
+  ),
+
+  /// UITI of one outage of the section.
+  sec_uiti: public_formula(
+    tramo.u_sec_uiti
+  ),
+
+  /// Switching section of the span hit (`Span.u_switching_section`).
+  seccion: public_formula(
+    tramo.u_switching_section
+  ),
+
+  /// Span ID: GIS G3E_FID, else Neara label (`Span.u_span_id`).
+  span_id: public_formula(
+    vano.u_span_id
+  ),
+
+  /// Voltage of the span hit (GIS TENSION).
+  tension: public_formula(
+    tramo.u_gis_voltage
+  ),
+
+  /// The span the tree hits: the row's own span (`vano`). Kept as its own
+  /// field so the GIS and outage-impact columns below read "the span hit".
+  tramo: formula(
+    vano
+  ),
+
+  /// Tree ID (crown centroid + area), as in the trees report.
+  tree_id: public_formula(
+    arbol.u_tree_id
+  ),
+
+  /// The phase span the tree can hit.
+  vano: formula(
+    type_only("~Span")
+  ),
+
+  /// Red fall-in drawing (`Model.u_fall_in_viz`) for the scenario and horizon
+  /// picked in "Nivel de Riesgo": drawn when the tree's fall reach at that
+  /// horizon (height + fall margin + growth) is at least the 3D distance from
+  /// its trunk base to that scenario's cables of the span
+  /// (`Span.u_viz_env_sel`). The "Caída de árboles" switch in "Nivel de
+  /// Riesgo" turns this report's 3D view on and off.
+  viz_caida: public_formula(
+    let(e: vano.u_viz_env_sel,
+      mes: model().u_viz_months_effective,
+      base: arbol.u_fall_base,
+      alcance: arbol.u_fall_reach + arbol.u_effective_growth * mes / 12,
+      md: if(e, measure_distance(base, not_null(e).Cables)),
+      if(md = null, viz(list()),
+        not_null(md).distance > alcance, viz(list()),
+        call(model().u_fall_in_viz,
+          base: base, punto: not_null(md).end, altura: alcance)))
+  ),
+
+  /// Zona of the span (Urbano / Rural), for the ring rules.
+  zona: public_formula(
+    vano.u_area_type
+  ),
+)

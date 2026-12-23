@@ -1,0 +1,237 @@
+// @dim=0.1
+
+/// The measurements of one span in one scenario (`SpanEnvironment.u_report_row`),
+/// read by the columns of "epm_veg~Reporte Vegetación" (one row per phase
+/// span × scenario; the scenarios are the design's environments,
+/// `Model.u_escenarios`).
+/// 
+/// Trees come from the tree-segmentation layer (design data table "trees")
+/// and are followed inside the FIR (±15 m) of the span. Each tree carries
+/// its clear distance to this scenario's cables (`d`, from
+/// `SpanEnvironment.u_dist`). Every column is derived from that list, the
+/// ring radii `b` of the span's zona and per-tree growth rates (`crec`), so
+/// the four horizons (Actual / 3 / 6 / 12 months) cost no extra point-cloud
+/// work.
+/// 
+/// Column fields: h{horizon}_{level}, e.g. h6_critico; h{horizon}_primero =
+/// months to the first Crítico tree.
+class(ResumenVano,
+  metadata(
+    global_id: my_global_id,
+    spatial_anchor: my_anchor,
+  ),
+
+  /// Outer radius of each ring for this span's zona, worst first: Crítico,
+  /// Alto, Medio, Bajo (m).
+  b: formula(
+    type_only(list(1m))
+  ),
+
+  /// Per-tree growth rate aligned with `d` (m/year).
+  crec: formula(
+    type_only(list(1m))
+  ),
+
+  /// Trees in ring k (0 Crítico, 1 Alto, 2 Medio, 3 Bajo) after `meses`
+  /// months of growth. Each tree grows at its own rate from `crec`; a tree
+  /// that has grown through the line stays Crítico. Trees beyond the Bajo
+  /// ring are not counted.
+  cuenta: formula(
+    lambda(meses: type_only(0), k: type_only(0),
+    let(hi: not_null(index(b, k)),
+        lo: if(k = 0, 0m - 1000m, not_null(index(b, k - 1))),
+      len(filter_nulls(broadcast(i: range(len(d)),
+        let(di: not_null(index(d, i)),
+            sh: not_null(index(crec, i)) * meses / 12,
+          if(and(di - sh <= hi, di - sh > lo), true)))))))
+  ),
+
+  /// Clear distance from each tree to this scenario's cables (m).
+  d: formula(
+    type_only(list(1m))
+  ),
+
+  /// Vertical clearance from the cables to the terrain in this scenario
+  /// (Neara's `SpanEnvironment.ground_clearance`).
+  despeje_suelo: formula(
+    type_only(nullable(1m))
+  ),
+
+  /// Scenario of the row: label of its design environment ("Sin Viento",
+  /// "Viento 1", …; `SpanEnvironment.u_escenario`).
+  escenario: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Where `zona` came from: "GIS" (CLASIFICACION_MERCADO of the first pole)
+  /// or "Sin dato GIS (RURAL)" when GIS cannot decide.
+  fuente_zona: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// GIS conductor type of the span (MATERIAL CALIBRE,
+  /// `Span.u_gis_conductor_type`).
+  gis_conductor_type: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Actual: Alto trees.
+  h0_alto: public_formula(
+    call(cuenta, meses: 0, k: 1)
+  ),
+
+  /// Actual: Bajo trees.
+  h0_bajo: public_formula(
+    call(cuenta, meses: 0, k: 3)
+  ),
+
+  /// Actual: Crítico trees.
+  h0_critico: public_formula(
+    call(cuenta, meses: 0, k: 0)
+  ),
+
+  /// Actual: Medio trees.
+  h0_medio: public_formula(
+    call(cuenta, meses: 0, k: 2)
+  ),
+
+  /// Actual: months until the first tree reaches Crítico.
+  h0_primero: public_formula(
+    call(meses_a_critico, meses: 0)
+  ),
+
+  /// 12M: Alto trees.
+  h12_alto: public_formula(
+    call(cuenta, meses: 12, k: 1)
+  ),
+
+  /// 12M: Bajo trees.
+  h12_bajo: public_formula(
+    call(cuenta, meses: 12, k: 3)
+  ),
+
+  /// 12M: Crítico trees.
+  h12_critico: public_formula(
+    call(cuenta, meses: 12, k: 0)
+  ),
+
+  /// 12M: Medio trees.
+  h12_medio: public_formula(
+    call(cuenta, meses: 12, k: 2)
+  ),
+
+  /// 12M: months until the first tree reaches Crítico.
+  h12_primero: public_formula(
+    call(meses_a_critico, meses: 12)
+  ),
+
+  h36_critico: public_formula(
+    call(cuenta, meses: 36, k: 0)
+  ),
+
+  /// 3M: Alto trees.
+  h3_alto: public_formula(
+    call(cuenta, meses: 3, k: 1)
+  ),
+
+  /// 3M: Bajo trees.
+  h3_bajo: public_formula(
+    call(cuenta, meses: 3, k: 3)
+  ),
+
+  /// 3M: Crítico trees.
+  h3_critico: public_formula(
+    call(cuenta, meses: 3, k: 0)
+  ),
+
+  /// 3M: Medio trees.
+  h3_medio: public_formula(
+    call(cuenta, meses: 3, k: 2)
+  ),
+
+  /// 3M: months until the first tree reaches Crítico.
+  h3_primero: public_formula(
+    call(meses_a_critico, meses: 3)
+  ),
+
+  h60_critico: public_formula(
+    call(cuenta, meses: 60, k: 0)
+  ),
+
+  /// 6M: Alto trees.
+  h6_alto: public_formula(
+    call(cuenta, meses: 6, k: 1)
+  ),
+
+  /// 6M: Bajo trees.
+  h6_bajo: public_formula(
+    call(cuenta, meses: 6, k: 3)
+  ),
+
+  /// 6M: Crítico trees.
+  h6_critico: public_formula(
+    call(cuenta, meses: 6, k: 0)
+  ),
+
+  /// 6M: Medio trees.
+  h6_medio: public_formula(
+    call(cuenta, meses: 6, k: 2)
+  ),
+
+  /// 6M: months until the first tree reaches Crítico.
+  h6_primero: public_formula(
+    call(meses_a_critico, meses: 6)
+  ),
+
+  /// Months from the horizon `meses` until the first tree reaches the
+  /// Crítico ring, each tree at its own growth rate. 0 = already Crítico;
+  /// null = no trees, or none growing towards the line.
+  meses_a_critico: formula(
+    lambda(meses: type_only(0),
+    let(b0: not_null(index(b, 0)),
+      if(len(d) = 0, null,
+        min(filter_nulls(broadcast(i: range(len(d)),
+          let(di: not_null(index(d, i)),
+              g: not_null(index(crec, i)),
+              eff: di - g * meses / 12,
+            if(eff <= b0, 0.0,
+              if(g > 0m, (eff - b0) / g * 12.0, null)))))))))
+  ),
+
+  /// Global-report spatial anchor, built from the span-midpoint POINT (a
+  /// linestring anchor throws at render time).
+  my_anchor: public_formula(
+    if(my_geometry,
+    make_spatial_anchor(not_null(my_geometry)))
+  ),
+
+  /// Span midpoint (global-report anchor).
+  my_geometry: formula(
+    type_only(nullable(geo_point(vec2(origin()))))
+  ),
+
+  /// span._global_id + report suffix; span.label collides between models.
+  my_global_id: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Segmented trees followed inside the FIR (±15 m + margin) of the span.
+  n_arboles: formula(
+    type_only(0)
+  ),
+
+  /// Span ID: GIS G3E_FID, else Neara label (`Span.u_span_id`).
+  span_id: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Neara conductor type of the span.
+  tipo_conductor: formula(
+    type_only(nullable("placeholder"))
+  ),
+
+  /// Zona the rings were taken from (Urbano / Rural).
+  zona: formula(
+    type_only(nullable("placeholder"))
+  ),
+)

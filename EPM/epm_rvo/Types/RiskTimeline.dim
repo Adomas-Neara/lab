@@ -1,0 +1,116 @@
+// @dim=0.1
+
+class(RiskTimeline,
+
+  step_index: public_property(integer()),
+
+  u_cumulative_hours: public_formula(
+     if(step_index = 0, 0.0,
+          let(completed: filter(model().propuesta_intervencion,
+            and(model().propuesta_intervencion[].activo = true,
+                model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                model().propuesta_intervencion[].u_orden_ejecucion <= step_index)),
+            sum(completed[].u_tiempo_ejecucion_h)))
+  ),
+
+  u_cumulative_months: public_formula(
+     u_cumulative_hours / 160
+  ),
+
+  u_risk_level_mm: public_formula(
+    let(max_order: max(filter(model().propuesta_intervencion[].u_orden_ejecucion,
+            and(model().propuesta_intervencion[].activo = true,
+                model().propuesta_intervencion[].u_orden_ejecucion > 0))),
+        if(step_index = 0, model().u_budget_base_risk / 1000000,
+          if(or(max_order = null, step_index > max_order), null,
+            let(completed: filter(model().propuesta_intervencion,
+              and(model().propuesta_intervencion[].activo = true,
+                  model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                  model().propuesta_intervencion[].u_orden_ejecucion <= step_index)),
+              model().u_budget_base_risk / 1000000 - sum(completed[].u_risk_reduction) / 1000000))))
+  ),
+
+  u_risk_level_mm_infra: public_formula(
+    let(max_order: max(filter(model().propuesta_intervencion[].u_orden_ejecucion,
+            and(model().propuesta_intervencion[].activo = true,
+                model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                model().propuesta_intervencion[].escenario <> "S1.1",
+                model().propuesta_intervencion[].escenario <> "S1.2"))),
+        if(step_index = 0, model().u_budget_infra_base_risk / 1000000,
+          if(or(max_order = null, step_index > max_order), null,
+            let(completed: filter(model().propuesta_intervencion,
+              and(model().propuesta_intervencion[].activo = true,
+                  model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                  model().propuesta_intervencion[].u_orden_ejecucion <= step_index,
+                  model().propuesta_intervencion[].escenario <> "S1.1",
+                  model().propuesta_intervencion[].escenario <> "S1.2")),
+              model().u_budget_infra_base_risk / 1000000 - sum(completed[].u_risk_reduction) / 1000000))))
+  ),
+
+  u_risk_level_mm_veg: public_formula(
+    let(max_order: max(filter(model().propuesta_intervencion[].u_orden_ejecucion,
+            and(model().propuesta_intervencion[].activo = true,
+                model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                or(model().propuesta_intervencion[].escenario = "S1.1",
+                   model().propuesta_intervencion[].escenario = "S1.2")))),
+        if(step_index = 0, model().u_budget_veg_base_risk / 1000000,
+          if(or(max_order = null, step_index > max_order), null,
+            let(completed: filter(model().propuesta_intervencion,
+              and(model().propuesta_intervencion[].activo = true,
+                  model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                  model().propuesta_intervencion[].u_orden_ejecucion <= step_index,
+                  or(model().propuesta_intervencion[].escenario = "S1.1",
+                     model().propuesta_intervencion[].escenario = "S1.2"))),
+              model().u_budget_veg_base_risk / 1000000 - sum(completed[].u_risk_reduction) / 1000000))))
+  ),
+
+  u_risk_projected_mm: public_formula(
+    let(max_order: max(filter(model().propuesta_intervencion[].u_orden_ejecucion,
+            and(model().propuesta_intervencion[].activo = true,
+                model().propuesta_intervencion[].u_orden_ejecucion > 0))),
+        if(or(max_order = null, step_index > max_order), null,
+          let(
+            actual: model().u_total_risk_actual / 1000000,
+            projected: model().u_total_risk_projected / 1000000,
+            actual + (projected - actual) * step_index / 14)))
+  ),
+
+  u_risk_projected_mm_infra: public_formula(
+    let(max_order: max(filter(model().propuesta_intervencion[].u_orden_ejecucion,
+            and(model().propuesta_intervencion[].activo = true,
+                model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                model().propuesta_intervencion[].escenario <> "S1.1",
+                model().propuesta_intervencion[].escenario <> "S1.2"))),
+        if(or(max_order = null, step_index > max_order), null,
+          let(
+            actual: (model().u_total_risk_infrastructure + model().u_total_risk_equipment + model().u_total_risk_atmospheric) / 1000000,
+            projected: (model().u_total_risk_infrastructure_projected + model().u_total_risk_equipment_projected + model().u_total_risk_atmospheric_projected) / 1000000,
+            actual + (projected - actual) * step_index / 14)))
+  ),
+
+  u_risk_projected_mm_veg: public_formula(
+    let(max_order: max(filter(model().propuesta_intervencion[].u_orden_ejecucion,
+            and(model().propuesta_intervencion[].activo = true,
+                model().propuesta_intervencion[].u_orden_ejecucion > 0,
+                or(model().propuesta_intervencion[].escenario = "S1.1",
+                   model().propuesta_intervencion[].escenario = "S1.2")))),
+        if(or(max_order = null, step_index > max_order), null,
+          let(
+            actual: (model().u_total_risk_vegetation_hist + model().u_total_risk_vegetation_cond) / 1000000,
+            projected: model().u_total_risk_vegetation_projected / 1000000,
+            actual + (projected - actual) * step_index / 14)))
+  ),
+
+  u_step_label: public_formula(
+    if(step_index = 0, "Inicio",
+          let(p: u_step_proposal,
+            if(p = null, "",
+              p.nombre & " (Mes " & text_unit(u_cumulative_months, "", 1) & ")")))
+  ),
+
+  u_step_proposal: formula(
+     find(model().propuesta_intervencion,
+          and(model().propuesta_intervencion[].activo = true,
+              model().propuesta_intervencion[].u_orden_ejecucion = step_index))
+  ),
+)

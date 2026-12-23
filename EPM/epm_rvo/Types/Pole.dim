@@ -1,0 +1,209 @@
+// @dim=0.1
+
+class_extension(~Pole,
+
+  u_asset_age: formula(
+    if(u_installation_year > 0, 2026 - u_installation_year, null)
+  ),
+
+  u_assigned_plan: property(text()),
+
+  u_device_age: public_formula(
+    //to Replace
+    if(u_device_installation_year = null, null,
+        2026 - u_device_installation_year)
+  ),
+
+  u_device_asset_type: formula(
+    if(u_device_type = "RECONECTADOR", "recloser",
+      u_device_type = "TRANSFORMADOR", "transformer",
+      "switch")
+  ),
+
+  u_device_code: formula(
+    //to Replace
+    let(gis_val: get_prop(gis_properties, "DISPOSITIVO_CODIGO", "text"),
+        if(gis_val <> null, gis_val,
+          let(fid: get_prop(gis_properties, "G3E_FID", "text"),
+            if(fid = "47049932", "R3022-TEST",
+              fid = "46922755", "T314600-TEST",
+              fid = "47049185", "CT1145-TEST",
+              null)
+          )
+        )
+      )
+  ),
+
+  u_device_failure_probability: public_formula(
+    //To Replace
+    if(or(u_device_type = null, u_device_age = null), null,
+        let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_device_asset_type),
+          if(params = null, null,
+            min(params.base_failure_rate * (u_device_age / params.useful_life_years) ^ model().u_risk_engine.u_age_curve_exponent, 1.0)
+          )
+        )
+      )
+  ),
+
+  u_device_failure_probability_projected: formula(
+    if(or(u_device_type = null, u_device_age = null), null,
+      let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_device_asset_type),
+        if(params = null, null,
+          min(params.base_failure_rate * ((u_device_age + model().u_projection_years) / params.useful_life_years) ^ model().u_risk_engine.u_age_curve_exponent, 1.0))))
+  ),
+
+  u_device_installation_year: public_formula(
+    //to Replace
+    let(gis_val: get_prop(gis_properties, "DISPOSITIVO_FECHA_INSTALACION", "text"),
+        if(gis_val <> null, parse_num(substring(gis_val, 0, 4)),
+          let(fid: get_prop(gis_properties, "G3E_FID", "text"),
+            if(fid = "47049932", 2021,
+              fid = "46922755", 2021,
+              fid = "47049185", 2014,
+              null)
+          )
+        )
+      )
+  ),
+
+  u_device_reactive_repair_cost: formula(
+    if(u_device_failure_probability = null, 0,
+      let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_device_asset_type),
+        if(params = null, 0,
+          u_device_failure_probability * params.replacement_cost_cop)))
+  ),
+
+  u_device_reactive_repair_cost_projected: formula(
+    if(u_device_failure_probability_projected = null, 0,
+      let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_device_asset_type),
+        if(params = null, 0,
+          u_device_failure_probability_projected * params.replacement_cost_cop)))
+  ),
+
+  u_device_type: formula(
+    //to replace
+    let(gis_val: get_prop(gis_properties, "DISPOSITIVO_TIPO", "text"),
+        if(gis_val <> null, gis_val,
+          // HARDCODED for testing - remove when GIS data arrives
+          let(fid: get_prop(gis_properties, "G3E_FID", "text"),
+            if(fid = "47049932", "RECONECTADOR",
+              fid = "46922755", "TRANSFORMADOR",
+              fid = "47049185", "CUCHILLA",
+              null)
+          )
+        )
+      )
+  ),
+
+  u_failure_probability: formula(
+    if(u_asset_age = null, null,
+      let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_pole_asset_type),
+        if(params = null, null,
+          min(params.base_failure_rate * (u_asset_age / params.useful_life_years) ^ model().u_risk_engine.u_age_curve_exponent, 1.0)
+        )
+      )
+    )
+  ),
+
+  u_failure_probability_projected: formula(
+    if(u_asset_age = null, null,
+      let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_pole_asset_type),
+        if(params = null, null,
+          min(params.base_failure_rate * ((u_asset_age + model().u_projection_years) / params.useful_life_years) ^ model().u_risk_engine.u_age_curve_exponent, 1.0))))
+  ),
+
+  u_installation_year: formula(
+    let(fecha: get_prop(gis_properties, "FECHA_INSTALACION", "text"),
+      if(fecha = null, null,
+        parse_num(substring(fecha, 0,4))
+      )
+    )
+  ),
+
+  u_intervention_cost: formula(
+    if(u_assigned_plan = "", 0,
+      let(plan: find(model().intervention_plans, model().intervention_plans[].plan_name = u_assigned_plan),
+        if(plan = null, 0,
+          let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = plan.scenario_id),
+            params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_pole_asset_type),
+            if(or(s = null, params = null), 0,
+              params.replacement_cost_cop * s.cost_factor
+            )
+          )
+        )
+      )
+    )
+  ),
+
+  u_monetary_contribution: formula(
+    let(sec: find(model().switching_sections,
+            model().switching_sections[].section_id = u_switching_section_id),
+        if(sec = null, 0,
+          let(n: len(sec.u_section_poles) + len(sec.u_section_spans),
+            if(n = 0, 0, sec.u_section_monetary_impact / n)
+          )
+        )
+      )
+  ),
+
+  u_pole_asset_type: formula(
+    let(mat: lower(if(type = null, "", not_null(type).material & "")),
+        if(contains("concr", mat, false), "concrete_pole",
+          contains("wood", mat, false), "wood_pole",
+          contains("mader", mat, false), "wood_pole",
+          contains("steel", mat, false), "metal_pole",
+          contains("metal", mat, false), "metal_pole",
+          contains("acer", mat, false), "metal_pole",
+          contains("fiber", mat, false), "metal_pole",
+          contains("fibr", mat, false), "metal_pole",
+          contains("riel", mat, false), "metal_pole",
+          contains("torre", mat, false), "metal_pole",
+          "concrete_pole"))
+  ),
+
+  u_reactive_repair_cost: formula(
+    if(u_failure_probability = null, 0,
+      let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_pole_asset_type),
+        if(params = null, 0,
+          u_failure_probability * params.replacement_cost_cop)))
+  ),
+
+  u_reactive_repair_cost_projected: formula(
+    if(u_failure_probability_projected = null, 0,
+      let(params: find(model().asset_parameters, model().asset_parameters[].asset_type = u_pole_asset_type),
+        if(params = null, 0,
+          u_failure_probability_projected * params.replacement_cost_cop)))
+  ),
+
+  u_risk_reduction_benefit: formula(
+    if(u_assigned_plan = "", 0,
+      let(plan: find(model().intervention_plans, model().intervention_plans[].plan_name = u_assigned_plan),
+        if(plan = null, 0,
+          let(s: find(model().intervention_scenarios, model().intervention_scenarios[].scenario_id = plan.scenario_id),
+            if(or(s = null, u_failure_probability = null), 0,
+              u_failure_probability * s.risk_reduction
+            )
+          )
+        )
+      )
+    )
+  ),
+
+  u_switching_section_id: public_formula(
+    //to Replace
+    let(gis_val: get_prop(gis_properties, "SECCION_CORTE", "text"),
+        if(gis_val <> null, gis_val,
+          // HARDCODED: split test section by FID into 3 zones
+          let(fid: get_prop(gis_properties, "G3E_FID", "text"),
+            if(or(fid = "1191074", fid = "1191075", fid = "1236975", fid = "13874691"), "R3024",
+              or(fid = "39513677", fid = "46922755", fid = "47049185", fid = "47049699"), "R3022",
+              "R04-41")
+          )
+        )
+      )
+  ),
+
+  u_test: public_formula(
+    model().u_debug_ids
+  ),
+)
